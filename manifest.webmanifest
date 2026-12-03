@@ -1,7 +1,7 @@
 {
-  "name": "Poubelles Siegen et alentours",
+  "name": "Poubelles Nord Alsace",
   "short_name": "Poubelles",
-  "description": "Jours de ramassage des poubelles à Buhl, Croettwiller, Siegen-Kaidenbourg et Trimbach.",
+  "description": "Jours de ramassage des poubelles dans les communes du SMICTOM Nord Alsace, avec rappel la veille.",
   "lang": "fr",
   "id": "./",
   "start_url": "./",

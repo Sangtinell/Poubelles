@@ -1,0 +1,865 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Poubelles Siegen et alentours//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Poubelles (Buhl\, Croettwiller\, Siegen\, Trimbach)
+X-WR-TIMEZONE:Europe/Paris
+BEGIN:VTIMEZONE
+TZID:Europe/Paris
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:tri-2026-12-14@poubelles-siegen-alentours
+DTSTAMP:20261203T090000Z
+DTSTART;TZID=Europe/Paris:20261213T200000
+DTEND;TZID=Europe/Paris:20261213T203000
+SUMMARY:Sortir le bac de tri
+DESCRIPTION:Ramassage demain\, lundi 14 décembre. Sortir le bac la veille 
+ au soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir le bac de tri
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:om-2026-12-16@poubelles-siegen-alentours
+DTSTAMP:20261203T090000Z
+DTSTART;TZID=Europe/Paris:20261215T200000
+DTEND;TZID=Europe/Paris:20261215T203000
+SUMMARY:Sortir les ordures ménagères
+DESCRIPTION:Ramassage demain\, mercredi 16 décembre. Sortir le bac la veil
+ le au soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir les ordures ménagères
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tri-2026-12-28@poubelles-siegen-alentours
+DTSTAMP:20261203T090000Z
+DTSTART;TZID=Europe/Paris:20261227T200000
+DTEND;TZID=Europe/Paris:20261227T203000
+SUMMARY:Sortir le bac de tri
+DESCRIPTION:Ramassage demain\, lundi 28 décembre. Sortir le bac la veille 
+ au soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir le bac de tri
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:om-2026-12-30@poubelles-siegen-alentours
+DTSTAMP:20261203T090000Z
+DTSTART;TZID=Europe/Paris:20261229T200000
+DTEND;TZID=Europe/Paris:20261229T203000
+SUMMARY:Sortir les ordures ménagères
+DESCRIPTION:Ramassage demain\, mercredi 30 décembre. Sortir le bac la veil
+ le au soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir les ordures ménagères
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tri-2027-01-11@poubelles-siegen-alentours
+DTSTAMP:20261203T090000Z
+DTSTART;TZID=Europe/Paris:20270110T200000
+DTEND;TZID=Europe/Paris:20270110T203000
+SUMMARY:Sortir le bac de tri
+DESCRIPTION:Ramassage demain\, lundi 11 janvier. Sortir le bac la veille au
+  soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir le bac de tri
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:om-2027-01-13@poubelles-siegen-alentours
+DTSTAMP:20261203T090000Z
+DTSTART;TZID=Europe/Paris:20270112T200000
+DTEND;TZID=Europe/Paris:20270112T203000
+SUMMARY:Sortir les ordures ménagères
+DESCRIPTION:Ramassage demain\, mercredi 13 janvier. Sortir le bac la veille
+  au soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir les ordures ménagères
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tri-2027-01-25@poubelles-siegen-alentours
+DTSTAMP:20261203T090000Z
+DTSTART;TZID=Europe/Paris:20270124T200000
+DTEND;TZID=Europe/Paris:20270124T203000
+SUMMARY:Sortir le bac de tri
+DESCRIPTION:Ramassage demain\, lundi 25 janvier. Sortir le bac la veille au
+  soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir le bac de tri
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:om-2027-01-27@poubelles-siegen-alentours
+DTSTAMP:20261203T090000Z
+DTSTART;TZID=Europe/Paris:20270126T200000
+DTEND;TZID=Europe/Paris:20270126T203000
+SUMMARY:Sortir les ordures ménagères
+DESCRIPTION:Ramassage demain\, mercredi 27 janvier. Sortir le bac la veille
+  au soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir les ordures ménagères
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tri-2027-02-08@poubelles-siegen-alentours
+DTSTAMP:20261203T090000Z
+DTSTART;TZID=Europe/Paris:20270207T200000
+DTEND;TZID=Europe/Paris:20270207T203000
+SUMMARY:Sortir le bac de tri
+DESCRIPTION:Ramassage demain\, lundi 8 février. Sortir le bac la veille au
+  soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir le bac de tri
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:om-2027-02-10@poubelles-siegen-alentours
+DTSTAMP:20261203T090000Z
+DTSTART;TZID=Europe/Paris:20270209T200000
+DTEND;TZID=Europe/Paris:20270209T203000
+SUMMARY:Sortir les ordures ménagères
+DESCRIPTION:Ramassage demain\, mercredi 10 février. Sortir le bac la veill
+ e au soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir les ordures ménagères
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tri-2027-02-22@poubelles-siegen-alentours
+DTSTAMP:20261203T090000Z
+DTSTART;TZID=Europe/Paris:20270221T200000
+DTEND;TZID=Europe/Paris:20270221T203000
+SUMMARY:Sortir le bac de tri
+DESCRIPTION:Ramassage demain\, lundi 22 février. Sortir le bac la veille a
+ u soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir le bac de tri
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:om-2027-02-24@poubelles-siegen-alentours
+DTSTAMP:20261203T090000Z
+DTSTART;TZID=Europe/Paris:20270223T200000
+DTEND;TZID=Europe/Paris:20270223T203000
+SUMMARY:Sortir les ordures ménagères
+DESCRIPTION:Ramassage demain\, mercredi 24 février. Sortir le bac la veill
+ e au soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir les ordures ménagères
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tri-2027-03-08@poubelles-siegen-alentours
+DTSTAMP:20261203T090000Z
+DTSTART;TZID=Europe/Paris:20270307T200000
+DTEND;TZID=Europe/Paris:20270307T203000
+SUMMARY:Sortir le bac de tri
+DESCRIPTION:Ramassage demain\, lundi 8 mars. Sortir le bac la veille au soi
+ r\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir le bac de tri
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:om-2027-03-10@poubelles-siegen-alentours
+DTSTAMP:20261203T090000Z
+DTSTART;TZID=Europe/Paris:20270309T200000
+DTEND;TZID=Europe/Paris:20270309T203000
+SUMMARY:Sortir les ordures ménagères
+DESCRIPTION:Ramassage demain\, mercredi 10 mars. Sortir le bac la veille au
+  soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir les ordures ménagères
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tri-2027-03-22@poubelles-siegen-alentours
+DTSTAMP:20261203T090000Z
+DTSTART;TZID=Europe/Paris:20270321T200000
+DTEND;TZID=Europe/Paris:20270321T203000
+SUMMARY:Sortir le bac de tri
+DESCRIPTION:Ramassage demain\, lundi 22 mars. Sortir le bac la veille au so
+ ir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir le bac de tri
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:om-2027-03-24@poubelles-siegen-alentours
+DTSTAMP:20261203T090000Z
+DTSTART;TZID=Europe/Paris:20270323T200000
+DTEND;TZID=Europe/Paris:20270323T203000
+SUMMARY:Sortir les ordures ménagères
+DESCRIPTION:Ramassage demain\, mercredi 24 mars. Sortir le bac la veille au
+  soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir les ordures ménagères
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tri-2027-04-05@poubelles-siegen-alentours
+DTSTAMP:20261203T090000Z
+DTSTART;TZID=Europe/Paris:20270404T200000
+DTEND;TZID=Europe/Paris:20270404T203000
+SUMMARY:Sortir le bac de tri
+DESCRIPTION:Ramassage demain\, lundi 5 avril. Sortir le bac la veille au so
+ ir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir le bac de tri
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:om-2027-04-07@poubelles-siegen-alentours
+DTSTAMP:20261203T090000Z
+DTSTART;TZID=Europe/Paris:20270406T200000
+DTEND;TZID=Europe/Paris:20270406T203000
+SUMMARY:Sortir les ordures ménagères
+DESCRIPTION:Ramassage demain\, mercredi 7 avril. Sortir le bac la veille au
+  soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir les ordures ménagères
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tri-2027-04-19@poubelles-siegen-alentours
+DTSTAMP:20261203T090000Z
+DTSTART;TZID=Europe/Paris:20270418T200000
+DTEND;TZID=Europe/Paris:20270418T203000
+SUMMARY:Sortir le bac de tri
+DESCRIPTION:Ramassage demain\, lundi 19 avril. Sortir le bac la veille au s
+ oir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir le bac de tri
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:om-2027-04-21@poubelles-siegen-alentours
+DTSTAMP:20261203T090000Z
+DTSTART;TZID=Europe/Paris:20270420T200000
+DTEND;TZID=Europe/Paris:20270420T203000
+SUMMARY:Sortir les ordures ménagères
+DESCRIPTION:Ramassage demain\, mercredi 21 avril. Sortir le bac la veille a
+ u soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir les ordures ménagères
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tri-2027-05-03@poubelles-siegen-alentours
+DTSTAMP:20261203T090000Z
+DTSTART;TZID=Europe/Paris:20270502T200000
+DTEND;TZID=Europe/Paris:20270502T203000
+SUMMARY:Sortir le bac de tri
+DESCRIPTION:Ramassage demain\, lundi 3 mai. Sortir le bac la veille au soir
+ \, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir le bac de tri
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:om-2027-05-05@poubelles-siegen-alentours
+DTSTAMP:20261203T090000Z
+DTSTART;TZID=Europe/Paris:20270504T200000
+DTEND;TZID=Europe/Paris:20270504T203000
+SUMMARY:Sortir les ordures ménagères
+DESCRIPTION:Ramassage demain\, mercredi 5 mai. Sortir le bac la veille au s
+ oir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir les ordures ménagères
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tri-2027-05-18@poubelles-siegen-alentours
+DTSTAMP:20261203T090000Z
+DTSTART;TZID=Europe/Paris:20270517T200000
+DTEND;TZID=Europe/Paris:20270517T203000
+SUMMARY:Sortir le bac de tri
+DESCRIPTION:Ramassage demain\, mardi 18 mai (décalé d'un jour : lundi de 
+ Pentecôte). Sortir le bac la veille au soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir le bac de tri
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:om-2027-05-20@poubelles-siegen-alentours
+DTSTAMP:20261203T090000Z
+DTSTART;TZID=Europe/Paris:20270519T200000
+DTEND;TZID=Europe/Paris:20270519T203000
+SUMMARY:Sortir les ordures ménagères
+DESCRIPTION:Ramassage demain\, jeudi 20 mai (décalé d'un jour : lundi de 
+ Pentecôte). Sortir le bac la veille au soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir les ordures ménagères
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tri-2027-05-31@poubelles-siegen-alentours
+DTSTAMP:20261203T090000Z
+DTSTART;TZID=Europe/Paris:20270530T200000
+DTEND;TZID=Europe/Paris:20270530T203000
+SUMMARY:Sortir le bac de tri
+DESCRIPTION:Ramassage demain\, lundi 31 mai. Sortir le bac la veille au soi
+ r\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir le bac de tri
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:om-2027-06-02@poubelles-siegen-alentours
+DTSTAMP:20261203T090000Z
+DTSTART;TZID=Europe/Paris:20270601T200000
+DTEND;TZID=Europe/Paris:20270601T203000
+SUMMARY:Sortir les ordures ménagères
+DESCRIPTION:Ramassage demain\, mercredi 2 juin. Sortir le bac la veille au 
+ soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir les ordures ménagères
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tri-2027-06-14@poubelles-siegen-alentours
+DTSTAMP:20261203T090000Z
+DTSTART;TZID=Europe/Paris:20270613T200000
+DTEND;TZID=Europe/Paris:20270613T203000
+SUMMARY:Sortir le bac de tri
+DESCRIPTION:Ramassage demain\, lundi 14 juin. Sortir le bac la veille au so
+ ir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir le bac de tri
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:om-2027-06-16@poubelles-siegen-alentours
+DTSTAMP:20261203T090000Z
+DTSTART;TZID=Europe/Paris:20270615T200000
+DTEND;TZID=Europe/Paris:20270615T203000
+SUMMARY:Sortir les ordures ménagères
+DESCRIPTION:Ramassage demain\, mercredi 16 juin. Sortir le bac la veille au
+  soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir les ordures ménagères
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tri-2027-06-28@poubelles-siegen-alentours
+DTSTAMP:20261203T090000Z
+DTSTART;TZID=Europe/Paris:20270627T200000
+DTEND;TZID=Europe/Paris:20270627T203000
+SUMMARY:Sortir le bac de tri
+DESCRIPTION:Ramassage demain\, lundi 28 juin. Sortir le bac la veille au so
+ ir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir le bac de tri
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:om-2027-06-30@poubelles-siegen-alentours
+DTSTAMP:20261203T090000Z
+DTSTART;TZID=Europe/Paris:20270629T200000
+DTEND;TZID=Europe/Paris:20270629T203000
+SUMMARY:Sortir les ordures ménagères
+DESCRIPTION:Ramassage demain\, mercredi 30 juin. Sortir le bac la veille au
+  soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir les ordures ménagères
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tri-2027-07-12@poubelles-siegen-alentours
+DTSTAMP:20261203T090000Z
+DTSTART;TZID=Europe/Paris:20270711T200000
+DTEND;TZID=Europe/Paris:20270711T203000
+SUMMARY:Sortir le bac de tri
+DESCRIPTION:Ramassage demain\, lundi 12 juillet. Sortir le bac la veille au
+  soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir le bac de tri
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:om-2027-07-15@poubelles-siegen-alentours
+DTSTAMP:20261203T090000Z
+DTSTART;TZID=Europe/Paris:20270714T200000
+DTEND;TZID=Europe/Paris:20270714T203000
+SUMMARY:Sortir les ordures ménagères
+DESCRIPTION:Ramassage demain\, jeudi 15 juillet (décalé d'un jour : fête
+  nationale). Sortir le bac la veille au soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir les ordures ménagères
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tri-2027-07-26@poubelles-siegen-alentours
+DTSTAMP:20261203T090000Z
+DTSTART;TZID=Europe/Paris:20270725T200000
+DTEND;TZID=Europe/Paris:20270725T203000
+SUMMARY:Sortir le bac de tri
+DESCRIPTION:Ramassage demain\, lundi 26 juillet. Sortir le bac la veille au
+  soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir le bac de tri
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:om-2027-07-28@poubelles-siegen-alentours
+DTSTAMP:20261203T090000Z
+DTSTART;TZID=Europe/Paris:20270727T200000
+DTEND;TZID=Europe/Paris:20270727T203000
+SUMMARY:Sortir les ordures ménagères
+DESCRIPTION:Ramassage demain\, mercredi 28 juillet. Sortir le bac la veille
+  au soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir les ordures ménagères
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tri-2027-08-09@poubelles-siegen-alentours
+DTSTAMP:20261203T090000Z
+DTSTART;TZID=Europe/Paris:20270808T200000
+DTEND;TZID=Europe/Paris:20270808T203000
+SUMMARY:Sortir le bac de tri
+DESCRIPTION:Ramassage demain\, lundi 9 août. Sortir le bac la veille au so
+ ir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir le bac de tri
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:om-2027-08-11@poubelles-siegen-alentours
+DTSTAMP:20261203T090000Z
+DTSTART;TZID=Europe/Paris:20270810T200000
+DTEND;TZID=Europe/Paris:20270810T203000
+SUMMARY:Sortir les ordures ménagères
+DESCRIPTION:Ramassage demain\, mercredi 11 août. Sortir le bac la veille a
+ u soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir les ordures ménagères
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tri-2027-08-23@poubelles-siegen-alentours
+DTSTAMP:20261203T090000Z
+DTSTART;TZID=Europe/Paris:20270822T200000
+DTEND;TZID=Europe/Paris:20270822T203000
+SUMMARY:Sortir le bac de tri
+DESCRIPTION:Ramassage demain\, lundi 23 août. Sortir le bac la veille au s
+ oir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir le bac de tri
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:om-2027-08-25@poubelles-siegen-alentours
+DTSTAMP:20261203T090000Z
+DTSTART;TZID=Europe/Paris:20270824T200000
+DTEND;TZID=Europe/Paris:20270824T203000
+SUMMARY:Sortir les ordures ménagères
+DESCRIPTION:Ramassage demain\, mercredi 25 août. Sortir le bac la veille a
+ u soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir les ordures ménagères
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tri-2027-09-06@poubelles-siegen-alentours
+DTSTAMP:20261203T090000Z
+DTSTART;TZID=Europe/Paris:20270905T200000
+DTEND;TZID=Europe/Paris:20270905T203000
+SUMMARY:Sortir le bac de tri
+DESCRIPTION:Ramassage demain\, lundi 6 septembre. Sortir le bac la veille a
+ u soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir le bac de tri
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:om-2027-09-08@poubelles-siegen-alentours
+DTSTAMP:20261203T090000Z
+DTSTART;TZID=Europe/Paris:20270907T200000
+DTEND;TZID=Europe/Paris:20270907T203000
+SUMMARY:Sortir les ordures ménagères
+DESCRIPTION:Ramassage demain\, mercredi 8 septembre. Sortir le bac la veill
+ e au soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir les ordures ménagères
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tri-2027-09-20@poubelles-siegen-alentours
+DTSTAMP:20261203T090000Z
+DTSTART;TZID=Europe/Paris:20270919T200000
+DTEND;TZID=Europe/Paris:20270919T203000
+SUMMARY:Sortir le bac de tri
+DESCRIPTION:Ramassage demain\, lundi 20 septembre. Sortir le bac la veille 
+ au soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir le bac de tri
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:om-2027-09-22@poubelles-siegen-alentours
+DTSTAMP:20261203T090000Z
+DTSTART;TZID=Europe/Paris:20270921T200000
+DTEND;TZID=Europe/Paris:20270921T203000
+SUMMARY:Sortir les ordures ménagères
+DESCRIPTION:Ramassage demain\, mercredi 22 septembre. Sortir le bac la veil
+ le au soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir les ordures ménagères
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tri-2027-10-04@poubelles-siegen-alentours
+DTSTAMP:20261203T090000Z
+DTSTART;TZID=Europe/Paris:20271003T200000
+DTEND;TZID=Europe/Paris:20271003T203000
+SUMMARY:Sortir le bac de tri
+DESCRIPTION:Ramassage demain\, lundi 4 octobre. Sortir le bac la veille au 
+ soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir le bac de tri
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:om-2027-10-06@poubelles-siegen-alentours
+DTSTAMP:20261203T090000Z
+DTSTART;TZID=Europe/Paris:20271005T200000
+DTEND;TZID=Europe/Paris:20271005T203000
+SUMMARY:Sortir les ordures ménagères
+DESCRIPTION:Ramassage demain\, mercredi 6 octobre. Sortir le bac la veille 
+ au soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir les ordures ménagères
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tri-2027-10-18@poubelles-siegen-alentours
+DTSTAMP:20261203T090000Z
+DTSTART;TZID=Europe/Paris:20271017T200000
+DTEND;TZID=Europe/Paris:20271017T203000
+SUMMARY:Sortir le bac de tri
+DESCRIPTION:Ramassage demain\, lundi 18 octobre. Sortir le bac la veille au
+  soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir le bac de tri
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:om-2027-10-20@poubelles-siegen-alentours
+DTSTAMP:20261203T090000Z
+DTSTART;TZID=Europe/Paris:20271019T200000
+DTEND;TZID=Europe/Paris:20271019T203000
+SUMMARY:Sortir les ordures ménagères
+DESCRIPTION:Ramassage demain\, mercredi 20 octobre. Sortir le bac la veille
+  au soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir les ordures ménagères
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tri-2027-11-02@poubelles-siegen-alentours
+DTSTAMP:20261203T090000Z
+DTSTART;TZID=Europe/Paris:20271101T200000
+DTEND;TZID=Europe/Paris:20271101T203000
+SUMMARY:Sortir le bac de tri
+DESCRIPTION:Ramassage demain\, mardi 2 novembre (décalé d'un jour : Touss
+ aint). Sortir le bac la veille au soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir le bac de tri
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:om-2027-11-04@poubelles-siegen-alentours
+DTSTAMP:20261203T090000Z
+DTSTART;TZID=Europe/Paris:20271103T200000
+DTEND;TZID=Europe/Paris:20271103T203000
+SUMMARY:Sortir les ordures ménagères
+DESCRIPTION:Ramassage demain\, jeudi 4 novembre (décalé d'un jour : Touss
+ aint). Sortir le bac la veille au soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir les ordures ménagères
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tri-2027-11-15@poubelles-siegen-alentours
+DTSTAMP:20261203T090000Z
+DTSTART;TZID=Europe/Paris:20271114T200000
+DTEND;TZID=Europe/Paris:20271114T203000
+SUMMARY:Sortir le bac de tri
+DESCRIPTION:Ramassage demain\, lundi 15 novembre. Sortir le bac la veille a
+ u soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir le bac de tri
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:om-2027-11-17@poubelles-siegen-alentours
+DTSTAMP:20261203T090000Z
+DTSTART;TZID=Europe/Paris:20271116T200000
+DTEND;TZID=Europe/Paris:20271116T203000
+SUMMARY:Sortir les ordures ménagères
+DESCRIPTION:Ramassage demain\, mercredi 17 novembre. Sortir le bac la veill
+ e au soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir les ordures ménagères
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tri-2027-11-29@poubelles-siegen-alentours
+DTSTAMP:20261203T090000Z
+DTSTART;TZID=Europe/Paris:20271128T200000
+DTEND;TZID=Europe/Paris:20271128T203000
+SUMMARY:Sortir le bac de tri
+DESCRIPTION:Ramassage demain\, lundi 29 novembre. Sortir le bac la veille a
+ u soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir le bac de tri
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:om-2027-12-01@poubelles-siegen-alentours
+DTSTAMP:20261203T090000Z
+DTSTART;TZID=Europe/Paris:20271130T200000
+DTEND;TZID=Europe/Paris:20271130T203000
+SUMMARY:Sortir les ordures ménagères
+DESCRIPTION:Ramassage demain\, mercredi 1er décembre. Sortir le bac la vei
+ lle au soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir les ordures ménagères
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tri-2027-12-13@poubelles-siegen-alentours
+DTSTAMP:20261203T090000Z
+DTSTART;TZID=Europe/Paris:20271212T200000
+DTEND;TZID=Europe/Paris:20271212T203000
+SUMMARY:Sortir le bac de tri
+DESCRIPTION:Ramassage demain\, lundi 13 décembre. Sortir le bac la veille 
+ au soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir le bac de tri
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:om-2027-12-15@poubelles-siegen-alentours
+DTSTAMP:20261203T090000Z
+DTSTART;TZID=Europe/Paris:20271214T200000
+DTEND;TZID=Europe/Paris:20271214T203000
+SUMMARY:Sortir les ordures ménagères
+DESCRIPTION:Ramassage demain\, mercredi 15 décembre. Sortir le bac la veil
+ le au soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir les ordures ménagères
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tri-2027-12-27@poubelles-siegen-alentours
+DTSTAMP:20261203T090000Z
+DTSTART;TZID=Europe/Paris:20271226T200000
+DTEND;TZID=Europe/Paris:20271226T203000
+SUMMARY:Sortir le bac de tri
+DESCRIPTION:Ramassage demain\, lundi 27 décembre. Sortir le bac la veille 
+ au soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir le bac de tri
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:om-2027-12-29@poubelles-siegen-alentours
+DTSTAMP:20261203T090000Z
+DTSTART;TZID=Europe/Paris:20271228T200000
+DTEND;TZID=Europe/Paris:20271228T203000
+SUMMARY:Sortir les ordures ménagères
+DESCRIPTION:Ramassage demain\, mercredi 29 décembre. Sortir le bac la veil
+ le au soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir les ordures ménagères
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

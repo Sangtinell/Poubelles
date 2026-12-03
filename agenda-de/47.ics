@@ -1,0 +1,877 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Poubelles Nord Alsace//Abonnement//DE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Mülltonnen · Lampertsloch
+X-WR-CALDESC:Abfuhrtermine (Abfallkalender des SMICTOM Nord Alsace)\, mit d
+ er App Poubelles Nord Alsace. Keine offizielle App: im Zweifel gilt der of
+ fizielle Kalender.
+X-WR-TIMEZONE:Europe/Paris
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:abo-de-c47-om-20261207@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20261206
+DTEND;VALUE=DATE:20261207
+SUMMARY:Restmülltonne heute Abend rausstellen
+DESCRIPTION:Abholung morgen\, Montag\, 7. Dezember. Tonne am Vorabend mit g
+ eschlossenem Deckel rausstellen.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Restmülltonne heute Abend rausstellen
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-de-c47-tri-20261214@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+SUMMARY:Wertstofftonne heute Abend rausstellen
+DESCRIPTION:Abholung morgen\, Montag\, 14. Dezember. Tonne am Vorabend mit 
+ geschlossenem Deckel rausstellen.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Wertstofftonne heute Abend rausstellen
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-de-c47-om-20261219@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+SUMMARY:Restmülltonne heute Abend rausstellen
+DESCRIPTION:Abholung morgen\, Samstag\, 19. Dezember (wegen Weihnachten um 
+ zwei Tage vorgezogen). Tonne am Vorabend mit geschlossenem Deckel rausstel
+ len.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Restmülltonne heute Abend rausstellen
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-de-c47-tri-20261228@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:Wertstofftonne heute Abend rausstellen
+DESCRIPTION:Abholung morgen\, Montag\, 28. Dezember. Tonne am Vorabend mit 
+ geschlossenem Deckel rausstellen.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Wertstofftonne heute Abend rausstellen
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-de-c47-om-20270104@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:Restmülltonne heute Abend rausstellen
+DESCRIPTION:Abholung morgen\, Montag\, 4. Januar. Tonne am Vorabend mit ges
+ chlossenem Deckel rausstellen.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Restmülltonne heute Abend rausstellen
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-de-c47-tri-20270111@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Wertstofftonne heute Abend rausstellen
+DESCRIPTION:Abholung morgen\, Montag\, 11. Januar. Tonne am Vorabend mit ge
+ schlossenem Deckel rausstellen.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Wertstofftonne heute Abend rausstellen
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-de-c47-om-20270118@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:Restmülltonne heute Abend rausstellen
+DESCRIPTION:Abholung morgen\, Montag\, 18. Januar. Tonne am Vorabend mit ge
+ schlossenem Deckel rausstellen.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Restmülltonne heute Abend rausstellen
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-de-c47-tri-20270125@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:Wertstofftonne heute Abend rausstellen
+DESCRIPTION:Abholung morgen\, Montag\, 25. Januar. Tonne am Vorabend mit ge
+ schlossenem Deckel rausstellen.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Wertstofftonne heute Abend rausstellen
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-de-c47-om-20270201@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Restmülltonne heute Abend rausstellen
+DESCRIPTION:Abholung morgen\, Montag\, 1. Februar. Tonne am Vorabend mit ge
+ schlossenem Deckel rausstellen.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Restmülltonne heute Abend rausstellen
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-de-c47-tri-20270208@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270207
+DTEND;VALUE=DATE:20270208
+SUMMARY:Wertstofftonne heute Abend rausstellen
+DESCRIPTION:Abholung morgen\, Montag\, 8. Februar. Tonne am Vorabend mit ge
+ schlossenem Deckel rausstellen.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Wertstofftonne heute Abend rausstellen
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-de-c47-om-20270215@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270214
+DTEND;VALUE=DATE:20270215
+SUMMARY:Restmülltonne heute Abend rausstellen
+DESCRIPTION:Abholung morgen\, Montag\, 15. Februar. Tonne am Vorabend mit g
+ eschlossenem Deckel rausstellen.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Restmülltonne heute Abend rausstellen
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-de-c47-tri-20270222@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270221
+DTEND;VALUE=DATE:20270222
+SUMMARY:Wertstofftonne heute Abend rausstellen
+DESCRIPTION:Abholung morgen\, Montag\, 22. Februar. Tonne am Vorabend mit g
+ eschlossenem Deckel rausstellen.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Wertstofftonne heute Abend rausstellen
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-de-c47-om-20270301@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:Restmülltonne heute Abend rausstellen
+DESCRIPTION:Abholung morgen\, Montag\, 1. März. Tonne am Vorabend mit gesc
+ hlossenem Deckel rausstellen.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Restmülltonne heute Abend rausstellen
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-de-c47-tri-20270308@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270307
+DTEND;VALUE=DATE:20270308
+SUMMARY:Wertstofftonne heute Abend rausstellen
+DESCRIPTION:Abholung morgen\, Montag\, 8. März. Tonne am Vorabend mit gesc
+ hlossenem Deckel rausstellen.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Wertstofftonne heute Abend rausstellen
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-de-c47-om-20270315@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270314
+DTEND;VALUE=DATE:20270315
+SUMMARY:Restmülltonne heute Abend rausstellen
+DESCRIPTION:Abholung morgen\, Montag\, 15. März. Tonne am Vorabend mit ges
+ chlossenem Deckel rausstellen.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Restmülltonne heute Abend rausstellen
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-de-c47-tri-20270322@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270321
+DTEND;VALUE=DATE:20270322
+SUMMARY:Wertstofftonne heute Abend rausstellen
+DESCRIPTION:Abholung morgen\, Montag\, 22. März. Tonne am Vorabend mit ges
+ chlossenem Deckel rausstellen.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Wertstofftonne heute Abend rausstellen
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-de-c47-om-20270330@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270329
+DTEND;VALUE=DATE:20270330
+SUMMARY:Restmülltonne heute Abend rausstellen
+DESCRIPTION:Abholung morgen\, Dienstag\, 30. März (wegen Ostermontag um ei
+ nen Tag verschoben). Tonne am Vorabend mit geschlossenem Deckel rausstelle
+ n.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Restmülltonne heute Abend rausstellen
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-de-c47-tri-20270405@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270404
+DTEND;VALUE=DATE:20270405
+SUMMARY:Wertstofftonne heute Abend rausstellen
+DESCRIPTION:Abholung morgen\, Montag\, 5. April. Tonne am Vorabend mit gesc
+ hlossenem Deckel rausstellen.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Wertstofftonne heute Abend rausstellen
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-de-c47-om-20270412@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270411
+DTEND;VALUE=DATE:20270412
+SUMMARY:Restmülltonne heute Abend rausstellen
+DESCRIPTION:Abholung morgen\, Montag\, 12. April. Tonne am Vorabend mit ges
+ chlossenem Deckel rausstellen.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Restmülltonne heute Abend rausstellen
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-de-c47-tri-20270419@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270418
+DTEND;VALUE=DATE:20270419
+SUMMARY:Wertstofftonne heute Abend rausstellen
+DESCRIPTION:Abholung morgen\, Montag\, 19. April. Tonne am Vorabend mit ges
+ chlossenem Deckel rausstellen.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Wertstofftonne heute Abend rausstellen
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-de-c47-om-20270426@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270425
+DTEND;VALUE=DATE:20270426
+SUMMARY:Restmülltonne heute Abend rausstellen
+DESCRIPTION:Abholung morgen\, Montag\, 26. April. Tonne am Vorabend mit ges
+ chlossenem Deckel rausstellen.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Restmülltonne heute Abend rausstellen
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-de-c47-tri-20270503@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270502
+DTEND;VALUE=DATE:20270503
+SUMMARY:Wertstofftonne heute Abend rausstellen
+DESCRIPTION:Abholung morgen\, Montag\, 3. Mai. Tonne am Vorabend mit geschl
+ ossenem Deckel rausstellen.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Wertstofftonne heute Abend rausstellen
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-de-c47-om-20270510@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270509
+DTEND;VALUE=DATE:20270510
+SUMMARY:Restmülltonne heute Abend rausstellen
+DESCRIPTION:Abholung morgen\, Montag\, 10. Mai. Tonne am Vorabend mit gesch
+ lossenem Deckel rausstellen.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Restmülltonne heute Abend rausstellen
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-de-c47-tri-20270518@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270517
+DTEND;VALUE=DATE:20270518
+SUMMARY:Wertstofftonne heute Abend rausstellen
+DESCRIPTION:Abholung morgen\, Dienstag\, 18. Mai (wegen Pfingstmontag um ei
+ nen Tag verschoben). Tonne am Vorabend mit geschlossenem Deckel rausstelle
+ n.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Wertstofftonne heute Abend rausstellen
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-de-c47-om-20270524@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270523
+DTEND;VALUE=DATE:20270524
+SUMMARY:Restmülltonne heute Abend rausstellen
+DESCRIPTION:Abholung morgen\, Montag\, 24. Mai. Tonne am Vorabend mit gesch
+ lossenem Deckel rausstellen.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Restmülltonne heute Abend rausstellen
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-de-c47-tri-20270531@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270530
+DTEND;VALUE=DATE:20270531
+SUMMARY:Wertstofftonne heute Abend rausstellen
+DESCRIPTION:Abholung morgen\, Montag\, 31. Mai. Tonne am Vorabend mit gesch
+ lossenem Deckel rausstellen.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Wertstofftonne heute Abend rausstellen
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-de-c47-om-20270607@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270606
+DTEND;VALUE=DATE:20270607
+SUMMARY:Restmülltonne heute Abend rausstellen
+DESCRIPTION:Abholung morgen\, Montag\, 7. Juni. Tonne am Vorabend mit gesch
+ lossenem Deckel rausstellen.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Restmülltonne heute Abend rausstellen
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-de-c47-tri-20270614@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270613
+DTEND;VALUE=DATE:20270614
+SUMMARY:Wertstofftonne heute Abend rausstellen
+DESCRIPTION:Abholung morgen\, Montag\, 14. Juni. Tonne am Vorabend mit gesc
+ hlossenem Deckel rausstellen.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Wertstofftonne heute Abend rausstellen
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-de-c47-om-20270621@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270620
+DTEND;VALUE=DATE:20270621
+SUMMARY:Restmülltonne heute Abend rausstellen
+DESCRIPTION:Abholung morgen\, Montag\, 21. Juni. Tonne am Vorabend mit gesc
+ hlossenem Deckel rausstellen.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Restmülltonne heute Abend rausstellen
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-de-c47-tri-20270628@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270627
+DTEND;VALUE=DATE:20270628
+SUMMARY:Wertstofftonne heute Abend rausstellen
+DESCRIPTION:Abholung morgen\, Montag\, 28. Juni. Tonne am Vorabend mit gesc
+ hlossenem Deckel rausstellen.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Wertstofftonne heute Abend rausstellen
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-de-c47-om-20270705@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270704
+DTEND;VALUE=DATE:20270705
+SUMMARY:Restmülltonne heute Abend rausstellen
+DESCRIPTION:Abholung morgen\, Montag\, 5. Juli. Tonne am Vorabend mit gesch
+ lossenem Deckel rausstellen.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Restmülltonne heute Abend rausstellen
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-de-c47-tri-20270712@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270711
+DTEND;VALUE=DATE:20270712
+SUMMARY:Wertstofftonne heute Abend rausstellen
+DESCRIPTION:Abholung morgen\, Montag\, 12. Juli. Tonne am Vorabend mit gesc
+ hlossenem Deckel rausstellen.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Wertstofftonne heute Abend rausstellen
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-de-c47-om-20270719@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270718
+DTEND;VALUE=DATE:20270719
+SUMMARY:Restmülltonne heute Abend rausstellen
+DESCRIPTION:Abholung morgen\, Montag\, 19. Juli. Tonne am Vorabend mit gesc
+ hlossenem Deckel rausstellen.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Restmülltonne heute Abend rausstellen
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-de-c47-tri-20270726@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270725
+DTEND;VALUE=DATE:20270726
+SUMMARY:Wertstofftonne heute Abend rausstellen
+DESCRIPTION:Abholung morgen\, Montag\, 26. Juli. Tonne am Vorabend mit gesc
+ hlossenem Deckel rausstellen.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Wertstofftonne heute Abend rausstellen
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-de-c47-om-20270802@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270801
+DTEND;VALUE=DATE:20270802
+SUMMARY:Restmülltonne heute Abend rausstellen
+DESCRIPTION:Abholung morgen\, Montag\, 2. August. Tonne am Vorabend mit ges
+ chlossenem Deckel rausstellen.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Restmülltonne heute Abend rausstellen
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-de-c47-tri-20270809@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270808
+DTEND;VALUE=DATE:20270809
+SUMMARY:Wertstofftonne heute Abend rausstellen
+DESCRIPTION:Abholung morgen\, Montag\, 9. August. Tonne am Vorabend mit ges
+ chlossenem Deckel rausstellen.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Wertstofftonne heute Abend rausstellen
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-de-c47-om-20270816@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270815
+DTEND;VALUE=DATE:20270816
+SUMMARY:Restmülltonne heute Abend rausstellen
+DESCRIPTION:Abholung morgen\, Montag\, 16. August. Tonne am Vorabend mit ge
+ schlossenem Deckel rausstellen.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Restmülltonne heute Abend rausstellen
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-de-c47-tri-20270823@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270822
+DTEND;VALUE=DATE:20270823
+SUMMARY:Wertstofftonne heute Abend rausstellen
+DESCRIPTION:Abholung morgen\, Montag\, 23. August. Tonne am Vorabend mit ge
+ schlossenem Deckel rausstellen.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Wertstofftonne heute Abend rausstellen
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-de-c47-om-20270830@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270829
+DTEND;VALUE=DATE:20270830
+SUMMARY:Restmülltonne heute Abend rausstellen
+DESCRIPTION:Abholung morgen\, Montag\, 30. August. Tonne am Vorabend mit ge
+ schlossenem Deckel rausstellen.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Restmülltonne heute Abend rausstellen
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-de-c47-tri-20270906@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270905
+DTEND;VALUE=DATE:20270906
+SUMMARY:Wertstofftonne heute Abend rausstellen
+DESCRIPTION:Abholung morgen\, Montag\, 6. September. Tonne am Vorabend mit 
+ geschlossenem Deckel rausstellen.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Wertstofftonne heute Abend rausstellen
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-de-c47-om-20270913@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270912
+DTEND;VALUE=DATE:20270913
+SUMMARY:Restmülltonne heute Abend rausstellen
+DESCRIPTION:Abholung morgen\, Montag\, 13. September. Tonne am Vorabend mit
+  geschlossenem Deckel rausstellen.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Restmülltonne heute Abend rausstellen
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-de-c47-tri-20270920@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270919
+DTEND;VALUE=DATE:20270920
+SUMMARY:Wertstofftonne heute Abend rausstellen
+DESCRIPTION:Abholung morgen\, Montag\, 20. September. Tonne am Vorabend mit
+  geschlossenem Deckel rausstellen.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Wertstofftonne heute Abend rausstellen
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-de-c47-om-20270927@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270926
+DTEND;VALUE=DATE:20270927
+SUMMARY:Restmülltonne heute Abend rausstellen
+DESCRIPTION:Abholung morgen\, Montag\, 27. September. Tonne am Vorabend mit
+  geschlossenem Deckel rausstellen.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Restmülltonne heute Abend rausstellen
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-de-c47-tri-20271004@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20271003
+DTEND;VALUE=DATE:20271004
+SUMMARY:Wertstofftonne heute Abend rausstellen
+DESCRIPTION:Abholung morgen\, Montag\, 4. Oktober. Tonne am Vorabend mit ge
+ schlossenem Deckel rausstellen.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Wertstofftonne heute Abend rausstellen
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-de-c47-om-20271011@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20271010
+DTEND;VALUE=DATE:20271011
+SUMMARY:Restmülltonne heute Abend rausstellen
+DESCRIPTION:Abholung morgen\, Montag\, 11. Oktober. Tonne am Vorabend mit g
+ eschlossenem Deckel rausstellen.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Restmülltonne heute Abend rausstellen
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-de-c47-tri-20271018@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20271017
+DTEND;VALUE=DATE:20271018
+SUMMARY:Wertstofftonne heute Abend rausstellen
+DESCRIPTION:Abholung morgen\, Montag\, 18. Oktober. Tonne am Vorabend mit g
+ eschlossenem Deckel rausstellen.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Wertstofftonne heute Abend rausstellen
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-de-c47-om-20271025@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20271024
+DTEND;VALUE=DATE:20271025
+SUMMARY:Restmülltonne heute Abend rausstellen
+DESCRIPTION:Abholung morgen\, Montag\, 25. Oktober. Tonne am Vorabend mit g
+ eschlossenem Deckel rausstellen.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Restmülltonne heute Abend rausstellen
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-de-c47-tri-20271102@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20271101
+DTEND;VALUE=DATE:20271102
+SUMMARY:Wertstofftonne heute Abend rausstellen
+DESCRIPTION:Abholung morgen\, Dienstag\, 2. November (wegen Allerheiligen u
+ m einen Tag verschoben). Tonne am Vorabend mit geschlossenem Deckel rausst
+ ellen.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Wertstofftonne heute Abend rausstellen
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-de-c47-om-20271108@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20271107
+DTEND;VALUE=DATE:20271108
+SUMMARY:Restmülltonne heute Abend rausstellen
+DESCRIPTION:Abholung morgen\, Montag\, 8. November. Tonne am Vorabend mit g
+ eschlossenem Deckel rausstellen.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Restmülltonne heute Abend rausstellen
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-de-c47-tri-20271115@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20271114
+DTEND;VALUE=DATE:20271115
+SUMMARY:Wertstofftonne heute Abend rausstellen
+DESCRIPTION:Abholung morgen\, Montag\, 15. November. Tonne am Vorabend mit 
+ geschlossenem Deckel rausstellen.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Wertstofftonne heute Abend rausstellen
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-de-c47-om-20271122@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20271121
+DTEND;VALUE=DATE:20271122
+SUMMARY:Restmülltonne heute Abend rausstellen
+DESCRIPTION:Abholung morgen\, Montag\, 22. November. Tonne am Vorabend mit 
+ geschlossenem Deckel rausstellen.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Restmülltonne heute Abend rausstellen
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-de-c47-tri-20271129@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20271128
+DTEND;VALUE=DATE:20271129
+SUMMARY:Wertstofftonne heute Abend rausstellen
+DESCRIPTION:Abholung morgen\, Montag\, 29. November. Tonne am Vorabend mit 
+ geschlossenem Deckel rausstellen.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Wertstofftonne heute Abend rausstellen
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-de-c47-om-20271206@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20271205
+DTEND;VALUE=DATE:20271206
+SUMMARY:Restmülltonne heute Abend rausstellen
+DESCRIPTION:Abholung morgen\, Montag\, 6. Dezember. Tonne am Vorabend mit g
+ eschlossenem Deckel rausstellen.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Restmülltonne heute Abend rausstellen
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-de-c47-tri-20271213@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20271212
+DTEND;VALUE=DATE:20271213
+SUMMARY:Wertstofftonne heute Abend rausstellen
+DESCRIPTION:Abholung morgen\, Montag\, 13. Dezember. Tonne am Vorabend mit 
+ geschlossenem Deckel rausstellen.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Wertstofftonne heute Abend rausstellen
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-de-c47-om-20271220@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20271219
+DTEND;VALUE=DATE:20271220
+SUMMARY:Restmülltonne heute Abend rausstellen
+DESCRIPTION:Abholung morgen\, Montag\, 20. Dezember. Tonne am Vorabend mit 
+ geschlossenem Deckel rausstellen.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Restmülltonne heute Abend rausstellen
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-de-c47-tri-20271227@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20271226
+DTEND;VALUE=DATE:20271227
+SUMMARY:Wertstofftonne heute Abend rausstellen
+DESCRIPTION:Abholung morgen\, Montag\, 27. Dezember. Tonne am Vorabend mit 
+ geschlossenem Deckel rausstellen.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Wertstofftonne heute Abend rausstellen
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-de-c47-pneus-20270420@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270420
+DTEND;VALUE=DATE:20270425
+SUMMARY:Reifensammlung in den Wertstoffhöfen
+DESCRIPTION:In den Wertstoffhöfen Lauterbourg\, Niederbronn-les-Bains\, So
+ ultz-sous-Forêts\, Wissembourg und Woerth\, während der Öffnungszeiten.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-de-c47-pneus-20271005@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20271005
+DTEND;VALUE=DATE:20271010
+SUMMARY:Reifensammlung in den Wertstoffhöfen
+DESCRIPTION:In den Wertstoffhöfen Lauterbourg\, Niederbronn-les-Bains\, So
+ ultz-sous-Forêts\, Wissembourg und Woerth\, während der Öffnungszeiten.
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

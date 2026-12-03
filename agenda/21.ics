@@ -1,0 +1,889 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Poubelles Nord Alsace//Abonnement//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Poubelles · Buhl\, Croettwiller\, Kaidenbourg\, Siegen\, Trim
+ bach
+X-WR-CALDESC:Jours de ramassage des poubelles (calendrier du SMICTOM Nord A
+ lsace)\, avec l’appli Poubelles Nord Alsace. Appli non officielle : en c
+ as de doute\, le calendrier officiel fait foi.
+X-WR-TIMEZONE:Europe/Paris
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:abo-fr-c21-om-20261202@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20261201
+DTEND;VALUE=DATE:20261202
+SUMMARY:Sortir les ordures ménagères ce soir
+DESCRIPTION:Ramassage demain\, mercredi 2 décembre. Bac à sortir la veill
+ e au soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir les ordures ménagères ce soir
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-tri-20261214@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+SUMMARY:Sortir le bac de tri ce soir
+DESCRIPTION:Ramassage demain\, lundi 14 décembre. Bac à sortir la veille 
+ au soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir le bac de tri ce soir
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-om-20261216@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+SUMMARY:Sortir les ordures ménagères ce soir
+DESCRIPTION:Ramassage demain\, mercredi 16 décembre. Bac à sortir la veil
+ le au soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir les ordures ménagères ce soir
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-tri-20261228@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:Sortir le bac de tri ce soir
+DESCRIPTION:Ramassage demain\, lundi 28 décembre. Bac à sortir la veille 
+ au soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir le bac de tri ce soir
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-om-20261230@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:Sortir les ordures ménagères ce soir
+DESCRIPTION:Ramassage demain\, mercredi 30 décembre. Bac à sortir la veil
+ le au soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir les ordures ménagères ce soir
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-tri-20270111@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Sortir le bac de tri ce soir
+DESCRIPTION:Ramassage demain\, lundi 11 janvier. Bac à sortir la veille au
+  soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir le bac de tri ce soir
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-om-20270113@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270112
+DTEND;VALUE=DATE:20270113
+SUMMARY:Sortir les ordures ménagères ce soir
+DESCRIPTION:Ramassage demain\, mercredi 13 janvier. Bac à sortir la veille
+  au soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir les ordures ménagères ce soir
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-tri-20270125@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:Sortir le bac de tri ce soir
+DESCRIPTION:Ramassage demain\, lundi 25 janvier. Bac à sortir la veille au
+  soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir le bac de tri ce soir
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-om-20270127@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270126
+DTEND;VALUE=DATE:20270127
+SUMMARY:Sortir les ordures ménagères ce soir
+DESCRIPTION:Ramassage demain\, mercredi 27 janvier. Bac à sortir la veille
+  au soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir les ordures ménagères ce soir
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-tri-20270208@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270207
+DTEND;VALUE=DATE:20270208
+SUMMARY:Sortir le bac de tri ce soir
+DESCRIPTION:Ramassage demain\, lundi 8 février. Bac à sortir la veille au
+  soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir le bac de tri ce soir
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-om-20270210@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270209
+DTEND;VALUE=DATE:20270210
+SUMMARY:Sortir les ordures ménagères ce soir
+DESCRIPTION:Ramassage demain\, mercredi 10 février. Bac à sortir la veill
+ e au soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir les ordures ménagères ce soir
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-tri-20270222@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270221
+DTEND;VALUE=DATE:20270222
+SUMMARY:Sortir le bac de tri ce soir
+DESCRIPTION:Ramassage demain\, lundi 22 février. Bac à sortir la veille a
+ u soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir le bac de tri ce soir
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-om-20270224@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270223
+DTEND;VALUE=DATE:20270224
+SUMMARY:Sortir les ordures ménagères ce soir
+DESCRIPTION:Ramassage demain\, mercredi 24 février. Bac à sortir la veill
+ e au soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir les ordures ménagères ce soir
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-tri-20270308@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270307
+DTEND;VALUE=DATE:20270308
+SUMMARY:Sortir le bac de tri ce soir
+DESCRIPTION:Ramassage demain\, lundi 8 mars. Bac à sortir la veille au soi
+ r\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir le bac de tri ce soir
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-om-20270310@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270309
+DTEND;VALUE=DATE:20270310
+SUMMARY:Sortir les ordures ménagères ce soir
+DESCRIPTION:Ramassage demain\, mercredi 10 mars. Bac à sortir la veille au
+  soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir les ordures ménagères ce soir
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-tri-20270322@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270321
+DTEND;VALUE=DATE:20270322
+SUMMARY:Sortir le bac de tri ce soir
+DESCRIPTION:Ramassage demain\, lundi 22 mars. Bac à sortir la veille au so
+ ir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir le bac de tri ce soir
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-om-20270324@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270323
+DTEND;VALUE=DATE:20270324
+SUMMARY:Sortir les ordures ménagères ce soir
+DESCRIPTION:Ramassage demain\, mercredi 24 mars. Bac à sortir la veille au
+  soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir les ordures ménagères ce soir
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-tri-20270405@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270404
+DTEND;VALUE=DATE:20270405
+SUMMARY:Sortir le bac de tri ce soir
+DESCRIPTION:Ramassage demain\, lundi 5 avril. Bac à sortir la veille au so
+ ir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir le bac de tri ce soir
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-om-20270407@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270406
+DTEND;VALUE=DATE:20270407
+SUMMARY:Sortir les ordures ménagères ce soir
+DESCRIPTION:Ramassage demain\, mercredi 7 avril. Bac à sortir la veille au
+  soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir les ordures ménagères ce soir
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-tri-20270419@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270418
+DTEND;VALUE=DATE:20270419
+SUMMARY:Sortir le bac de tri ce soir
+DESCRIPTION:Ramassage demain\, lundi 19 avril. Bac à sortir la veille au s
+ oir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir le bac de tri ce soir
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-om-20270421@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270420
+DTEND;VALUE=DATE:20270421
+SUMMARY:Sortir les ordures ménagères ce soir
+DESCRIPTION:Ramassage demain\, mercredi 21 avril. Bac à sortir la veille a
+ u soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir les ordures ménagères ce soir
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-tri-20270503@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270502
+DTEND;VALUE=DATE:20270503
+SUMMARY:Sortir le bac de tri ce soir
+DESCRIPTION:Ramassage demain\, lundi 3 mai. Bac à sortir la veille au soir
+ \, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir le bac de tri ce soir
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-om-20270505@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270504
+DTEND;VALUE=DATE:20270505
+SUMMARY:Sortir les ordures ménagères ce soir
+DESCRIPTION:Ramassage demain\, mercredi 5 mai. Bac à sortir la veille au s
+ oir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir les ordures ménagères ce soir
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-tri-20270518@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270517
+DTEND;VALUE=DATE:20270518
+SUMMARY:Sortir le bac de tri ce soir
+DESCRIPTION:Ramassage demain\, mardi 18 mai (décalé d’un jour : lundi d
+ e Pentecôte). Bac à sortir la veille au soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir le bac de tri ce soir
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-om-20270520@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270519
+DTEND;VALUE=DATE:20270520
+SUMMARY:Sortir les ordures ménagères ce soir
+DESCRIPTION:Ramassage demain\, jeudi 20 mai (décalé d’un jour : lundi d
+ e Pentecôte). Bac à sortir la veille au soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir les ordures ménagères ce soir
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-tri-20270531@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270530
+DTEND;VALUE=DATE:20270531
+SUMMARY:Sortir le bac de tri ce soir
+DESCRIPTION:Ramassage demain\, lundi 31 mai. Bac à sortir la veille au soi
+ r\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir le bac de tri ce soir
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-om-20270602@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270601
+DTEND;VALUE=DATE:20270602
+SUMMARY:Sortir les ordures ménagères ce soir
+DESCRIPTION:Ramassage demain\, mercredi 2 juin. Bac à sortir la veille au 
+ soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir les ordures ménagères ce soir
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-tri-20270614@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270613
+DTEND;VALUE=DATE:20270614
+SUMMARY:Sortir le bac de tri ce soir
+DESCRIPTION:Ramassage demain\, lundi 14 juin. Bac à sortir la veille au so
+ ir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir le bac de tri ce soir
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-om-20270616@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270615
+DTEND;VALUE=DATE:20270616
+SUMMARY:Sortir les ordures ménagères ce soir
+DESCRIPTION:Ramassage demain\, mercredi 16 juin. Bac à sortir la veille au
+  soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir les ordures ménagères ce soir
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-tri-20270628@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270627
+DTEND;VALUE=DATE:20270628
+SUMMARY:Sortir le bac de tri ce soir
+DESCRIPTION:Ramassage demain\, lundi 28 juin. Bac à sortir la veille au so
+ ir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir le bac de tri ce soir
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-om-20270630@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270629
+DTEND;VALUE=DATE:20270630
+SUMMARY:Sortir les ordures ménagères ce soir
+DESCRIPTION:Ramassage demain\, mercredi 30 juin. Bac à sortir la veille au
+  soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir les ordures ménagères ce soir
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-tri-20270712@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270711
+DTEND;VALUE=DATE:20270712
+SUMMARY:Sortir le bac de tri ce soir
+DESCRIPTION:Ramassage demain\, lundi 12 juillet. Bac à sortir la veille au
+  soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir le bac de tri ce soir
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-om-20270715@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270714
+DTEND;VALUE=DATE:20270715
+SUMMARY:Sortir les ordures ménagères ce soir
+DESCRIPTION:Ramassage demain\, jeudi 15 juillet (décalé d’un jour : fê
+ te nationale). Bac à sortir la veille au soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir les ordures ménagères ce soir
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-tri-20270726@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270725
+DTEND;VALUE=DATE:20270726
+SUMMARY:Sortir le bac de tri ce soir
+DESCRIPTION:Ramassage demain\, lundi 26 juillet. Bac à sortir la veille au
+  soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir le bac de tri ce soir
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-om-20270728@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270727
+DTEND;VALUE=DATE:20270728
+SUMMARY:Sortir les ordures ménagères ce soir
+DESCRIPTION:Ramassage demain\, mercredi 28 juillet. Bac à sortir la veille
+  au soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir les ordures ménagères ce soir
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-tri-20270809@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270808
+DTEND;VALUE=DATE:20270809
+SUMMARY:Sortir le bac de tri ce soir
+DESCRIPTION:Ramassage demain\, lundi 9 août. Bac à sortir la veille au so
+ ir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir le bac de tri ce soir
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-om-20270811@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270810
+DTEND;VALUE=DATE:20270811
+SUMMARY:Sortir les ordures ménagères ce soir
+DESCRIPTION:Ramassage demain\, mercredi 11 août. Bac à sortir la veille a
+ u soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir les ordures ménagères ce soir
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-tri-20270823@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270822
+DTEND;VALUE=DATE:20270823
+SUMMARY:Sortir le bac de tri ce soir
+DESCRIPTION:Ramassage demain\, lundi 23 août. Bac à sortir la veille au s
+ oir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir le bac de tri ce soir
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-om-20270825@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270824
+DTEND;VALUE=DATE:20270825
+SUMMARY:Sortir les ordures ménagères ce soir
+DESCRIPTION:Ramassage demain\, mercredi 25 août. Bac à sortir la veille a
+ u soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir les ordures ménagères ce soir
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-tri-20270906@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270905
+DTEND;VALUE=DATE:20270906
+SUMMARY:Sortir le bac de tri ce soir
+DESCRIPTION:Ramassage demain\, lundi 6 septembre. Bac à sortir la veille a
+ u soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir le bac de tri ce soir
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-om-20270908@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270907
+DTEND;VALUE=DATE:20270908
+SUMMARY:Sortir les ordures ménagères ce soir
+DESCRIPTION:Ramassage demain\, mercredi 8 septembre. Bac à sortir la veill
+ e au soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir les ordures ménagères ce soir
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-tri-20270920@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270919
+DTEND;VALUE=DATE:20270920
+SUMMARY:Sortir le bac de tri ce soir
+DESCRIPTION:Ramassage demain\, lundi 20 septembre. Bac à sortir la veille 
+ au soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir le bac de tri ce soir
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-om-20270922@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270921
+DTEND;VALUE=DATE:20270922
+SUMMARY:Sortir les ordures ménagères ce soir
+DESCRIPTION:Ramassage demain\, mercredi 22 septembre. Bac à sortir la veil
+ le au soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir les ordures ménagères ce soir
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-tri-20271004@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20271003
+DTEND;VALUE=DATE:20271004
+SUMMARY:Sortir le bac de tri ce soir
+DESCRIPTION:Ramassage demain\, lundi 4 octobre. Bac à sortir la veille au 
+ soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir le bac de tri ce soir
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-om-20271006@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20271005
+DTEND;VALUE=DATE:20271006
+SUMMARY:Sortir les ordures ménagères ce soir
+DESCRIPTION:Ramassage demain\, mercredi 6 octobre. Bac à sortir la veille 
+ au soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir les ordures ménagères ce soir
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-tri-20271018@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20271017
+DTEND;VALUE=DATE:20271018
+SUMMARY:Sortir le bac de tri ce soir
+DESCRIPTION:Ramassage demain\, lundi 18 octobre. Bac à sortir la veille au
+  soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir le bac de tri ce soir
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-om-20271020@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20271019
+DTEND;VALUE=DATE:20271020
+SUMMARY:Sortir les ordures ménagères ce soir
+DESCRIPTION:Ramassage demain\, mercredi 20 octobre. Bac à sortir la veille
+  au soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir les ordures ménagères ce soir
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-tri-20271102@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20271101
+DTEND;VALUE=DATE:20271102
+SUMMARY:Sortir le bac de tri ce soir
+DESCRIPTION:Ramassage demain\, mardi 2 novembre (décalé d’un jour : Tou
+ ssaint). Bac à sortir la veille au soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir le bac de tri ce soir
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-om-20271104@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20271103
+DTEND;VALUE=DATE:20271104
+SUMMARY:Sortir les ordures ménagères ce soir
+DESCRIPTION:Ramassage demain\, jeudi 4 novembre (décalé d’un jour : Tou
+ ssaint). Bac à sortir la veille au soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir les ordures ménagères ce soir
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-tri-20271115@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20271114
+DTEND;VALUE=DATE:20271115
+SUMMARY:Sortir le bac de tri ce soir
+DESCRIPTION:Ramassage demain\, lundi 15 novembre. Bac à sortir la veille a
+ u soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir le bac de tri ce soir
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-om-20271117@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20271116
+DTEND;VALUE=DATE:20271117
+SUMMARY:Sortir les ordures ménagères ce soir
+DESCRIPTION:Ramassage demain\, mercredi 17 novembre. Bac à sortir la veill
+ e au soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir les ordures ménagères ce soir
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-tri-20271129@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20271128
+DTEND;VALUE=DATE:20271129
+SUMMARY:Sortir le bac de tri ce soir
+DESCRIPTION:Ramassage demain\, lundi 29 novembre. Bac à sortir la veille a
+ u soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir le bac de tri ce soir
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-om-20271201@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20271130
+DTEND;VALUE=DATE:20271201
+SUMMARY:Sortir les ordures ménagères ce soir
+DESCRIPTION:Ramassage demain\, mercredi 1er décembre. Bac à sortir la vei
+ lle au soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir les ordures ménagères ce soir
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-tri-20271213@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20271212
+DTEND;VALUE=DATE:20271213
+SUMMARY:Sortir le bac de tri ce soir
+DESCRIPTION:Ramassage demain\, lundi 13 décembre. Bac à sortir la veille 
+ au soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir le bac de tri ce soir
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-om-20271215@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20271214
+DTEND;VALUE=DATE:20271215
+SUMMARY:Sortir les ordures ménagères ce soir
+DESCRIPTION:Ramassage demain\, mercredi 15 décembre. Bac à sortir la veil
+ le au soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir les ordures ménagères ce soir
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-tri-20271227@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20271226
+DTEND;VALUE=DATE:20271227
+SUMMARY:Sortir le bac de tri ce soir
+DESCRIPTION:Ramassage demain\, lundi 27 décembre. Bac à sortir la veille 
+ au soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir le bac de tri ce soir
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-om-20271229@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20271228
+DTEND;VALUE=DATE:20271229
+SUMMARY:Sortir les ordures ménagères ce soir
+DESCRIPTION:Ramassage demain\, mercredi 29 décembre. Bac à sortir la veil
+ le au soir\, couvercle fermé.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sortir les ordures ménagères ce soir
+TRIGGER;RELATED=START:PT19H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-pneus-20270420@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20270420
+DTEND;VALUE=DATE:20270425
+SUMMARY:Collecte des pneus en déchèterie
+DESCRIPTION:Aux déchèteries de Lauterbourg\, Niederbronn-les-Bains\, Soul
+ tz-sous-Forêts\, Wissembourg et Woerth\, aux heures d’ouverture.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:abo-fr-c21-pneus-20271005@poubelles-nord-alsace
+DTSTAMP:20261203T173235Z
+DTSTART;VALUE=DATE:20271005
+DTEND;VALUE=DATE:20271010
+SUMMARY:Collecte des pneus en déchèterie
+DESCRIPTION:Aux déchèteries de Lauterbourg\, Niederbronn-les-Bains\, Soul
+ tz-sous-Forêts\, Wissembourg et Woerth\, aux heures d’ouverture.
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

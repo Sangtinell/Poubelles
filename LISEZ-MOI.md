@@ -3,7 +3,7 @@
 Appli gratuite et non officielle des jours de ramassage des 113 localités du SMICTOM Nord Alsace, en français et en allemand : https://sangtinell.github.io/Poubelles/
 
 - Calendrier de chaque commune (jours fériés compris), « Où jeter ? », bornes et déchèteries.
-- Notification la veille au soir (Android et iPhone), sans compte.
+- Notification la veille du ramassage, à l'heure choisie (Android et iPhone), sans compte.
 - Calendriers comparés chaque nuit aux PDF officiels du SMICTOM et mis à jour automatiquement.
 
 Mise en route : voir [GUIDE-MISE-EN-ROUTE.md](GUIDE-MISE-EN-ROUTE.md).

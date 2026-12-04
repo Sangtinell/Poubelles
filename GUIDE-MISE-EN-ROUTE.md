@@ -6,7 +6,7 @@ Une fois en place :
 
 - **Chaque nuit vers 3 h 40**, GitHub relit les calendriers PDF officiels du SMICTOM. S'ils ont changé et que tout se vérifie, l'appli et les notifications se mettent à jour seules. Tu reçois un mail « mis à jour automatiquement ».
 - **Si quelque chose ne colle pas** (PDF illisible, changement trop gros, communes redistribuées), rien n'est modifié et tu reçois un mail « vérification nécessaire ». Envoie-moi son contenu.
-- **Chaque soir**, le serveur Cloudflare envoie la notification aux téléphones inscrits, à l'heure que chacun a choisie (17 h à 22 h).
+- **La veille de chaque ramassage**, le serveur Cloudflare envoie la notification aux téléphones inscrits, à l'heure que chacun a choisie (n'importe quelle heure, à la minute près).
 
 ---
 
@@ -64,6 +64,7 @@ Les clés de sécurité des notifications sont créées toutes seules par le ser
 
 - **Tu n'as rien à faire.** Pour forcer une vérification : **Actions → Run workflow**.
 - **Si tu reçois « vérification nécessaire »**, l'appli garde les anciennes données. Envoie-moi le mail, on corrige ensemble.
+- **Quand je t'envoie un nouveau `worker.js`** : dans Cloudflare, ouvre le Worker `poubelles`, **Edit code**, efface tout, colle le nouveau code, puis **Deploy**. Fais-le avant de mettre les autres fichiers sur GitHub. La base de données se met à jour toute seule et les téléphones déjà inscrits gardent leurs réglages.
 - **Quand le calendrier 2028 sera publié** (vers novembre 2027), il sera ajouté tout seul, à condition que les communes gardent les mêmes numéros de calendrier. Sinon, tu recevras un mail.
 - **Limites de l'offre gratuite** : Cloudflare permet 100 000 requêtes par jour. Le serveur en utilise environ 1 500 pour lui-même, ce qui laisse de la marge pour des milliers d'habitants.
 

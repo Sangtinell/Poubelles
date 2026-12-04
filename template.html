@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Poubelles Nord Alsace</title>
+<meta name="description" content="Jours de ramassage des poubelles, où jeter, points de dépôt et autocollants de tri, pour les 113 communes et hameaux du SMICTOM Nord Alsace.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131211" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Poubelles">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<style>
+/*FONTS*/
+/* VOICE everyday: a neighbour's practical tool, clear and calm, usable by elderly people
+   IDEA the paper collection calendar on the fridge, and the bin waiting on the kerb the evening before
+   COLOUR white ground, ink #1d1b18; band in the next bin's colour: brown #7a3b1c or yellow #f4c20d
+   TYPE condensed bold for headings (Roboto, embedded), system font for text: no outside font server
+   LAYOUT commune first, then four tabs at the bottom: collections, where to throw, where to drop, stickers */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#131211);--ink:light-dark(#1d1b18,#f1eee7);--mut:light-dark(#5c574f,#b3ada2);--line:light-dark(#e6e2da,#2e2c29);--panel:light-dark(#f5f3ee,#1c1b19);--om:#7a3b1c;--tri:#f4c20d;--bio:#4d8a2a;--verre:#1f6b57;--tex:#7b4a9a;--dech:#3b4a5a;--pharma:#1f8a4c;--pn:#d94b8c;--fe:#8b8d92;--fe-ink:#fff;--brand:#f4c20d;--dark:#1d1b18;--tri-ink:#1d1b18;--tri-lid:#f4c20d;--tri-dk:#8f7300;--tri-lt:#ffe68a;--tri-tint:#fff4c2;--tri-acc:#f4c20d;--tri-ha:#1d1b18;--tri-icf:#fff;--tri-ica:#fff6c8;--om-ink:#fff;--om-lid:#a5552c;--om-dk:#3a1806;--om-lt:#cf7f50;--om-tint:#f3e3d9;--om-acc:#c98a60;--om-ha:#c98a60;--om-icf:#a5552c;--om-ica:#e9a77f;--bio-ink:#fff;--bio-tint:#e5f0dc;--bio-acc:#f39b38;--bio-ha:#f39b38;--bio-icf:#6aa845;--bio-ica:#f39b38;--verre-ink:#fff;--verre-tint:#dcefe8;--verre-acc:#7cc9ae;--verre-ha:#7cc9ae;--verre-icf:#2f8c74;--verre-ica:#9fd9c6;--cond:"PC","Roboto Condensed","Arial Narrow",sans-serif-condensed,system-ui,sans-serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--nav:calc(64px + env(safe-area-inset-bottom,0px))}
+:root[data-taille="2"]{font-size:112.5%}:root[data-taille="3"]{font-size:125%}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:1rem/1.55 var(--sans);overflow-x:clip}
+body.nav{padding-bottom:var(--nav)}
+h1,h2,h3,.big,.hDate,.dt b,.tel,.cond{font-family:var(--cond);line-height:1.05;letter-spacing:-.005em;margin:0}
+a{color:inherit}
+button{font-family:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+.narrow{max-width:820px}
+.band{padding:clamp(26px,4vw,48px) max(5vw,16px)}
+.top{padding-block:18px 16px}
+.hd{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:6px 24px}
+h1{font-size:clamp(2rem,4.4vw,2.75rem);font-weight:700;text-wrap:balance}
+.sub{margin:8px 0 0;font-size:1.19rem;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.sub b{font-weight:600}
+.chg,.aa{font:600 1rem var(--sans);min-height:42px;padding:6px 14px;border-radius:999px;border:1px solid light-dark(#cfcac0,#45423d);background:var(--bg);color:var(--ink);cursor:pointer}
+.aa{display:inline-flex;align-items:center;gap:6px}
+.aa b{font:700 1.25rem var(--cond)}
+.vois{margin:4px 0 0;color:var(--mut);font-size:.94rem}
+.favs{margin:8px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.favs>span{color:var(--mut);font-size:.94rem}
+.favs button{font:600 .94rem var(--sans);min-height:40px;padding:4px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.pfavs{margin:0 0 18px}
+.pfavs h3{font-size:1.35rem;margin:0 0 8px}
+.lieux li.fav{display:flex;gap:6px}
+.lieux li.fav button[data-slug]{flex:1}
+.lieux .rm{width:54px;flex:none;text-align:center;font-size:1.3rem;color:var(--mut)}
+.hdr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.today{margin:0;color:var(--mut);white-space:nowrap}
+body.compact .top h1,body.compact .vois,body.compact .today,body.compact .inst,body.compact .aa{display:none}
+body.compact .top{padding-block:10px 8px}body.compact .sub{margin-top:0}body.compact .hd{align-items:center}
+.inst{background:var(--ink);color:var(--bg);padding:14px max(5vw,16px)}
+.instw{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.instw p{margin:0;font-size:1.06rem;flex:1 1 260px}
+.instw button{font:700 1.12rem var(--sans);min-height:50px;padding:10px 22px;border-radius:10px;border:0;background:var(--brand);color:var(--dark);cursor:pointer}
+.instw .help{flex-basis:100%}
+.picker{background:var(--panel);border-bottom:1px solid var(--line)}
+.pk{max-width:760px}
+.pk h2{font-size:clamp(1.9rem,4vw,2.5rem);font-weight:700;margin-bottom:8px}
+.pk label{margin-top:14px}
+input[type=search]{font:1.12rem var(--sans);width:100%;min-height:54px;padding:10px 16px;border-radius:12px;border:2px solid light-dark(#cfcac0,#45423d);background:var(--bg);color:var(--ink)}
+.lieux{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.lieux button{width:100%;min-height:54px;padding:10px 14px;text-align:left;font:600 1.12rem var(--sans);border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.lieux button:hover{border-color:var(--ink)}
+.lieux .none{grid-column:1/-1;color:var(--mut);padding:10px 0}
+.link{margin-top:14px;font:600 1.06rem var(--sans);background:none;border:0;color:var(--ink);text-decoration:underline;cursor:pointer;min-height:44px;padding:0}
+.hero{padding:clamp(22px,4vw,44px) max(5vw,16px) 0;background:var(--tri);color:var(--tri-ink)}
+.hero[data-t=om]{background:var(--om);color:var(--om-ink)}
+.hero[data-t=none]{background:var(--panel);color:var(--ink)}
+.hg{display:grid;grid-template-columns:minmax(0,1fr) clamp(118px,30vw,290px);gap:12px 28px;align-items:end}
+.ht{padding-bottom:clamp(24px,4vw,44px)}
+.lab{margin:0 0 6px;font-weight:600;font-size:1.06rem}
+.big{font-size:clamp(2.75rem,7.2vw,5rem);font-weight:700;text-wrap:balance}
+.hDate{font-size:clamp(1.5rem,3.4vw,2.25rem);font-weight:600;margin:6px 0 14px}
+.hStat{margin:0;font-size:1.12rem;max-width:32em}
+.hShift{margin:12px 0 0;display:inline-block;padding:4px 10px;border-radius:6px;background:rgba(0,0,0,.16);font-weight:600}
+.hNext{margin:14px 0 0}
+.hp svg{display:block;width:100%;height:auto}
+.kerb{height:18px;margin:0 calc(-1*max(5vw,16px));background:rgba(0,0,0,.2);border-top:3px solid rgba(255,255,255,.4)}
+.lid{fill:var(--tri-lid);stroke:var(--tri-dk);stroke-width:2}.lidl{fill:var(--tri-lt)}.stk0{fill:var(--tri-lid)}
+.hero[data-t=om] .lid{fill:var(--om-lid);stroke:var(--om-dk)}.hero[data-t=om] .lidl{fill:var(--om-lt)}.hero[data-t=om] .stk0{fill:var(--om-lid)}
+.hero[data-t=none] .lid,.hero[data-t=none] .stk0{fill:var(--fe);stroke:#55575c}.hero[data-t=none] .lidl{fill:#b9bbbf}
+@media(prefers-reduced-motion:no-preference){.roll{animation:roll 1s cubic-bezier(.2,.8,.25,1) both;transform-box:fill-box;transform-origin:50% 100%}}
+@keyframes roll{from{transform:translateX(60%) rotate(7deg);opacity:0}to{transform:none;opacity:1}}
+h2{font-size:clamp(1.75rem,3.2vw,2.12rem);font-weight:700;margin-bottom:14px}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px 44px;align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.note{margin:-6px 0 12px;font-weight:600}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:14px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.dt{display:grid;justify-items:center;line-height:1}
+.dt b{font-size:2.12rem;font-weight:700}
+.dt span{font-size:.88rem;color:var(--mut);margin-top:3px}
+.ty{margin:0;font-weight:600;font-size:1.06rem;display:flex;align-items:center;gap:8px}
+.sw{width:14px;height:14px;border-radius:3px;flex:none;background:var(--tri)}
+.row.om .sw{background:var(--om)}
+.ev{margin:2px 0 0;color:var(--mut);font-size:.94rem}
+.sh{margin:4px 0 0;font-size:.88rem;font-weight:600;color:light-dark(#8a4b00,#f4c20d)}
+.badge{font-weight:700;font-size:.88rem;padding:4px 10px;border-radius:999px;background:var(--ink);color:var(--bg);white-space:nowrap}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px}
+.panel p{margin:0 0 12px}
+.panel h3{font-size:1.5rem;font-weight:700;margin:20px 0 8px;padding-top:18px;border-top:1px solid var(--line)}
+.panel h3.first{margin-top:6px}
+label,legend{display:block;font-weight:600;margin-bottom:6px}
+#agenda>summary{font-size:1.1rem}#notifIos ol{padding-left:20px}
+input[type=time]{font:1rem var(--sans);min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid light-dark(#cfcac0,#45423d);background:var(--bg);color:var(--ink);width:min(100%,190px)}
+.btns{display:grid;gap:10px;margin:16px 0 14px}
+.btn{display:grid;min-height:52px;padding:9px 16px;border-radius:10px;text-decoration:none;font-weight:600;font-size:1.06rem;line-height:1.25}
+button.btn{border:0;font:inherit;font-weight:600;font-size:1.06rem;text-align:left;cursor:pointer;width:100%}
+.btn small{font-weight:500;font-size:.88rem;opacity:.9}
+.btn.tri{background:var(--tri);color:var(--tri-ink)}.btn.om{background:var(--om);color:var(--om-ink)}.btn.brand{background:var(--brand);color:var(--dark)}.btn.ics,.btn.dark{background:var(--ink);color:var(--bg)}
+.btn.share{background:var(--bg);color:var(--ink);border:1px solid light-dark(#cfcac0,#45423d)}
+button.btn.inline{width:auto;display:inline-grid;text-align:center}
+.btn:hover{filter:brightness(1.06)}
+.btn:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.small{font-size:.94rem;color:var(--mut)}
+details{border-top:1px solid var(--line);margin-top:4px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+details ol{margin:0 0 4px;padding-left:20px}
+.cal{background:var(--panel);border-block:1px solid var(--line)}
+.calhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 24px;margin-bottom:20px}
+.calhead h2{margin:0}
+.legend{list-style:none;display:flex;flex-wrap:wrap;gap:6px 16px;margin:0;padding:0;font-size:.94rem}
+.legend li{display:flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border-radius:3px;flex:none}
+.legend .tdl{box-shadow:inset 0 0 0 2px var(--ink)}
+.calp{margin:18px 0 0}
+.months{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 28px}
+@media(max-width:1000px){.months{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.months{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}}
+.mo h3{font-size:1.38rem;font-weight:700;margin-bottom:8px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.mo.cur h3::after{content:"ce mois-ci";font:600 .81rem var(--sans);padding:2px 8px;border-radius:99px;background:var(--ink);color:var(--bg);white-space:nowrap}
+:lang(de) .mo.cur h3::after{content:"dieser Monat"}
+.g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.g span{display:grid;place-items:center;aspect-ratio:1;font-size:.81rem;border-radius:4px;font-variant-numeric:tabular-nums}
+.g .w{aspect-ratio:auto;color:var(--mut);font-weight:600;padding-bottom:2px}
+.g .om{background:var(--om);color:var(--om-ink)}.g .tri{background:var(--tri);color:var(--tri-ink)}.g .pn{background:var(--pn);color:#fff}
+.g .om.pn{background:linear-gradient(135deg,var(--pn) 50%,var(--om) 50%)}
+.g .tri.pn{background:linear-gradient(135deg,var(--pn) 50%,var(--tri) 50%)}
+.g .om.fe2{background:linear-gradient(135deg,var(--fe) 50%,var(--om) 50%)}
+.g .tri.fe2{background:linear-gradient(135deg,var(--fe) 50%,var(--tri) 50%)}
+.g .fe{background:var(--fe);color:var(--fe-ink)}
+@media(prefers-color-scheme:dark){.g .om,.g .tri{box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}}
+.g .td{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+.g .past{opacity:.45}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 36px}
+@media(max-width:900px){.info{grid-template-columns:minmax(0,1fr)}}
+.info h3{font-size:1.5rem;font-weight:700;margin-bottom:10px}
+.info p{margin:0 0 10px}
+.tel{display:inline-block;font-size:1.75rem;font-weight:700;white-space:nowrap;text-decoration:none;margin:2px 0 6px}
+footer{padding:20px max(5vw,16px) 40px;color:var(--mut);font-size:.88rem;border-top:1px solid var(--line)}
+footer>*{max-width:1180px;margin-inline:auto}
+footer p{margin-block:0 10px}
+footer details{border:0}
+footer summary{color:var(--ink)}
+/* pictogrammes */
+.ic{width:100%;height:100%;fill:var(--icf,#fff);stroke:currentColor;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;display:block}
+.ic .a{fill:var(--a,var(--tri))}.ic .f{fill:currentColor;stroke:none}
+/* onglets */
+.tabs{position:fixed;inset:auto 0 0 0;z-index:20;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--bg);border-top:1px solid var(--line);padding:4px max(1vw,4px) env(safe-area-inset-bottom,0px);box-shadow:0 -6px 18px rgba(0,0,0,.06)}
+.tabs button{display:grid;justify-items:center;align-content:center;gap:2px;min-height:58px;padding:4px 2px;border:0;border-radius:12px;background:none;color:var(--mut);font:600 .8rem/1.15 var(--sans);cursor:pointer;text-align:center}
+.tabs .ic{width:28px;height:28px;--icf:var(--bg);--a:var(--bg)}
+.tabs button[aria-current=page]{color:var(--ink);background:var(--panel)}
+.tabs button[aria-current=page] .ic{--a:var(--brand)}
+/* où jeter */
+.jet .lead,.lead{font-size:1.12rem;margin:0 0 16px;max-width:40em}
+.gres{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.gi{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:start;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.gic{width:64px;height:64px;border-radius:14px;padding:9px;display:block;color:var(--dark);--icf:#fff}
+.c-tri{background:var(--tri);color:var(--tri-ink);--icf:var(--tri-icf);--a:var(--tri-ica)}.c-om{background:var(--om);color:var(--om-ink);--icf:var(--om-icf);--a:var(--om-ica)}.c-bio{background:var(--bio);color:var(--bio-ink);--icf:var(--bio-icf);--a:var(--bio-ica)}.c-verre{background:var(--verre);color:var(--verre-ink);--icf:var(--verre-icf);--a:var(--verre-ica)}.c-tex{background:var(--tex);color:#fff;--icf:#9566b5;--a:#f1d36b}.c-dech{background:var(--dech);color:#fff;--icf:#566a7e;--a:#f4c20d}.c-pharma{background:var(--pharma);color:#fff;--icf:#2fa563;--a:#fff}.c-pn{background:var(--pn);color:#fff;--icf:#e57aab;--a:#1d1b18}
+.gn{margin:0;font-weight:700;font-size:1.12rem;line-height:1.25}
+.gd{margin:4px 0 0}
+.gd b{font-weight:700}
+.gt{margin:4px 0 0;color:var(--mut)}
+.gl{margin-top:10px;font:600 .94rem var(--sans);min-height:42px;padding:6px 14px;border-radius:999px;border:1px solid light-dark(#cfcac0,#45423d);background:var(--bg);color:var(--ink);cursor:pointer}
+.gnone{margin:16px 0 0;padding:16px;border-radius:14px;background:var(--panel)}
+.gnone p{margin:0 0 8px}
+.dests{display:grid;gap:10px;margin-top:22px}
+.dest{border:1px solid var(--line);border-radius:14px;margin:0;overflow:hidden}
+.dest summary{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 14px;list-style:none}
+.dest summary::-webkit-details-marker{display:none}
+.dest summary::after{content:"+";font:700 1.6rem var(--cond);color:var(--mut)}
+.dest[open] summary::after{content:"–"}
+.dest .gic{width:56px;height:56px;padding:8px}
+.dest summary b{display:block;font:700 1.35rem var(--cond)}
+.dest summary small{display:block;font-weight:500;color:var(--mut);font-size:.94rem}
+.dbody{padding:0 16px 16px}
+.dbody p{margin:0 0 10px}
+.ditems{margin:0 0 12px;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.ditems li{padding:5px 10px;border-radius:999px;background:var(--panel);font-size:.94rem}
+/* où déposer */
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 14px}
+@media(min-width:700px){.chips{grid-template-columns:repeat(4,minmax(0,220px))}}
+.chips button{display:flex;align-items:center;gap:8px;min-height:48px;padding:5px 12px 5px 6px;text-align:left;border-radius:999px;border:1px solid light-dark(#cfcac0,#45423d);background:var(--bg);color:var(--ink);font:600 1rem var(--sans);cursor:pointer}
+.chips .gic{width:34px;height:34px;padding:4px;border-radius:999px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.src{margin:14px 0 0;color:var(--mut);font-size:.94rem;max-width:52em}
+.depg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 36px;align-items:start}
+@media(max-width:860px){.depg{grid-template-columns:minmax(0,1fr)}}
+.map{position:relative;height:min(56vh,440px);min-height:280px;border-radius:14px;overflow:hidden;background:light-dark(#eef0ea,#24282a);touch-action:none;user-select:none;-webkit-user-select:none;border:1px solid var(--line);cursor:grab}
+.map:active{cursor:grabbing}
+.pane,.mk{position:absolute;inset:0}
+.tile{position:absolute;left:0;top:0;width:256px;height:256px;max-width:none;pointer-events:none}
+@media(prefers-color-scheme:dark){.tile{filter:brightness(.82) contrast(1.05)}}
+.pin{position:absolute;left:0;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;border:2px solid #fff;padding:0;background:var(--pc);box-shadow:0 1px 3px rgba(0,0,0,.45);cursor:pointer;color:var(--pi,#fff);font:700 .75rem/1 var(--sans);display:grid;place-items:center}
+.pin.n{width:30px;height:30px;margin:-15px 0 0 -15px;font-size:.94rem;z-index:2}
+.pin.sel{outline:3px solid var(--ink);outline-offset:1px;z-index:3}
+.p-bio{--pc:var(--bio);--pi:var(--bio-ink)}.p-verre{--pc:var(--verre);--pi:var(--verre-ink)}.p-tex{--pc:var(--tex)}.p-dech{--pc:var(--dech)}
+.me{position:absolute;left:0;top:0;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 6px rgba(26,115,232,.25);z-index:4;pointer-events:none}
+.ctr{position:absolute;left:0;top:0;width:34px;height:34px;margin:-31px 0 0 -17px;color:var(--dark);--icf:#fff;--a:var(--tri);z-index:4;pointer-events:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}
+.mctl{position:absolute;right:10px;top:10px;display:grid;gap:6px;z-index:6}
+.mctl button{width:46px;height:46px;border-radius:10px;border:1px solid rgba(0,0,0,.25);background:#fff;color:#1d1b18;font:700 1.6rem/1 var(--sans);cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.attr{position:absolute;left:0;right:0;bottom:0;margin:0;padding:3px 8px;font-size:.7rem;line-height:1.3;background:rgba(255,255,255,.85);color:#333;z-index:6}
+.moff{position:absolute;left:12px;right:70px;top:12px;margin:0;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.92);color:#1d1b18;font-size:.88rem;z-index:6}
+.bub{position:absolute;left:0;top:0;z-index:7;transform:translate(-50%,calc(-100% - 18px));width:max-content;max-width:min(260px,80%);padding:10px 36px 10px 12px;border-radius:12px;background:var(--bg);color:var(--ink);box-shadow:0 4px 16px rgba(0,0,0,.3);font-size:.94rem;line-height:1.3}
+.bub p{margin:0 0 6px}.bub b{display:block}
+.bub a{font-weight:700}
+.bub .x{position:absolute;right:2px;top:0;border:0;background:none;color:var(--mut);font:700 1.2rem var(--sans);width:32px;height:32px;cursor:pointer}
+.loc{margin-top:12px}
+.ref{margin:0 0 10px;font-weight:600}
+.plist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.pi{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+.pi.sel{background:var(--panel)}
+.num{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--pi,#fff);font:700 .94rem var(--sans);background:var(--pc);margin-top:2px;border:0;cursor:pointer;padding:0}
+.pn{margin:0;font-weight:700}
+.pa{margin:2px 0 0;color:var(--mut);font-size:.94rem}
+.pa:empty{display:none}
+.st{margin:4px 0 0;font-weight:700}
+.st.ok{color:light-dark(#1f7a33,#7fd18f)}.st.ko{color:light-dark(#a3271b,#ff9a8a)}.st.warn{color:light-dark(#8a4b00,#f4c20d)}
+.go{display:inline-grid;place-items:center;min-height:44px;padding:6px 14px;border-radius:10px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;white-space:nowrap}
+.regles{margin-top:18px}
+.regles ul{margin:0 0 12px;padding-left:20px}
+/* couleurs des bacs */
+.couls{margin:0 0 22px;border:1px solid var(--line);border-radius:12px;padding:0 16px;background:var(--bg)}
+.couls summary{font-size:1.06rem}
+.couls>p{margin:0 0 10px}
+.coul{display:grid;gap:18px;margin:4px 0 14px}
+.crow p{margin:0 0 8px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.crow p span{color:var(--mut)}
+.crow .sw{width:18px;height:18px}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(60px,1fr));gap:6px;max-width:700px}
+.pal button{display:grid;justify-items:center;align-content:start;gap:4px;padding:6px 2px;border-radius:10px;border:1px solid transparent;background:none;color:var(--ink);font:500 .78rem/1.15 var(--sans);cursor:pointer;min-height:62px}
+.pal i{width:34px;height:34px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.25);display:grid;place-items:center;font-style:normal}
+.pal button[aria-checked=true]{border-color:var(--ink);background:var(--panel);font-weight:700}
+.pal button[aria-checked=true] i::after{content:"✓";color:var(--k);font:700 1.15rem/1 var(--sans)}
+.pal button:disabled{opacity:.28;cursor:not-allowed}
+/* autocollants */
+.stkopts{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin:0 0 16px;max-width:560px}
+fieldset{border:0;margin:0;padding:0}
+.chkg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.chk{display:flex;align-items:center;gap:10px;font-weight:600;min-height:50px;margin:0;padding:6px 12px;border:1px solid light-dark(#cfcac0,#45423d);border-radius:10px;cursor:pointer}
+.chk:has(input:checked){border-color:var(--ink);background:var(--panel)}
+.chk input{width:22px;height:22px;accent-color:var(--ink)}
+.print{max-width:420px}
+.stkprev{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:18px;margin-top:22px}
+.pv{border-radius:8px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.18);background:#fff;height:calc(var(--z)*148.5mm)}
+.pv .stk{zoom:var(--z)}
+#printzone{display:none}
+/* étiquette A5 paysage */
+.stk{width:210mm;height:148.5mm;position:relative;padding:8mm 9mm 7mm;background:#fff;color:#1d1b18;display:grid;grid-template-rows:30mm minmax(0,1fr) 15mm 19mm;gap:2.4mm;font-family:var(--sans);overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.stk::before{content:"";position:absolute;inset:2.5mm;border:.3mm dashed #9a958c;border-radius:5mm;pointer-events:none}
+.stk .shd{background:var(--sc);color:var(--sk);border-radius:5mm;padding:3mm 5mm;display:grid;grid-template-columns:minmax(0,1fr) 21mm;gap:4mm;align-items:center}
+.stk h3{font:700 11.5mm/1 var(--cond);margin:0;text-transform:uppercase;letter-spacing:.2mm}
+.stk .ss{font:700 5.4mm/1.1 var(--cond);margin:1mm 0 0}
+.stk .sr{font:600 3.5mm/1.2 var(--sans);margin:1.6mm 0 0}
+.stk .shd .ic{width:21mm;height:21mm;color:var(--sk);--icf:var(--sc);--a:var(--ha);stroke-width:2.6}
+.stk .zone{display:grid;grid-template-columns:12mm minmax(0,1fr);gap:2.6mm;align-items:stretch;border-radius:4mm;padding:2.2mm}
+.stk .oui{background:var(--st)}
+.stk .non{background:#fdeceb}
+.stk .lab{font:700 4.4mm/1 var(--cond);writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;border-radius:2.5mm;display:grid;place-items:center;color:#fff;letter-spacing:.6mm}
+.stk .oui .lab{background:#1f7a33}.stk .non .lab{background:#b3261e}
+.stk .tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:2mm}
+.stk .tiles.n3{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr)}
+.stk .tiles li{background:#fff;border-radius:3mm;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;align-items:center;padding:1.6mm 1.4mm 1.4mm;text-align:center;border:.25mm solid rgba(0,0,0,.12)}
+.stk .tiles .ic{width:auto;height:100%;max-height:16.5mm;aspect-ratio:1;--a:var(--sa);stroke-width:2.8}
+.stk .tiles.n3 .ic{max-height:30mm}
+.stk .tiles span{font:700 3.3mm/1.15 var(--sans);margin-top:1mm}
+.stk .tiles.n3 span{font-size:4.4mm}
+.stk .nl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2mm;align-items:center}
+.stk .nl li{display:grid;grid-template-columns:9mm minmax(0,1fr);gap:1.6mm;align-items:center;font:600 3mm/1.15 var(--sans)}
+.stk .nl .ic{width:9mm;height:9mm;--a:#f2b8b3;stroke-width:3.2}
+.stk .sf{display:grid;grid-template-columns:minmax(0,1fr) auto 19mm;gap:3mm;align-items:center;border-top:.4mm solid #1d1b18;padding-top:2mm}
+.stk .sf p{margin:0;font:500 3.5mm/1.3 var(--sans)}
+.stk .sf b{font-weight:700}
+.stk .sf .qt{text-align:right;font-size:2.9mm;color:#4a463f}
+.stk .qr{width:19mm;height:19mm;display:block}
+.stk .brand{font:700 3.2mm var(--cond)}
+.s-tri{--sc:var(--tri);--sk:var(--tri-ink);--st:var(--tri-tint);--sa:var(--tri-acc);--ha:var(--tri-ha)}
+.s-om{--sc:var(--om);--sk:var(--om-ink);--st:var(--om-tint);--sa:var(--om-acc);--ha:var(--om-ha)}
+.s-bio{--sc:var(--bio);--sk:var(--bio-ink);--st:var(--bio-tint);--sa:var(--bio-acc);--ha:var(--bio-ha)}
+.s-verre{--sc:var(--verre);--sk:var(--verre-ink);--st:var(--verre-tint);--sa:var(--verre-acc);--ha:var(--verre-ha)}
+/* affiche A4 pour les mairies */
+.affprev{margin-top:18px;max-width:440px}
+.affprev .pv2{border-radius:8px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.18);background:#fff;height:calc(var(--z2)*297mm)}
+.affprev .aff{zoom:var(--z2)}
+.aff{width:210mm;height:296mm;position:relative;background:#fff;color:#1d1b18;font-family:var(--sans);display:grid;grid-template-rows:auto auto auto minmax(0,1fr) auto;-webkit-print-color-adjust:exact;print-color-adjust:exact;overflow:hidden}
+.aff .ah{background:#f4c20d;padding:11mm 16mm 8mm;position:relative}
+.aff .ak{margin:0;font:700 6mm/1 var(--cond);text-transform:uppercase;letter-spacing:.4mm}
+.aff h3{margin:2.5mm 0 0;font:700 17mm/0.95 var(--cond);text-wrap:balance}
+.aff h3 span{display:block;font-size:13.5mm}
+.aff .as{margin:4mm 0 0;font:600 6.4mm/1.2 var(--sans)}
+.aff .bin{position:absolute;right:14mm;bottom:-1mm;width:38mm;height:44mm}
+.aff .aq{display:grid;grid-template-columns:70mm minmax(0,1fr);gap:9mm;align-items:center;padding:8mm 16mm 3mm}
+.aff .aq .qr{width:70mm;height:70mm;display:block}
+.aff .aq p{margin:0;font:700 7mm/1.2 var(--cond)}
+.aff .aq small{display:block;margin-top:3mm;font:500 4.4mm/1.35 var(--sans);color:#4a463f}
+.aff .aj{margin:2mm 16mm 0;padding:4mm 5mm;border-radius:4mm;background:#f5f3ee;font:500 4.8mm/1.4 var(--sans)}
+.aff .aj i{display:inline-block;width:4.4mm;height:4.4mm;border-radius:1mm;vertical-align:-.6mm;margin-right:1.4mm}
+.aff .ab{display:grid;grid-template-columns:1fr 1fr;gap:6mm 10mm;padding:7mm 16mm 0;align-content:start}
+.aff .ab h4{margin:0 0 2.5mm;font:700 6.4mm/1 var(--cond)}
+.aff ul,.aff ol{margin:0;padding:0;list-style:none;display:grid;gap:2.2mm}
+.aff li{display:grid;grid-template-columns:9mm minmax(0,1fr);gap:3mm;align-items:center;font:500 4.1mm/1.28 var(--sans)}
+.aff li .ic{width:9mm;height:9mm;--a:#f4c20d;stroke-width:3}
+.aff ol li b{display:grid;place-items:center;width:9mm;height:9mm;border-radius:50%;background:#1d1b18;color:#fff;font:700 5mm/1 var(--cond)}
+.aff .aft{padding:4mm 0 9mm;font:500 3.5mm/1.4 var(--sans);color:#4a463f;border-top:.4mm solid #1d1b18;margin:4mm 16mm 0}
+.aff .aft b{color:#1d1b18}
+/* impression */
+@media print{
+  body{padding:0!important;background:#fff}
+  body.printing>:not(#printzone){display:none!important}
+  body.printing #printzone{display:block}
+  body:not(.printing) .tabs,body:not(.printing) .inst,body:not(.printing) .no-print{display:none!important}
+  .sheet{break-after:page;page-break-after:always;overflow:hidden;position:relative}
+  .sheet:last-child{break-after:auto;page-break-after:auto}
+}
+.sheet.a4p{width:210mm;height:296mm}
+.sheet.a4l{width:297mm;height:209mm}
+.sheet.a4l .stk{zoom:1.414}
+.calsheet{padding:9mm 10mm 8mm;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:3mm;color:#1d1b18;font-family:var(--sans);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.calsheet h2{font:700 9mm/1 var(--cond);margin:0}
+.calsheet .lg{display:flex;flex-wrap:wrap;gap:2mm 6mm;margin:0;padding:0;list-style:none;font-size:3.4mm}
+.calsheet .lg i{display:inline-block;width:3.6mm;height:3.6mm;border-radius:.8mm;vertical-align:-.6mm;margin-right:1.4mm}
+.calsheet .mm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4mm 6mm}
+.calsheet h3{font:700 4.6mm/1 var(--cond);margin:0 0 1.2mm;text-transform:capitalize}
+.calsheet .g{gap:.6mm}
+.calsheet .g span{font-size:2.9mm;border-radius:.8mm;aspect-ratio:auto;height:5.6mm}
+.calsheet .g .w{height:auto;color:#5c574f}
+.calsheet .ft{display:grid;grid-template-columns:minmax(0,1fr) 16mm;gap:4mm;align-items:center;font-size:3mm;color:#4a463f;border-top:.3mm solid #1d1b18;padding-top:2mm}
+.calsheet .ft p{margin:0}
+.calsheet .qr{width:16mm;height:16mm}
+</style>
+<style id="pagecss"></style>
+</head>
+<body>
+<header class="band top no-print">
+  <div class="wrap hd">
+    <div>
+      <h1>Quand sortir les poubelles ?</h1>
+      <p class="sub"><b id="lieuNom">Communes du nord de l’Alsace</b> <button type="button" class="chg" id="changer" hidden>Changer de commune</button></p>
+      <p class="vois" id="voisins"></p>
+      <p class="favs" id="favs" hidden></p>
+    </div>
+    <div class="hdr">
+      <p class="today" id="today"></p>
+      <button type="button" class="aa" id="taille" aria-label="Changer la taille du texte"><b>A</b><span id="tailleTxt">Texte normal</span></button>
+      <button type="button" class="aa" id="langue" lang="de"><b>DE</b><span>Deutsch</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="inst" id="inst" hidden>
+  <div class="wrap instw">
+    <p><b>Installez l’appli sur ce téléphone :</b> son icône rejoindra vos autres applications.</p>
+    <button type="button" id="instBtn">Installer l’appli</button>
+    <p class="help" id="instHelp" hidden></p>
+  </div>
+</div>
+
+<section class="band picker" id="picker" hidden>
+  <div class="wrap pk">
+    <h2>Choisissez votre commune</h2>
+    <p class="small">113 communes et hameaux desservis par le SMICTOM Nord Alsace. Votre choix reste mémorisé sur ce téléphone.</p>
+    <div class="pfavs" id="pfavs" hidden>
+      <h3>Vos communes</h3>
+      <ul class="lieux" id="favList"></ul>
+    </div>
+    <label for="q">Rechercher votre commune</label>
+    <input type="search" id="q" placeholder="Exemple : Wissembourg" autocomplete="off" enterkeyhint="search">
+    <ul class="lieux" id="lieux"></ul>
+    <button type="button" class="link" id="annuler" hidden>Revenir sans changer</button>
+  </div>
+</section>
+
+<main id="main" hidden>
+<div class="tab" id="tab-ram">
+<section class="hero" id="hero" data-t="tri" aria-labelledby="hType">
+  <div class="wrap hg">
+    <div class="ht" aria-live="polite">
+      <p class="lab" id="hLab">Prochain ramassage</p>
+      <h2 class="big" id="hType"></h2>
+      <p class="hDate" id="hDate"></p>
+      <p class="hStat" id="hStat"></p>
+      <p class="hShift" id="hShift" hidden></p>
+      <p class="hNext" id="hNext"></p>
+    </div>
+    <div class="hp">
+      <svg id="bin" viewBox="0 0 200 233" role="img" aria-label="Poubelle">
+        <g class="roll">
+          <ellipse cx="100" cy="230" rx="88" ry="4" fill="rgba(0,0,0,.3)"/>
+          <circle cx="44" cy="212" r="18" fill="#1e2023"/><circle cx="44" cy="212" r="7" fill="#72777e"/>
+          <circle cx="158" cy="212" r="18" fill="#1e2023"/><circle cx="158" cy="212" r="7" fill="#72777e"/>
+          <rect x="38" y="22" width="124" height="14" rx="7" fill="#2b2e33"/>
+          <path d="M26 56H174L162 214Q161 222 152 222H48Q39 222 38 214Z" fill="#3c4046"/>
+          <path d="M140 56H174L162 214Q161 222 152 222H132Z" fill="#2c2f34"/>
+          <path d="M31 61L42 212" stroke="#62676f" stroke-width="3" stroke-linecap="round"/>
+          <rect x="56" y="82" width="78" height="96" rx="9" fill="rgba(0,0,0,.22)"/>
+          <rect x="71" y="100" width="48" height="30" rx="4" class="stk0"/>
+          <path d="M16 34H184Q192 34 192 42V48Q192 56 184 56H16Q8 56 8 48V42Q8 34 16 34Z" class="lid"/>
+          <rect x="16" y="37" width="168" height="4" rx="2" class="lidl"/>
+          <rect x="22" y="56" width="156" height="5" fill="rgba(0,0,0,.3)"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="kerb"></div>
+</section>
+
+<section class="band">
+  <div class="wrap two">
+    <div>
+      <h2>Les prochains ramassages</h2>
+      <p class="note" id="listNote" hidden></p>
+      <ol class="list" id="list"></ol>
+    </div>
+    <aside class="panel">
+      <h2>Recevoir un rappel</h2>
+      <div id="notif" hidden>
+        <p>Une notification la veille de chaque ramassage, à l’heure de votre choix, même quand l’appli est fermée. Les dates suivent le calendrier officiel du SMICTOM, mises à jour comprises.</p>
+        <p class="note" id="notifEtat" hidden></p>
+        <label for="notifHeure">Heure de la notification</label>
+        <input type="time" id="notifHeure" value="19:00" step="60" required>
+        <div class="btns">
+          <button type="button" class="btn brand" id="notifOn">Activer les notifications<small id="notifOnSub"></small></button>
+          <button type="button" class="btn brand" id="notifChange" hidden></button>
+          <button type="button" class="btn share" id="notifTest" hidden>Envoyer une notification d’essai</button>
+          <button type="button" class="btn share" id="notifOff" hidden>Arrêter les notifications</button>
+        </div>
+        <p class="small" id="notifMsg" role="status" hidden></p>
+      </div>
+      <div id="notifIos" hidden>
+        <p><b>Pour recevoir une notification la veille de chaque ramassage</b>, installez d’abord l’appli sur l’écran d’accueil :</p>
+        <ol>
+          <li>Dans Safari, touchez le bouton Partager (le carré avec une flèche).</li>
+          <li>Choisissez « Sur l’écran d’accueil », puis « Ajouter ».</li>
+          <li>Ouvrez l’appli depuis sa nouvelle icône et revenez ici : le bouton des notifications apparaît.</li>
+        </ol>
+        <p class="small">Il faut un iPhone à jour (iOS 16.4 ou plus récent).</p>
+      </div>
+      <p id="sansNotif">L’appli n’envoie pas de notification : les rappels passent par l’agenda de votre téléphone.</p>
+      <details id="agenda" open>
+      <summary>Rappels dans l’agenda du téléphone</summary>
+      <h3 class="first">Le plus simple : s’abonner</h3>
+      <p class="small">Toutes les dates de votre commune arrivent dans l’agenda et se mettent à jour toutes seules, jours fériés compris, même quand le calendrier 2028 sortira. Rappel la veille à 19 h.</p>
+      <div class="btns">
+        <a class="btn ics" id="aboIos" href="#">S’abonner sur iPhone ou iPad<small>Puis touchez « S’abonner »</small></a>
+        <a class="btn ics" id="aboG" href="#" target="_blank" rel="noopener">S’abonner dans Google Agenda<small>Plus facile depuis un ordinateur</small></a>
+        <button type="button" class="btn share" id="aboCopy">Copier le lien d’abonnement<small>Pour tout autre agenda</small></button>
+      </div>
+      <p class="small" id="aboMsg" hidden></p>
+      <details>
+        <summary>Régler l’heure du rappel</summary>
+        <ol>
+          <li>iPhone : au moment de l’abonnement, laissez les alertes activées (n’activez pas l’option qui les supprime).</li>
+          <li>Google Agenda : dans les paramètres de l’agenda « Poubelles », réglez les notifications des événements d’une journée sur « le jour même », à l’heure qui vous convient.</li>
+          <li>Sur Android, si le bouton Google n’ajoute rien : copiez le lien, puis sur un ordinateur, dans Google Agenda, choisissez « Autres agendas », « + », puis « À partir de l’URL ».</li>
+        </ol>
+      </details>
+      <h3>Ou bien : rappels à l’heure de votre choix</h3>
+      <label for="heure">Heure du rappel</label>
+      <input type="time" id="heure" value="19:00" step="60" required>
+      <p class="small" style="margin:6px 0 0">Le rappel arrive la veille du ramassage, à l’heure que vous choisissez.</p>
+      <div class="btns">
+        <button type="button" class="btn ics" id="ics">Tous les rappels d’un coup<small>Fichier agenda aux dates exactes, jours fériés compris</small></button>
+        <a class="btn tri" id="gTri" href="https://calendar.google.com/">Rappel bac de tri<small id="gTriW"></small></a>
+        <a class="btn om" id="gOm" href="https://calendar.google.com/">Rappel ordures ménagères<small id="gOmW"></small></a>
+      </div>
+      <p class="small" id="icsHelp" hidden>Fichier téléchargé : ouvrez-le pour ajouter tous les rappels à l’agenda de votre téléphone.</p>
+      <p class="small">Les boutons Google Agenda créent un rappel toutes les 2 semaines jusqu’à fin 2027. Vérifiez que la répétition est bien indiquée avant d’enregistrer.</p>
+      <p class="small" id="shiftNote"></p>
+      <details>
+        <summary>Sur iPhone, avec l’app Calendrier</summary>
+        <ol id="ios"></ol>
+      </details>
+      </details>
+      <h3>Faire connaître l’appli</h3>
+      <p class="small">Envoyez le lien de votre commune à vos voisins ou à votre famille.</p>
+      <button type="button" class="btn share" id="partager">Partager le lien de ma commune</button>
+      <p class="small" id="partMsg" hidden></p>
+    </aside>
+  </div>
+</section>
+
+<section class="band cal">
+  <div class="wrap">
+    <div class="calhead">
+      <h2>Toute l’année 2027</h2>
+      <ul class="legend">
+        <li><i style="background:var(--om)"></i>Ordures ménagères</li>
+        <li><i style="background:var(--tri)"></i>Bac de tri</li>
+        <li><i style="background:var(--pn)"></i>Pneus en déchèterie</li>
+        <li><i style="background:var(--fe)"></i>Jour férié</li>
+        <li><i class="tdl"></i>Aujourd’hui</li>
+      </ul>
+    </div>
+    <details class="couls">
+      <summary>Changer les couleurs des bacs</summary>
+      <p class="small">Vos bacs n’ont pas ces couleurs ? Choisissez les leurs : le calendrier, l’accueil, « Où jeter ? » et les autocollants s’adaptent. Ce choix reste sur ce téléphone.</p>
+      <div class="coulbox"></div>
+    </details>
+    <div class="months" id="months"></div>
+    <p class="calp"><button type="button" class="btn dark inline" id="printCal">Imprimer mon calendrier 2027<small>Une page A4 pour le frigo</small></button></p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap info">
+    <div>
+      <h3>Le bac de tri</h3>
+      <p>En vrac, sans sac : emballages en plastique, en métal et en carton, briques alimentaires et tous les papiers.</p>
+      <p>Inutile de laver les emballages, il suffit de les vider. Aplatissez les cartons et séparez les différents éléments.</p>
+      <p>Refusés : sacs fermés (même transparents), déchets imbriqués, objets en plastique, mouchoirs et essuie-tout.</p>
+      <p><button type="button" class="link" data-goto="jeter">Un doute ? Cherchez dans « Où jeter ? »</button></p>
+    </div>
+    <div>
+      <h3>Pneus et déchèteries</h3>
+      <p id="pneusTxt"></p>
+      <p>Déchèteries ouvertes du mardi au samedi (sauf jours fériés), avec le badge. Du 1er avril au 30 septembre : 9 h–11 h 45 et 14 h–17 h 15. Du 1er octobre au 31 mars : 9 h–11 h 45 et 13 h 30–16 h 45.</p>
+      <p>Fermées pour travaux en 2027 : Wissembourg (février-mars), Wintzenbach (avril-mai), Lauterbourg (mai-juin), Mertzwiller (juillet-août), Lembach (septembre-octobre).</p>
+      <p><button type="button" class="link" data-goto="depot" data-pts="dech">Adresses et horaires des déchèteries</button></p>
+    </div>
+    <div>
+      <h3>SMICTOM Nord Alsace</h3>
+      <a class="tel" href="tel:+33388548400">03 88 54 84 00</a>
+      <p>54 rue de l’Industrie, Wissembourg. Accueil le lundi, mardi et jeudi de 8 h 30 à 12 h et de 13 h 30 à 17 h, le mercredi de 8 h 30 à 12 h, le vendredi de 8 h 30 à 12 h et de 13 h 30 à 16 h.</p>
+      <p>Bac cassé, abîmé ou disparu : <a href="https://smictom-nord67.com/concernant-ma-poubelle/" target="_blank" rel="noopener">formulaire de réparation</a>.</p>
+      <p><a id="pdf" href="https://smictom-nord67.com/collectes/calendrier-de-collecte/">Calendrier officiel 2027 de votre commune (PDF)</a><br>
+      <a href="https://smictom-nord67.com/collectes/calendrier-de-collecte/">Tous les calendriers sur smictom-nord67.com</a></p>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="tab" id="tab-jeter" hidden>
+<section class="band jet" aria-labelledby="jetT">
+  <div class="wrap narrow">
+    <h2 id="jetT">Où jeter ?</h2>
+    <p class="lead">Tapez un objet : l’appli vous dit dans quelle poubelle, quelle borne ou quelle déchèterie il va.</p>
+    <label for="gq">Que voulez-vous jeter ?</label>
+    <input type="search" id="gq" placeholder="Ex. : yaourt, piles, matelas" autocomplete="off" enterkeyhint="search">
+    <ul class="gres" id="gres" aria-live="polite"></ul>
+    <div class="gnone" id="gnone" hidden>
+      <p><b>Pas trouvé ?</b> Essayez un autre mot, ou appelez le SMICTOM au <a href="tel:+33388548400">03 88 54 84 00</a>.</p>
+      <p>Dans le doute, si ce n’est ni un emballage, ni un papier, ni un produit dangereux : <span id="gnoneBac">bac brun</span> (ordures ménagères).</p>
+    </div>
+    <div class="dests" id="dests"></div>
+  </div>
+</section>
+</div>
+
+<div class="tab" id="tab-depot" hidden>
+<section class="band" aria-labelledby="depT">
+  <div class="wrap">
+    <h2 id="depT">Où déposer ?</h2>
+    <div class="chips" id="chips" role="group" aria-label="Type de point de dépôt"></div>
+    <div class="depg">
+      <div>
+        <div class="map" id="map" role="img" aria-label="Carte des points de dépôt">
+          <div class="pane" id="pane"></div>
+          <div class="mk" id="mk"></div>
+          <div class="mctl"><button type="button" id="zin" aria-label="Zoomer">+</button><button type="button" id="zout" aria-label="Dézoomer">−</button></div>
+          <p class="moff" id="moff" hidden>Fond de carte indisponible sans connexion. Les points et la liste restent à jour.</p>
+          <p class="attr">Plan IGN · bornes biodéchets : SMICTOM · verre, textiles : © contributeurs OpenStreetMap</p>
+        </div>
+        <button type="button" class="btn dark loc" id="loc">Utiliser ma position<small>Pour trouver les points autour de vous</small></button>
+        <p class="small" id="locMsg">Votre position reste sur ce téléphone : elle sert seulement à calculer les distances.</p>
+      </div>
+      <div>
+        <p class="ref" id="ref"></p>
+        <p class="st warn" id="ferm" hidden></p>
+        <ol class="plist" id="plist"></ol>
+        <p class="src" id="src"></p>
+        <details class="regles" id="regles" hidden>
+          <summary>Règles d’accès aux déchèteries</summary>
+          <ul>
+            <li>Badge obligatoire, réservé aux foyers qui paient la redevance dans l’une des 5 communautés de communes du SMICTOM. Demande en ligne sur le site du SMICTOM.</li>
+            <li>20 passages par an compris. De la 21e à la 30e entrée : 5 € par passage, puis 50 €.</li>
+            <li>2 m³ au plus par passage. Véhicules de moins de 3,5 tonnes.</li>
+            <li>Du mardi au samedi. Du 1er avril au 30 septembre : 9 h–11 h 45 et 14 h–17 h 15. Du 1er octobre au 31 mars : 9 h–11 h 45 et 13 h 30–16 h 45. Fermées les jours fériés.</li>
+            <li>Amiante et fibrociment refusés : dépôt au centre de stockage (ISDND) sur rendez-vous, au 03 88 86 18 22.</li>
+          </ul>
+          <p class="small">Triez vos déchets avant de venir : un agent vous oriente sur place.</p>
+          <p><a href="https://smictom-nord67.com/decheteries-smictom/modalites-dacces-2/" target="_blank" rel="noopener">Demander un badge</a> · <a href="https://smictom-nord67.com/decheterie/suivre-mes-entrees-en-decheterie/" target="_blank" rel="noopener">Suivre mes entrées en déchèterie</a></p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="tab" id="tab-stick" hidden>
+<section class="band" aria-labelledby="stkT">
+  <div class="wrap">
+    <h2 id="stkT">Autocollants pour vos poubelles</h2>
+    <p class="lead">Collez-les sur vos bacs ou sur les poubelles de la cuisine : toute la famille sait où va quoi, d’un coup d’œil.</p>
+    <div class="stkopts">
+      <fieldset>
+        <legend>Étiquettes à imprimer</legend>
+        <div class="chkg" id="stkChoix"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Format</legend>
+        <div class="chkg">
+        <label class="chk"><input type="radio" name="fmt" value="a5" checked> 2 par page (A5)</label>
+        <label class="chk"><input type="radio" name="fmt" value="a4"> 1 par page (A4)</label>
+        </div>
+      </fieldset>
+    </div>
+    <details class="couls">
+      <summary>Changer les couleurs des étiquettes</summary>
+      <p class="small">Prenez la couleur de vos bacs : les étiquettes et le reste de l’appli suivent. Ce choix reste sur ce téléphone.</p>
+      <div class="coulbox"></div>
+    </details>
+    <button type="button" class="btn brand print" id="printStk">Imprimer les étiquettes<small id="printStkW"></small></button>
+    <p class="small">Sur téléphone, choisissez votre imprimante, ou « Enregistrer en PDF » pour imprimer ailleurs. Papier autocollant, ou feuille normale glissée dans une pochette plastique : elle résistera mieux à la pluie.</p>
+    <div class="stkprev" id="stkprev"></div>
+  </div>
+</section>
+<section class="band cal" aria-labelledby="affT">
+  <div class="wrap">
+    <h2 id="affT">Affiche pour la mairie</h2>
+    <p class="lead">Une affiche A4 avec le code QR de votre commune : à proposer à la mairie, à une association, au panneau du lotissement.</p>
+    <button type="button" class="btn dark inline" id="printAff"><span id="affNom"></span><small>Une page A4, en couleur ou en noir et blanc</small></button>
+    <div class="affprev" id="affprev"></div>
+  </div>
+</section>
+</div>
+</main>
+
+<nav class="tabs" id="tabs" hidden aria-label="Rubriques">
+  <button type="button" data-tab="ram" aria-current="page"><span class="ti" data-ic="agenda"></span>Ramassage</button>
+  <button type="button" data-tab="jeter"><span class="ti" data-ic="loupe"></span>Où jeter ?</button>
+  <button type="button" data-tab="depot"><span class="ti" data-ic="pin"></span>Où déposer ?</button>
+  <button type="button" data-tab="stick"><span class="ti" data-ic="etiquette"></span>Autocollants</button>
+</nav>
+
+<footer class="no-print">
+  <p>Appli non officielle, faite à partir des informations publiques du SMICTOM Nord Alsace (calendriers de collecte, consignes de tri, déchèteries, carte des bornes biodéchets). Les calendriers sont comparés chaque nuit à ceux du site du SMICTOM. En cas de doute, le calendrier officiel fait foi.</p>
+  <details>
+    <summary>Vie privée et sources</summary>
+    <p><b>Vos données restent sur votre téléphone.</b> Pas de compte, pas de mesure d’audience, pas de cookie, pas de publicité. Vos communes et vos réglages (heure du rappel, taille du texte, couleurs, langue) sont enregistrés seulement dans ce navigateur. Votre position n’est demandée que si vous touchez « Utiliser ma position » : elle sert à calculer les distances sur le téléphone et n’est ni envoyée ni conservée.</p>
+    <p>Si vous activez les notifications, le serveur de l’appli garde seulement une adresse d’envoi anonyme fournie par le téléphone, le numéro du calendrier, l’heure choisie et la langue. Tout est effacé quand vous arrêtez les notifications. <a href="confidentialite.html">Politique de confidentialité</a></p>
+    <p>Le fond de carte (Plan IGN) et l’adresse des bornes (Base Adresse Nationale) sont chargés depuis les serveurs publics de l’IGN : comme pour toute page web, ils reçoivent l’adresse IP du téléphone. Les boutons « Y aller » ouvrent Google Maps ou Plans.</p>
+    <p>Sources : SMICTOM Nord Alsace (informations publiques). Points verre et textiles, position des villages : © les contributeurs d’OpenStreetMap, base de données sous licence ODbL. Fond de carte et adresses : IGN, licence ouverte Etalab 2.0. Police Roboto (SIL Open Font License). Code QR : bibliothèque de Kazuhiko Arase (licence MIT).</p>
+  </details>
+</footer>
+
+<div id="printzone" aria-hidden="true"></div>
+
+<script>
+{
+/*ICONS*/
+/*QR*/
+/*LOGIC*/
+const L = LOGIC;
+const $ = id => document.getElementById(id);
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
+const store = {
+  get: k => { try { return localStorage.getItem(k); } catch (x) { return null; } },
+  set: (k, v) => { try { localStorage.setItem(k, v); } catch (x) {} }
+};
+/* ----- langue : français ou allemand (?lang=de dans l'adresse, sinon choix mémorisé, sinon langue du téléphone) ----- */
+const DE = /*I18N*/{};
+const LANG = (() => {
+  const u = new URLSearchParams(location.search).get('lang');
+  if (u === 'de' || u === 'fr') { store.set('p21-langue', u); return u; }
+  const m = store.get('p21-langue');
+  if (m === 'de' || m === 'fr') return m;
+  return /^de\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || '') ? 'de' : 'fr';
+})();
+L.setLang(LANG);
+document.documentElement.lang = LANG;
+// traduction : le texte français sert de clé, {x} est remplacé par v.x
+const MISS = new Set();
+const tt = (k, v) => {
+  let r = k;
+  if (LANG === 'de') { if (DE[k] != null) r = DE[k]; else MISS.add(k); }
+  return v ? r.replace(/\{(\w+)\}/g, (m, x) => (x in v ? v[x] : m)) : r;
+};
+// en allemand, les noms gardent leur majuscule
+const lc = x => (LANG === 'de' ? x : x.toLowerCase());
+const andList = a => a.length > 1 ? a.slice(0, -1).join(', ') + tt(' et ') + a[a.length - 1] : a.join('');
+if (LANG === 'de') {
+  // textes fixes de la page, traduits une fois au démarrage (changer de langue recharge la page)
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), nodes = [];
+  for (let n; (n = w.nextNode());) nodes.push(n);
+  for (const n of nodes) {
+    if (n.parentNode.closest('script, style, svg')) continue;
+    const v = n.nodeValue, k = v.replace(/\s+/g, ' ').trim();
+    if (k && DE[k] != null) n.nodeValue = v.match(/^\s*/)[0] + DE[k] + v.match(/\s*$/)[0];
+  }
+  document.querySelectorAll('[placeholder], [aria-label], [title]').forEach(el => ['placeholder', 'aria-label', 'title'].forEach(a => {
+    const v = el.getAttribute(a);
+    if (v && DE[v] != null) el.setAttribute(a, DE[v]);
+  }));
+}
+/* ----- couleurs des bacs (choix mémorisé sur le téléphone) ----- */
+const PALETTE = [['jaune', '#f4c20d'], ['orange', '#e8892b'], ['rouge', '#c0392b'], ['brun', '#7a3b1c'], ['violet', '#7b4a9a'], ['bleu', '#2a6fb5'], ['vert', '#4d8a2a'], ['vert foncé', '#1f6b57'], ['gris', '#5b6066'], ['noir', '#2b2c2f']];
+const HEX = Object.fromEntries(PALETTE);
+const CDEF = {tri: 'jaune', om: 'brun', bio: 'vert', verre: 'vert foncé'};
+const CTYPES = [['tri', 'Bac de tri', 'emballages et papiers'], ['om', 'Ordures ménagères', ''], ['bio', 'Biodéchets', 'étiquette et bornes'], ['verre', 'Verre', 'étiquette et bornes']]
+  .map(([t, n, sub]) => [t, tt(n), sub && tt(sub)]);
+// teintes réglées à la main pour les couleurs du SMICTOM (l'apparence d'origine ne change pas)
+const TUNED = {
+  tri: {ink: '#1d1b18', lid: '#f4c20d', dk: '#8f7300', lt: '#ffe68a', tint: '#fff4c2', acc: '#f4c20d', ha: '#1d1b18', icf: '#fff', ica: '#fff6c8'},
+  om: {ink: '#fff', lid: '#a5552c', dk: '#3a1806', lt: '#cf7f50', tint: '#f3e3d9', acc: '#c98a60', ha: '#c98a60', icf: '#a5552c', ica: '#e9a77f'},
+  bio: {ink: '#fff', lid: '#6aa845', dk: '#2a4d17', lt: '#a6cf8c', tint: '#e5f0dc', acc: '#f39b38', ha: '#f39b38', icf: '#6aa845', ica: '#f39b38'},
+  verre: {ink: '#fff', lid: '#2f8c74', dk: '#0f3a2f', lt: '#8fd0bc', tint: '#dcefe8', acc: '#7cc9ae', ha: '#7cc9ae', icf: '#2f8c74', ica: '#9fd9c6'}
+};
+let coul = {...CDEF};
+try { const c = JSON.parse(store.get('p21-couleurs') || '{}'); for (const t in CDEF) if (HEX[c[t]]) coul[t] = c[t]; } catch (x) {}
+if (coul.tri === coul.om) { coul.tri = CDEF.tri; coul.om = CDEF.om; }
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const toHex = a => '#' + a.map(v => Math.round(v).toString(16).padStart(2, '0')).join('');
+const mix = (a, b, t) => { const B = rgb(b); return toHex(rgb(a).map((v, i) => v + (B[i] - v) * t)); };
+const lum = h => { const [r, g, b] = rgb(h).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+// vrai si un texte foncé se lit mieux qu'un texte blanc sur cette couleur
+const clair = h => (lum(h) + 0.05) / 0.0614 > 1.05 / (lum(h) + 0.05);
+function derive(h) {
+  const c = clair(h);
+  return {ink: c ? '#1d1b18' : '#fff', lid: c ? h : mix(h, '#ffffff', .25), dk: mix(h, '#000000', .45), lt: mix(h, '#ffffff', .5), tint: mix(h, '#ffffff', .82),
+    acc: c ? h : mix(h, '#ffffff', .4), ha: c ? mix(h, '#000000', .35) : mix(h, '#ffffff', .45), icf: c ? '#ffffff' : mix(h, '#ffffff', .22), ica: c ? mix(h, '#ffffff', .7) : mix(h, '#ffffff', .55)};
+}
+function applyColors() {
+  const st = document.documentElement.style;
+  for (const t in CDEF) {
+    const v = coul[t] === CDEF[t] ? TUNED[t] : derive(HEX[coul[t]]);
+    st.setProperty('--' + t, HEX[coul[t]]);
+    for (const k in v) st.setProperty('--' + t + '-' + k, v[k]);
+  }
+  // jours fériés plus clairs si un bac est gris ou noir, pour ne pas les confondre
+  const sombre = ['gris', 'noir'].includes(coul.tri) || ['gris', 'noir'].includes(coul.om);
+  st.setProperty('--fe', sombre ? '#c9cbcf' : '#8b8d92');
+  st.setProperty('--fe-ink', sombre ? '#1d1b18' : '#fff');
+}
+applyColors();
+// en allemand : « Gelbe Tonne », « Braune Tonne »… (accusatif identique : « in die Gelbe Tonne »)
+const COUL_DE = {jaune: 'Gelbe', orange: 'Orange', rouge: 'Rote', brun: 'Braune', violet: 'Violette', bleu: 'Blaue', vert: 'Grüne', 'vert foncé': 'Dunkelgrüne', gris: 'Graue', noir: 'Schwarze'};
+const binNom = t => LANG === 'de' ? COUL_DE[coul[t]] + ' Tonne' : 'Bac ' + coul[t];
+// nom du bac dans « Où jeter ? » : en allemand, la brune est précisée (en Allemagne, la tonne brune est celle des biodéchets)
+const destNom = t => LANG === 'de' && t === 'om' ? binNom('om') + ' (Restmüll)' : binNom(t);
+// remplace « bac jaune » et « bac brun » des textes (en allemand : {tri} et {om}) par la couleur choisie
+const nm = s => LANG === 'de' ? s.replace(/\{(tri|om)\}/g, (m, k) => binNom(k)) : s.replace(/([Bb])ac (jaune|brun)\b/g, (m, b, c) => b + 'ac ' + coul[c === 'jaune' ? 'tri' : 'om']);
+function renderCouleurs() {
+  const html = '<div class="coul">' + CTYPES.map(([t, n, sub]) => '<div class="crow"><p><i class="sw" style="background:var(--' + t + ')"></i><b>' + n + '</b>' + (sub ? '<span>(' + sub + ')</span>' : '') + '</p>'
+    + '<div class="pal" role="radiogroup" aria-label="' + tt('Couleur : {n}', {n}) + '">' + PALETTE.map(([c, h]) => {
+      const pris = (t === 'tri' && coul.om === c) || (t === 'om' && coul.tri === c);
+      return '<button type="button" role="radio" data-t="' + t + '" data-c="' + c + '" aria-checked="' + (coul[t] === c) + '" style="--c:' + h + ';--k:' + (clair(h) ? '#1d1b18' : '#fff') + '"'
+        + (pris ? ' disabled title="' + tt('Déjà prise par l’autre bac') + '"' : '') + '><i></i>' + tt(c) + '</button>';
+    }).join('') + '</div></div>').join('')
+    + '<button type="button" class="link" data-reset="1">' + tt('Remettre les couleurs du SMICTOM') + '</button></div>';
+  document.querySelectorAll('.coulbox').forEach(b => { b.innerHTML = html; });
+}
+const SITE = /github\.io$/.test(location.hostname) ? location.origin + location.pathname.replace(/[^/]*$/, '') : 'https://sangtinell.github.io/Poubelles/';
+const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const T = L.key(new Date());
+$('today').textContent = tt('Aujourd’hui, {d}', {d: L.long(T)});
+$('pneusTxt').textContent = tt('Collecte de pneus {r} 2027, aux déchèteries de Lauterbourg, Niederbronn-les-Bains, Soultz-sous-Forêts, Wissembourg et Woerth.', {r: L.pneusRanges().join(tt(' et '))});
+document.querySelectorAll('.ti').forEach(s => { s.outerHTML = icon(s.dataset.ic); });
+let cur = null;
+
+/* ----- changer de langue : choix mémorisé, puis page rechargée ----- */
+const lb = $('langue');
+if (LANG === 'de') { lb.lang = 'fr'; lb.innerHTML = '<b>FR</b><span>Français</span>'; }
+lb.addEventListener('click', () => {
+  const nl = LANG === 'de' ? 'fr' : 'de';
+  store.set('p21-langue', nl);
+  // sans mémoire (navigation privée), la langue passe dans l'adresse
+  const q = store.get('p21-langue') === nl ? '' : '?lang=' + nl;
+  if (q === location.search) location.reload(); else location.replace(location.pathname + q + location.hash);
+});
+
+/* ----- taille du texte ----- */
+const TAILLES = ['Texte normal', 'Texte grand', 'Texte très grand'].map(x => tt(x));
+function taille(n) {
+  n = Math.min(3, Math.max(1, n || 1));
+  document.documentElement.dataset.taille = n;
+  $('tailleTxt').textContent = TAILLES[n - 1];
+  store.set('p21-taille', String(n));
+  if (MAP) MAP.resize();
+}
+let MAP = null;
+taille(+store.get('p21-taille') || 1);
+$('taille').addEventListener('click', () => taille((+document.documentElement.dataset.taille % 3) + 1));
+
+/* ----- onglets ----- */
+let tab = 'ram';
+function showTab(t, push) {
+  if (!$('tab-' + t)) t = 'ram';
+  tab = t;
+  document.querySelectorAll('.tab').forEach(el => { el.hidden = el.id !== 'tab-' + t; });
+  document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-current', b.dataset.tab === t ? 'page' : 'false'));
+  document.body.classList.remove('printing');
+  document.body.classList.toggle('compact', t !== 'ram');
+  if (push) history.pushState({tab: t}, '', location.hash || '#');
+  window.scrollTo(0, 0);
+  if (t === 'depot') renderDepot();
+  if (t === 'stick') { renderStickers(); renderPoster(); }
+}
+$('tabs').addEventListener('click', e => { const b = e.target.closest('button[data-tab]'); if (b && b.dataset.tab !== tab) showTab(b.dataset.tab, true); });
+addEventListener('popstate', e => { if (cur) showTab((e.state && e.state.tab) || 'ram', false); });
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-goto]');
+  if (!b) return;
+  if (b.dataset.pts) depType = b.dataset.pts;
+  showTab(b.dataset.goto, true);
+});
+
+/* ----- choix de la commune ----- */
+const q = $('q'), lieuxEl = $('lieux');
+function renderLieux() {
+  const s = q.value.trim();
+  const items = L.LIEUX.filter(l => !s || L.match(l.nom, s));
+  lieuxEl.innerHTML = items.map(l => '<li><button type="button" data-slug="' + l.slug + '">' + esc(l.nom) + '</button></li>').join('')
+    || '<li class="none">' + tt('Aucune commune trouvée. Vérifiez l’orthographe ou tapez seulement le début du nom.') + '</li>';
+}
+q.addEventListener('input', renderLieux);
+lieuxEl.addEventListener('click', e => { const b = e.target.closest('button[data-slug]'); if (b) choose(b.dataset.slug); });
+/* ----- communes mémorisées (jusqu'à 5, la plus récente d'abord) ----- */
+let favs = (() => { try { return JSON.parse(store.get('p21-favoris') || '[]').filter(s => L.lieu(s)).slice(0, 5); } catch (x) { return []; } })();
+function saveFavs() { store.set('p21-favoris', JSON.stringify(favs)); }
+function renderFavs() {
+  const others = favs.filter(s => !cur || s !== cur.slug);
+  $('favs').hidden = !cur || !others.length;
+  $('favs').innerHTML = '<span>' + tt('Vos autres communes :') + '</span>' + others.map(s => '<button type="button" data-slug="' + s + '">' + esc(L.lieu(s).nom) + '</button>').join('');
+  $('pfavs').hidden = !favs.length;
+  $('favList').innerHTML = favs.map(s => '<li class="fav"><button type="button" data-slug="' + s + '">' + esc(L.lieu(s).nom) + (cur && s === cur.slug ? tt(' (affichée)') : '') + '</button>'
+    + '<button type="button" class="rm" data-rm="' + s + '" aria-label="' + tt('Retirer {n} de vos communes', {n: esc(L.lieu(s).nom)}) + '" title="' + tt('Retirer') + '">×</button></li>').join('');
+}
+$('favs').addEventListener('click', e => { const b = e.target.closest('button[data-slug]'); if (b) choose(b.dataset.slug); });
+$('favList').addEventListener('click', e => {
+  const rm = e.target.closest('button[data-rm]');
+  if (rm) { favs = favs.filter(s => s !== rm.dataset.rm); saveFavs(); renderFavs(); return; }
+  const b = e.target.closest('button[data-slug]'); if (b) choose(b.dataset.slug);
+});
+function openPicker() {
+  $('picker').hidden = false; $('main').hidden = true; $('tabs').hidden = true; document.body.classList.remove('nav');
+  $('annuler').hidden = !cur;
+  q.value = ''; renderLieux(); renderFavs(); window.scrollTo(0, 0);
+}
+function closePicker() { $('picker').hidden = true; $('main').hidden = false; $('tabs').hidden = false; document.body.classList.add('nav'); }
+$('changer').addEventListener('click', openPicker);
+$('annuler').addEventListener('click', closePicker);
+function choose(slug) {
+  const l = L.lieu(slug);
+  if (!l) return false;
+  cur = l; store.set('p21-lieu', slug); me = null;
+  favs = [slug, ...favs.filter(s => s !== slug)].slice(0, 5); saveFavs(); renderFavs();
+  if (location.hash.slice(1) !== slug) history.replaceState({tab}, '', '#' + slug);
+  closePicker(); $('changer').hidden = false;
+  render(); showTab(tab, false);
+  return true;
+}
+addEventListener('hashchange', () => { const s = location.hash.slice(1); if (s && (!cur || s !== cur.slug)) choose(s); });
+
+/* ----- affichage d'une commune ----- */
+const W = LANG === 'de' ? ['M', 'D', 'M', 'D', 'F', 'S', 'S'] : ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
+const ecartTxt = n => n === 2 ? 'de deux jours' : 'd’un jour';
+// texte d'un ramassage déplacé ou maintenu un jour férié
+const moveTxt = e => LANG === 'de'
+  ? (e.shift || e.avance ? (e.motif ? 'Wegen ' + L.feNom(e.motif) : 'Wegen eines Feiertags') + ' um ' + (e.ecart === 2 ? 'zwei Tage' : 'einen Tag') + (e.shift ? ' verschoben' : ' vorgezogen')
+    : e.maintenu ? 'Findet trotz ' + L.feNom(e.maintenu) + ' statt' : '')
+  : e.shift ? 'Décalé ' + ecartTxt(e.ecart) + ' : ' + e.shift : e.avance ? 'Avancé ' + ecartTxt(e.ecart) + ' : ' + e.avance : e.maintenu ? 'Maintenu malgré l’' + e.maintenu : '';
+const what = i => [i.om && tt('ordures ménagères'), i.tri && tt('bac de tri'), i.pneus && tt('pneus en déchèterie'), i.ferie && (LANG === 'de' ? L.feNom(i.ferie) : i.ferie)].filter(Boolean).join(', ');
+const lab = t => tt(L.TYPES[t].label);
+let cal = null;
+function monthsHTML(year) {
+  // en décembre 2026, le mois en cours s'affiche avant l'année 2027
+  const list = (T < '2027-01-01' ? [L.monthOf(2026, 12)] : []).concat(L.months(year));
+  return list.map(m => {
+    const isCur = T.slice(0, 7) === m.y + '-' + L.pad(m.m);
+    return '<div class="mo' + (isCur ? ' cur' : '') + '"><h3>' + cap(m.name) + (m.y !== year ? ' ' + m.y : '') + '</h3><div class="g">'
+      + W.map(w => '<span class="w">' + w + '</span>').join('')
+      + m.cells.map(c => {
+        if (!c) return '<span></span>';
+        const i = L.dayInfo(cal, c), t = what(i), d = +c.slice(8);
+        const coll = i.om || i.tri;
+        const cls = [i.om && 'om', i.tri && 'tri', i.pneus && 'pn', i.ferie && !coll && 'fe', i.ferie && coll && 'fe2', c === T && 'td', c < T && 'past'].filter(Boolean).join(' ');
+        return '<span' + (cls ? ' class="' + cls + '"' : '') + (t ? ' title="' + d + ' : ' + esc(t) + '"' : '') + '>' + d + '</span>';
+      }).join('') + '</div></div>';
+  }).join('');
+}
+function render() {
+  cal = L.calendar(cur.cal);
+  const up = L.upcoming(cal, T), avant = cal.debut > T;
+  document.title = tt('Poubelles {n}', {n: cur.nom});
+  $('lieuNom').textContent = cur.nom;
+  const v = L.voisins(cur);
+  $('voisins').textContent = v.length ? tt('Même calendrier que {l}.', {l: andList(v)}) : '';
+  $('pdf').href = cal.url;
+
+  const hero = $('hero'), s = $('hStat'), b = document.createElement('b');
+  s.textContent = ''; $('hShift').hidden = true; $('hNext').textContent = ''; $('hLab').textContent = tt('Prochain ramassage');
+  if (!up.length) {
+    hero.dataset.t = 'none';
+    $('hType').textContent = tt('Calendrier 2028 à venir');
+    $('hDate').textContent = tt('Les dates de 2027 sont passées.');
+    s.textContent = tt('Le nouveau calendrier sera sur le site du SMICTOM Nord Alsace.');
+  } else if (avant) {
+    hero.dataset.t = 'none';
+    $('hLab').textContent = tt('Décembre 2026');
+    $('hType').textContent = tt('Voir le calendrier officiel');
+    $('hDate').textContent = tt('L’appli prend le relais le 1er janvier');
+    b.textContent = tt('Premier ramassage de 2027 : ');
+    s.append(b, lc(lab(up[0].t)) + ', ' + L.long(up[0].d) + '.');
+    $('hNext').textContent = tt('Les dates de décembre 2026 de votre commune ne sont pas dans l’appli : consultez le calendrier 2026 sur smictom-nord67.com.');
+  } else {
+    const e = up[0], st = L.status(e, T);
+    hero.dataset.t = e.t;
+    $('hType').textContent = lab(e.t);
+    $('hDate').textContent = cap(L.long(e.d));
+    if (st.k === 'today') { b.textContent = tt('Ramassage aujourd’hui.'); s.append(b, tt(' Le bac devait être sorti hier soir.')); }
+    else if (st.k === 'tonight') { b.textContent = tt('À sortir ce soir'); s.append(b, tt(', couvercle fermé.')); }
+    else if (st.n === 1) { b.textContent = tt('À sortir demain soir'); s.append(b, ' (' + L.long(e.eve) + ').'); }
+    else { b.textContent = st.txt; s.append(b, tt(', le {d} au soir.', {d: L.long(e.eve)})); }
+    const extra = moveTxt(e);
+    if (extra) { $('hShift').hidden = false; $('hShift').textContent = extra; }
+    const n = up[1];
+    if (n) $('hNext').textContent = tt('Ensuite : {t}, {d}.', {t: lc(lab(n.t)), d: L.long(n.d)});
+    $('bin').setAttribute('aria-label', lab(e.t));
+  }
+
+  $('listNote').hidden = !avant;
+  $('listNote').textContent = avant ? tt('À partir du 1er janvier 2027. Pour décembre, voir le calendrier officiel 2026.') : '';
+  $('list').innerHTML = up.slice(0, 8).map(e => {
+    const st = L.status(e, T);
+    const badge = st.k === 'today' ? tt('Aujourd’hui') : st.k === 'tonight' ? tt('Ce soir') : '';
+    const extra = moveTxt(e);
+    return '<li class="row ' + e.t + '"><div class="dt"><b>' + L.parse(e.d).getDate() + '</b><span>' + L.mon(e.d) + '</span></div>'
+      + '<div class="tx"><p class="ty"><i class="sw"></i>' + lab(e.t) + '</p>'
+      + '<p class="ev">' + tt('{j}, à sortir {v} soir', {j: cap(L.wd(e.d)), v: L.wd(e.eve)}) + '</p>'
+      + (extra ? '<p class="sh">' + esc(extra) + '</p>' : '') + '</div>'
+      + (badge ? '<span class="badge">' + badge + '</span>' : '') + '</li>';
+  }).join('') || '<li class="row"><span></span><p class="ev">' + tt('Plus de date prévue : le calendrier 2028 n’est pas encore publié.') + '</p></li>';
+
+  $('months').innerHTML = monthsHTML(2027);
+
+  // en allemand, la date courte évite les virgules en série (« Dienstag, 18. Mai, Donnerstag, 20. Mai »)
+  const quand = e => LANG === 'de' ? L.dm(e.d) : L.long(e.d);
+  const shifts = cal.events.filter(e => e.shift && e.d >= T).map(quand);
+  const avances = cal.events.filter(e => e.avance && e.d >= T).map(quand);
+  $('shiftNote').textContent = (avances.length
+    ? tt(avances.length > 1 ? 'Attention, ramassage avancé les {l} : ces fois-là, le rappel Google Agenda arrive trop tard. Le fichier d’agenda et l’abonnement ont les bonnes dates. '
+      : 'Attention, ramassage avancé le {l} : ces fois-là, le rappel Google Agenda arrive trop tard. Le fichier d’agenda et l’abonnement ont les bonnes dates. ', {l: andList(avances)})
+    : '') + (shifts.length
+    ? tt('Les semaines avec un jour férié, le camion peut passer le lendemain ({l}) : ces fois-là, le rappel Google Agenda arrive un soir trop tôt.', {l: andList(shifts)})
+    : '');
+  $('partMsg').hidden = true;
+  rem(); renderAbo(); renderNotif();
+  stkCache = null;
+}
+
+/* ----- rappels ----- */
+const sel = $('heure');
+try { const v = store.get('p21-heure'); if (v && /^\d{2}:\d{2}$/.test(v)) sel.value = v; } catch (x) {}
+const hh = v => { const [h, m] = v.split(':'); return LANG === 'de' ? (m === '00' ? +h : +h + ':' + m) + ' Uhr' : +h + ' h' + (m === '00' ? '' : ' ' + m); };
+const heure = () => /^\d{2}:\d{2}/.test(sel.value) ? sel.value.slice(0, 5) : '19:00';
+function rem() {
+  if (!cal) return;
+  const v = heure(), a = L.gcal(cal, 'tri', v, T), b = L.gcal(cal, 'om', v, T);
+  [['gTri', a], ['gOm', b]].forEach(([id, g]) => {
+    const el = $(id);
+    el.hidden = !g;
+    if (g) { el.href = g.url; $(id + 'W').textContent = tt('Un {j} sur deux à {h}, dès le {d}', {j: L.wd(g.anchor), h: hh(v), d: L.dm(g.anchor)}); }
+  });
+  $('ios').innerHTML = a && b ? [
+    tt('Ouvrez Calendrier et touchez +.'),
+    tt('Titre « Sortir le bac de tri », le {d} à {h}.', {d: L.long(a.anchor), h: hh(v)}),
+    tt('Répéter : toutes les 2 semaines, fin le 31 décembre 2027. Alerte : au moment de l’événement.'),
+    tt('Refaites la même chose avec « Sortir les ordures ménagères », le {d} à {h}.', {d: L.long(b.anchor), h: hh(v)})
+  ].map(x => '<li>' + x + '</li>').join('') : '<li>' + tt('Les rappels 2028 arriveront avec le nouveau calendrier.') + '</li>';
+}
+sel.addEventListener('change', () => { store.set('p21-heure', heure()); rem(); });
+
+const enc = new TextEncoder();
+const icsEsc = s => s.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+const fold = line => {
+  const out = []; let c = '', n = 0;
+  for (const ch of line) { const k = enc.encode(ch).length; if (n + k > (out.length ? 74 : 75)) { out.push(c); c = ''; n = 0; } c += ch; n += k; }
+  out.push(c); return out.join('\r\n ');
+};
+function icsText(v) {
+  const t = v.replace(':', '') + '00', stamp = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Poubelles Nord Alsace//FR', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+    'X-WR-CALNAME:' + icsEsc(tt('Poubelles {n}', {n: cur.nom})), 'X-WR-TIMEZONE:Europe/Paris', 'BEGIN:VTIMEZONE', 'TZID:Europe/Paris',
+    'BEGIN:DAYLIGHT', 'TZOFFSETFROM:+0100', 'TZOFFSETTO:+0200', 'TZNAME:CEST', 'DTSTART:19700329T020000', 'RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU', 'END:DAYLIGHT',
+    'BEGIN:STANDARD', 'TZOFFSETFROM:+0200', 'TZOFFSETTO:+0100', 'TZNAME:CET', 'DTSTART:19701025T030000', 'RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU', 'END:STANDARD', 'END:VTIMEZONE'];
+  for (const e of cal.events.filter(e => e.eve >= T)) {
+    const title = e.t === 'tri' ? tt('Sortir le bac de tri') : tt('Sortir les ordures ménagères');
+    const mv = moveTxt(e), extra = mv ? ' (' + mv.charAt(0).toLowerCase() + mv.slice(1) + ')' : '';
+    const desc = tt('Ramassage demain, {d}{x}. Sortir le bac la veille au soir, couvercle fermé.', {d: L.long(e.d), x: extra});
+    lines.push('BEGIN:VEVENT', 'UID:c' + cal.num + '-' + e.t + '-' + e.d + '@poubelles-nord-alsace', 'DTSTAMP:' + stamp,
+      'DTSTART;TZID=Europe/Paris:' + e.eve.replace(/-/g, '') + 'T' + t, 'DURATION:PT15M', 'SUMMARY:' + icsEsc(title), 'DESCRIPTION:' + icsEsc(desc),
+      'TRANSP:TRANSPARENT', 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEsc(title), 'TRIGGER:-PT0M', 'END:VALARM', 'END:VEVENT');
+  }
+  lines.push('END:VCALENDAR');
+  return lines.map(fold).join('\r\n') + '\r\n';
+}
+$('ics').addEventListener('click', () => {
+  const blob = new Blob([icsText(heure())], {type: 'text/calendar;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = tt('rappels-poubelles-') + cur.slug + '.ics';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  $('icsHelp').hidden = false;
+});
+
+/* ----- abonnement d'agenda (fichiers agenda/NN.ics publiés avec l'appli) ----- */
+const aboUrl = () => SITE + (LANG === 'de' ? 'agenda-de/' : 'agenda/') + String(cal.num).padStart(2, '0') + '.ics';
+function renderAbo() {
+  const u = aboUrl(), w = u.replace(/^https?:/, 'webcal:');
+  $('aboIos').href = w;
+  $('aboG').href = 'https://calendar.google.com/calendar/render?cid=' + encodeURIComponent(w);
+  $('aboMsg').hidden = true;
+}
+$('aboCopy').addEventListener('click', async () => {
+  const u = aboUrl(), msg = $('aboMsg');
+  try { await navigator.clipboard.writeText(u); msg.textContent = tt('Lien copié : {u}', {u}); }
+  catch (x) { msg.textContent = tt('Copiez ce lien : {u}', {u}); }
+  msg.hidden = false;
+});
+
+/* ----- notifications la veille du ramassage, à l'heure choisie (serveur gratuit : notifications/worker.js) ----- */
+// Le serveur envoie un message vide la veille d'un ramassage ; le service worker écrit le texte avec planning.json.
+const NOTIF_API = '/*NOTIF_API*/';
+const installee = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const pushOK = !!NOTIF_API && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+const iosAttente = ios && !installee && !!NOTIF_API && !pushOK;   // iPhone : notifications seulement depuis l'écran d'accueil
+const NK = 'p21-notif';
+const nGet = () => { try { const v = JSON.parse(store.get(NK) || 'null'); return v && v.cal ? v : null; } catch (x) { return null; } };
+const nMsg = t => { $('notifMsg').textContent = t || ''; $('notifMsg').hidden = !t; };
+const n2 = n => String(n).padStart(2, '0');
+const nHeure = (h, m) => hh(n2(h) + ':' + n2(m || 0));
+// heure choisie dans le champ (« 06:45 » → 6 h 45), ou null si le champ est vide
+const nLire = () => { const m = /^(\d{2}):(\d{2})/.exec($('notifHeure').value || ''); return m && +m[1] < 24 && +m[2] < 60 ? {heure: +m[1], minute: +m[2]} : null; };
+const nMettre = st => { $('notifHeure').value = n2(st.heure) + ':' + n2(st.minute || 0); };
+// réglages partagés avec le service worker (IndexedDB)
+function nIdb(val) {
+  return new Promise(res => {
+    try {
+      const r = indexedDB.open('poubelles', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('reglages');
+      r.onsuccess = () => {
+        const tx = r.result.transaction('reglages', 'readwrite'), st = tx.objectStore('reglages');
+        if (val) st.put(val, 'notif'); else st.delete('notif');
+        tx.oncomplete = () => { r.result.close(); res(true); };
+        tx.onerror = () => res(false);
+      };
+      r.onerror = () => res(false);
+    } catch (x) { res(false); }
+  });
+}
+const nPost = (chemin, corps) => fetch(NOTIF_API + chemin, {method: 'POST', headers: {'Content-Type': 'text/plain'}, body: JSON.stringify(corps)})
+  .then(r => r.json().catch(() => ({})).then(j => ({ok: r.ok, statut: r.status, j})));
+const b64 = s => Uint8Array.from(atob((s + '==='.slice((s.length + 3) % 4)).replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+let nCle = '';
+async function nAbonnement(creer) {
+  const reg = await navigator.serviceWorker.ready;
+  let sub = await reg.pushManager.getSubscription();
+  if (!sub && creer) {
+    nCle = (await (await fetch(NOTIF_API + '/cle')).json()).cle;
+    sub = await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: b64(nCle)});
+  }
+  return sub;
+}
+async function nEnregistrer(st) {
+  const sub = await nAbonnement(true);
+  const r = await nPost('/abonner', {endpoint: sub.endpoint, cal: st.cal, heure: st.heure, minute: st.minute || 0, lang: st.lang});
+  if (!r.ok) throw new Error(r.j.erreur || r.statut);
+  if (!nCle) { try { nCle = (await (await fetch(NOTIF_API + '/cle')).json()).cle; } catch (x) {} }
+  st.maj = Date.now();
+  store.set(NK, JSON.stringify(st));
+  await nIdb({...st, api: NOTIF_API, cle: nCle});
+}
+async function nActiver() {
+  nMsg(tt('Un instant…'));
+  try {
+    if (await Notification.requestPermission() !== 'granted') {
+      nMsg(tt('Les notifications sont bloquées : autorisez-les pour cette appli dans les réglages du téléphone, puis réessayez.'));
+      return;
+    }
+    const h = nLire() || {heure: 19, minute: 0};
+    await nEnregistrer({cal: cal.num, slug: cur.slug, nom: cur.nom, heure: h.heure, minute: h.minute, lang: LANG});
+    renderNotif();
+    nMsg(tt('C’est fait. Envoyez une notification d’essai pour vérifier qu’elle arrive bien.'));
+  } catch (x) { nMsg(tt('Impossible d’activer les notifications pour le moment. Vérifiez la connexion à Internet, puis réessayez.')); }
+}
+async function nArreter() {
+  nMsg(tt('Un instant…'));
+  try {
+    const sub = await nAbonnement(false);
+    if (sub) { await nPost('/desabonner', {endpoint: sub.endpoint}).catch(() => {}); await sub.unsubscribe(); }
+  } catch (x) {}
+  store.set(NK, ''); await nIdb(null);
+  renderNotif(); nMsg(tt('Notifications arrêtées.'));
+}
+async function nEssai() {
+  nMsg(tt('Envoi en cours…'));
+  try {
+    const st = nGet(), sub = await nAbonnement(false);
+    if (!st || !sub) { store.set(NK, ''); renderNotif(); nMsg(tt('Les notifications ne sont plus actives sur ce téléphone : réactivez-les.')); return; }
+    await nIdb({...st, api: NOTIF_API, cle: nCle, essai: Date.now()});
+    const r = await nPost('/test', {endpoint: sub.endpoint});
+    nMsg(r.ok && r.j.ok ? tt('Notification envoyée : elle arrive dans quelques secondes.')
+      : r.statut === 429 ? tt('Attendez une minute entre deux essais.')
+      : tt('L’essai n’a pas marché. Arrêtez les notifications, puis réactivez-les.'));
+  } catch (x) { nMsg(tt('L’essai n’a pas marché. Vérifiez la connexion à Internet.')); }
+}
+function renderNotif() {
+  $('notifIos').hidden = !iosAttente;
+  $('notif').hidden = !pushOK;
+  $('sansNotif').hidden = pushOK || iosAttente;
+  // l'agenda ne sert plus quand le téléphone reçoit les notifications ; il reste en secours si elles sont bloquées
+  $('agenda').hidden = pushOK && Notification.permission !== 'denied';
+  if (!pushOK) return;
+  const st = nGet(), autre = !!(st && cur && cur.slug !== st.slug);
+  $('notifOn').hidden = !!st;
+  $('notifTest').hidden = $('notifOff').hidden = !st;
+  $('notifChange').hidden = !autre;
+  $('notifEtat').hidden = !st;
+  if (!st) { if (cur) $('notifOnSub').textContent = tt('Pour {c}', {c: cur.nom}); return; }
+  nMettre(st);
+  $('notifEtat').textContent = tt('Notifications activées pour {c}, la veille à {h}.', {c: st.nom, h: nHeure(st.heure, st.minute)})
+    + (Notification.permission === 'denied' ? ' ' + tt('Attention : elles sont bloquées dans les réglages du téléphone.') : '');
+  if (autre) $('notifChange').textContent = tt('Recevoir plutôt celles {dc}', {c: cur.nom, dc: (/^[aeiouyàâéèêîôû]/i.test(cur.nom) ? 'd’' : 'de ') + cur.nom});
+}
+if (pushOK) {
+  $('notifOn').addEventListener('click', nActiver);
+  $('notifChange').addEventListener('click', nActiver);
+  $('notifOff').addEventListener('click', nArreter);
+  $('notifTest').addEventListener('click', nEssai);
+  // nouvelle heure enregistrée quand on a fini de la régler
+  let nMinuteur = 0;
+  $('notifHeure').addEventListener('change', () => {
+    clearTimeout(nMinuteur);
+    nMinuteur = setTimeout(async () => {
+      const st = nGet(), h = nLire();
+      if (!st || !h || (h.heure === st.heure && h.minute === (st.minute || 0))) return;
+      nMsg(tt('Un instant…'));
+      try { await nEnregistrer({...st, heure: h.heure, minute: h.minute}); renderNotif(); nMsg(tt('Heure enregistrée : {h}.', {h: nHeure(h.heure, h.minute)})); }
+      catch (x) { nMettre(st); nMsg(tt('Impossible d’enregistrer l’heure pour le moment. Vérifiez la connexion à Internet.')); }
+    }, 700);
+  });
+  // au lancement : le téléphone est-il toujours inscrit ? On le redit au serveur une fois par semaine (ou si la langue a changé)
+  (async () => {
+    const st = nGet();
+    if (!st) return;
+    try {
+      const sub = await nAbonnement(false);
+      if (!sub) { store.set(NK, ''); await nIdb(null); renderNotif(); nMsg(tt('Les notifications ne sont plus actives sur ce téléphone : réactivez-les.')); return; }
+      if (Date.now() - (st.maj || 0) > 7 * 864e5 || st.lang !== LANG) await nEnregistrer({...st, lang: LANG});
+    } catch (x) {}
+  })();
+}
+// agenda : ouvert seulement quand c'est la seule solution
+$('agenda').open = !pushOK && !iosAttente;
+
+/* ----- partage ----- */
+$('partager').addEventListener('click', async () => {
+  const url = SITE + '#' + cur.slug, msg = $('partMsg');
+  if (navigator.share) {
+    try { await navigator.share({title: tt('Poubelles {n}', {n: cur.nom}), text: tt('Les jours de ramassage des poubelles à {n}, avec rappel la veille :', {n: cur.nom}), url}); return; }
+    catch (x) { if (x && x.name === 'AbortError') return; }
+  }
+  try { await navigator.clipboard.writeText(url); msg.textContent = tt('Lien copié : {u}', {u: url}); }
+  catch (x) { msg.textContent = tt('Copiez ce lien : {u}', {u: url}); }
+  msg.hidden = false;
+});
+
+/* ----- où jeter ? ----- */
+const DEST = {
+  tri: {nom: destNom('tri'), sous: tt('Emballages et papiers, en vrac'), ic: 'bac', c: 'tri'},
+  om: {nom: destNom('om'), sous: tt('Ordures ménagères, dans un sac fermé'), ic: 'bac', c: 'om'},
+  bio: {nom: tt('Borne biodéchets'), sous: tt('Restes de cuisine, ou votre compost'), ic: 'carotte', c: 'bio', pts: 'bio'},
+  verre: {nom: tt('Borne à verre'), sous: tt('Bouteilles, pots et bocaux'), ic: 'vin', c: 'verre', pts: 'verre'},
+  tex: {nom: tt('Borne textile ou déchèterie'), sous: tt('Vêtements, linge, chaussures'), ic: 'tshirt', c: 'tex', pts: 'tex'},
+  dech: {nom: tt('Déchèterie'), sous: tt('Avec votre badge, du mardi au samedi'), ic: 'benne', c: 'dech', pts: 'dech'},
+  mag: {nom: tt('Magasin ou déchèterie'), sous: tt('Bac de collecte en magasin, ou déchèterie'), ic: 'magasin', c: 'dech', pts: 'dech'},
+  pharma: {nom: tt('Pharmacie'), sous: tt('Toutes les pharmacies les reprennent'), ic: 'croix', c: 'pharma'},
+  rdv: {nom: tt('Sur rendez-vous'), sous: tt('Centre de stockage (ISDND) du SMICTOM'), ic: 'agenda', c: 'dech'},
+  pneus: {nom: tt('Collecte des pneus'), sous: tt('Quelques jours par an, en déchèterie'), ic: 'pneu', c: 'pn', pts: 'dech'}
+};
+const PTSLAB = {bio: tt('Bornes biodéchets les plus proches'), verre: tt('Bornes à verre les plus proches'), tex: tt('Bornes textiles les plus proches'), dech: tt('Déchèteries les plus proches')};
+const pneusTip = () => tt('Seulement {r} 2027, aux déchèteries de Lauterbourg, Niederbronn-les-Bains, Soultz-sous-Forêts, Wissembourg et Woerth.', {r: L.pneusRanges().join(tt(' et '))});
+const gNom = g => LANG === 'de' && g.nomDe || g.nom, gTip = g => LANG === 'de' && g.nomDe ? g.tipDe : g.tip;
+function gItem(g) {
+  const d = DEST[g.dest], tip = g.dest === 'pneus' ? pneusTip() : nm(gTip(g));
+  return '<li class="gi"><span class="gic c-' + d.c + '">' + icon(d.ic) + '</span><div><p class="gn">' + esc(gNom(g)) + '</p>'
+    + '<p class="gd"><b>' + d.nom + '</b>' + (tip ? ' — ' + esc(tip) : '') + '</p>'
+    + (d.pts ? '<button type="button" class="gl" data-goto="depot" data-pts="' + d.pts + '">' + PTSLAB[d.pts] + '</button>' : '') + '</div></li>';
+}
+const DCARDS = [
+  ['tri', 'Bien vidés, inutile de les laver. En vrac : pas de sac fermé, pas d’emballages emboîtés. Aplatissez les cartons.'],
+  ['om', 'Seulement ce qui ne se trie pas, dans des sacs bien fermés. Collecte toutes les deux semaines.'],
+  ['bio', 'Bornes en libre accès dans chaque commune, vidées deux fois par semaine. En vrac ou en sac kraft (papier) : pas de sac en plastique, même « biodégradable ». Pour composter chez vous : composteur à 30 € auprès de votre communauté de communes ou du SMICTOM.'],
+  ['verre', 'Plus de 260 bornes sur le territoire. Sans bouchon ni couvercle, de préférence entre 7 h et 20 h.'],
+  ['tex', 'Propres et secs, dans un sac fermé, même usés. Aussi acceptés dans toutes les déchèteries.'],
+  ['dech', '11 déchèteries, avec votre badge : 20 passages par an compris.'],
+  ['autres', 'Médicaments, piles, amiante, pneus : ils ont leurs propres filières.']
+];
+function renderDests() {
+  $('dests').innerHTML = DCARDS.map(([k, txt]) => {
+    const keys = k === 'autres' ? ['mag', 'pharma', 'rdv', 'pneus'] : k === 'dech' ? ['dech'] : [k];
+    const d = k === 'autres' ? {nom: tt('Ailleurs'), sous: tt('Pharmacie, magasin, sur rendez-vous'), ic: 'magasin', c: 'pharma'} : DEST[k];
+    const items = L.GUIDE.filter(g => keys.includes(g.dest));
+    const go = d.pts && k !== 'autres' ? '<button type="button" class="gl" data-goto="depot" data-pts="' + d.pts + '">' + PTSLAB[d.pts] + '</button>' : '';
+    return '<details class="dest"><summary><span class="gic c-' + d.c + '">' + icon(d.ic) + '</span><span><b>' + d.nom + '</b><small>' + d.sous + '</small></span></summary>'
+      + '<div class="dbody"><p>' + tt(txt) + '</p><ul class="ditems">' + items.map(g => '<li>' + esc(gNom(g)) + (k === 'autres' ? ' → ' + lc(DEST[g.dest].nom) : '') + '</li>').join('') + '</ul>' + go + '</div></details>';
+  }).join('');
+}
+renderDests();
+const gq = $('gq');
+gq.addEventListener('input', () => {
+  const s = gq.value.trim(), res = L.findGuide(s);
+  $('gres').innerHTML = res.slice(0, 12).map(gItem).join('');
+  $('gnone').hidden = !s || res.length > 0;
+  $('dests').hidden = !!s;
+});
+
+/* ----- carte (fond Plan IGN, sans bibliothèque externe) ----- */
+MAP = (() => {
+  const el = $('map'), pane = $('pane'), mk = $('mk'), TS = 256;
+  let z = 14, cx = 0, cy = 0, Wd = 0, Ht = 0, pts = [], nums = new Map(), meP = null, ctrP = null, ok = 0, pick = null, bub = null;
+  const tiles = new Map(), pins = [];
+  const X = (lon, zz) => (lon + 180) / 360 * TS * 2 ** zz;
+  const Y = (lat, zz) => { const s = Math.sin(lat * Math.PI / 180); return (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * TS * 2 ** zz; };
+  const url = (x, y, zz) => 'https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLE=normal&TILEMATRIXSET=PM&FORMAT=image/png&TILEMATRIX=' + zz + '&TILEROW=' + y + '&TILECOL=' + x;
+  let raf = 0;
+  const draw = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; render(); }); };
+  function size() { Wd = el.clientWidth; Ht = el.clientHeight; }
+  function render() {
+    if (!Wd) size();
+    if (!Wd || !Ht) return;
+    const ox = cx - Wd / 2, oy = cy - Ht / 2, n = 2 ** z, need = new Set();
+    for (let ty = Math.floor(oy / TS); ty <= Math.floor((oy + Ht) / TS); ty++) {
+      if (ty < 0 || ty >= n) continue;
+      for (let tx = Math.floor(ox / TS); tx <= Math.floor((ox + Wd) / TS); tx++) {
+        const k = z + '/' + tx + '/' + ty;
+        need.add(k);
+        let im = tiles.get(k);
+        if (!im) {
+          im = new Image(); im.className = 'tile'; im.alt = ''; im.draggable = false; im.decoding = 'async';
+          im.onload = () => { ok++; $('moff').hidden = true; };
+          im.onerror = () => { im.style.visibility = 'hidden'; if (!ok) $('moff').hidden = false; };
+          im.src = url(((tx % n) + n) % n, ty, z);
+          tiles.set(k, im); pane.appendChild(im);
+        }
+        im.style.transform = 'translate(' + Math.round(tx * TS - ox) + 'px,' + Math.round(ty * TS - oy) + 'px)';
+      }
+    }
+    for (const [k, im] of tiles) if (!need.has(k)) { im.remove(); tiles.delete(k); }
+    const put = (node, lat, lon) => {
+      const px = X(lon, z) - ox, py = Y(lat, z) - oy, vis = px > -40 && px < Wd + 40 && py > -40 && py < Ht + 40;
+      node.style.display = vis ? '' : 'none';
+      if (vis) node.style.transform = 'translate(' + Math.round(px) + 'px,' + Math.round(py) + 'px)';
+    };
+    pins.forEach((node, i) => put(node, pts[i].lat, pts[i].lon));
+    if (meP) put(meP.node, meP.lat, meP.lon);
+    if (ctrP) put(ctrP.node, ctrP.lat, ctrP.lon);
+    if (bub) { const p = pts[bub.i]; const px = X(p.lon, z) - ox, py = Y(p.lat, z) - oy; bub.node.style.left = Math.round(px) + 'px'; bub.node.style.top = Math.round(py) + 'px'; }
+  }
+  function show(list, near, from, isMe, onPick) {
+    pts = list; pick = onPick; nums = new Map(near.map((p, i) => [p.lat + ',' + p.lon, i + 1]));
+    mk.innerHTML = ''; pins.length = 0; closeBub();
+    list.forEach((p, i) => {
+      const b = document.createElement('button'), num = nums.get(p.lat + ',' + p.lon);
+      b.type = 'button'; b.className = 'pin p-' + p.t + (num ? ' n' : ''); b.dataset.i = i;
+      b.setAttribute('aria-label', p.nom); if (num) b.textContent = num;
+      mk.appendChild(b); pins.push(b);
+    });
+    const m = document.createElement('div');
+    if (isMe) { m.className = 'me'; meP = {node: m, lat: from[0], lon: from[1]}; ctrP = null; }
+    else { m.className = 'ctr'; m.innerHTML = icon('maison'); ctrP = {node: m, lat: from[0], lon: from[1]}; meP = null; }
+    mk.appendChild(m);
+    fit([{lat: from[0], lon: from[1]}, ...near.slice(0, 4)]);
+  }
+  function fit(list) {
+    size();
+    if (!Wd) { Wd = 340; Ht = 300; }
+    let zz = 17;
+    for (; zz > 9; zz--) {
+      const xs = list.map(p => X(p.lon, zz)), ys = list.map(p => Y(p.lat, zz));
+      if (Math.max(...xs) - Math.min(...xs) < Wd - 90 && Math.max(...ys) - Math.min(...ys) < Ht - 110) break;
+    }
+    z = zz;
+    const xs = list.map(p => X(p.lon, z)), ys = list.map(p => Y(p.lat, z));
+    cx = (Math.max(...xs) + Math.min(...xs)) / 2; cy = (Math.max(...ys) + Math.min(...ys)) / 2 - 10;
+    render();
+  }
+  function zoomAt(dz, c) {
+    const nz = Math.max(9, Math.min(18, z + dz));
+    if (nz === z) return;
+    const r = el.getBoundingClientRect(), mx = c ? c[0] - r.left : Wd / 2, my = c ? c[1] - r.top : Ht / 2;
+    const wx = cx - Wd / 2 + mx, wy = cy - Ht / 2 + my, f = 2 ** (nz - z);
+    cx = wx * f - mx + Wd / 2; cy = wy * f - my + Ht / 2; z = nz; draw();
+  }
+  function closeBub() { if (bub) { bub.node.remove(); bub = null; } pins.forEach(p => p.classList.remove('sel')); }
+  function openBub(i, html) {
+    closeBub();
+    const d = document.createElement('div'); d.className = 'bub'; d.innerHTML = html + '<button type="button" class="x" aria-label="' + tt('Fermer') + '">×</button>';
+    d.querySelector('.x').addEventListener('click', closeBub);
+    d.addEventListener('pointerdown', e => e.stopPropagation());
+    mk.appendChild(d); bub = {node: d, i}; pins[i] && pins[i].classList.add('sel'); render();
+  }
+  function centerOn(i) { const p = pts[i]; if (!p) return; if (z < 15) z = 15; cx = X(p.lon, z); cy = Y(p.lat, z); render(); }
+  // déplacement au doigt ou à la souris, pincement, molette
+  const ptr = new Map(); let pinch = 0, moved = 0;
+  const gap = () => { const [a, b] = [...ptr.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]); };
+  const mid = () => { const [a, b] = [...ptr.values()]; return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; };
+  el.addEventListener('pointerdown', e => {
+    if (e.target.closest('.mctl, .bub')) return;
+    ptr.set(e.pointerId, [e.clientX, e.clientY]); moved = 0;
+    if (ptr.size === 2) pinch = gap();
+  });
+  el.addEventListener('pointermove', e => {
+    if (!ptr.has(e.pointerId)) return;
+    const [px, py] = ptr.get(e.pointerId);
+    ptr.set(e.pointerId, [e.clientX, e.clientY]);
+    if (ptr.size === 1) {
+      const dx = e.clientX - px, dy = e.clientY - py;
+      moved += Math.abs(dx) + Math.abs(dy);
+      if (moved > 4) { if (!el.hasPointerCapture(e.pointerId)) try { el.setPointerCapture(e.pointerId); } catch (x) {} cx -= dx; cy -= dy; draw(); }
+    } else if (ptr.size === 2 && pinch) {
+      moved = 99;
+      const r = gap() / pinch;
+      if (r > 1.45 || r < 0.69) { zoomAt(r > 1 ? 1 : -1, mid()); pinch = gap(); }
+    }
+  });
+  const up = e => { ptr.delete(e.pointerId); if (ptr.size < 2) pinch = 0; };
+  el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  el.addEventListener('click', e => {
+    const b = e.target.closest('.pin');
+    if (b && moved < 8 && pick) pick(+b.dataset.i);
+  });
+  el.addEventListener('wheel', e => { e.preventDefault(); zoomAt(e.deltaY < 0 ? 1 : -1, [e.clientX, e.clientY]); }, {passive: false});
+  el.addEventListener('dblclick', e => { if (!e.target.closest('.pin, .mctl, .bub')) zoomAt(1, [e.clientX, e.clientY]); });
+  $('zin').addEventListener('click', () => zoomAt(1));
+  $('zout').addEventListener('click', () => zoomAt(-1));
+  addEventListener('resize', () => { size(); draw(); });
+  return {show, openBub, closeBub, centerOn, resize: () => { size(); draw(); }, state: () => ({z, cx, cy, tiles: tiles.size, pins: pins.length})};
+})();
+
+/* ----- où déposer ? ----- */
+let depType = 'bio', me = null, near = [];
+const CHIPS = [['bio', 'Biodéchets', 'carotte'], ['verre', 'Verre', 'vin'], ['tex', 'Vêtements', 'tshirt'], ['dech', 'Déchèteries', 'benne']];
+$('chips').innerHTML = CHIPS.map(([t, n, ic]) => '<button type="button" data-t="' + t + '" aria-pressed="false"><span class="gic c-' + t + '">' + icon(ic) + '</span>' + tt(n) + '</button>').join('');
+$('chips').addEventListener('click', e => { const b = e.target.closest('button[data-t]'); if (b) { depType = b.dataset.t; renderDepot(); } });
+const SRC = {
+  bio: 'Bornes en libre accès, vidées deux fois par semaine (source : carte du SMICTOM Nord Alsace). Restes de cuisine en vrac ou en sac kraft, jamais en sac plastique.',
+  verre: 'Liste incomplète : seules les bornes à verre connues d’OpenStreetMap apparaissent, le SMICTOM en compte plus de 260. Dépôt de préférence entre 7 h et 20 h.',
+  tex: 'Liste incomplète (OpenStreetMap). Vêtements, linge et chaussures sont aussi acceptés dans toutes les déchèteries.',
+  dech: '11 déchèteries, du mardi au samedi, avec votre badge. Fermées les jours fériés.'
+};
+const TNOM = {bio: 'Borne biodéchets', verre: 'Borne à verre', tex: 'Borne textile'};
+const goUrl = p => ios ? 'https://maps.apple.com/?daddr=' + p.lat + ',' + p.lon : 'https://www.google.com/maps/dir/?api=1&destination=' + p.lat + ',' + p.lon;
+// adresses des bornes, gardées sur le téléphone (nom de rue, et s'il s'agit d'un numéro : « près du »)
+const ADR = (() => { try { return JSON.parse(store.get('p21-adr2') || '{}'); } catch (x) { return {}; } })();
+const adrTxt = a => !a ? '' : a.h ? tt('près du {n}', {n: a.n}) : a.n;
+async function adresse(p) {
+  const k = p.lat.toFixed(5) + ',' + p.lon.toFixed(5);
+  if (k in ADR) return adrTxt(ADR[k]);
+  if (!navigator.onLine) return '';
+  try {
+    const r = await fetch('https://data.geopf.fr/geocodage/reverse?lon=' + p.lon + '&lat=' + p.lat + '&index=address&limit=1');
+    const f = (await r.json()).features[0], pr = f && f.properties;
+    const v = !pr || pr.distance > 150 ? null : {n: pr.name, h: pr.type === 'housenumber' ? 1 : 0};
+    ADR[k] = v; store.set('p21-adr2', JSON.stringify(ADR));
+    return adrTxt(v);
+  } catch (x) { return ''; }
+}
+const aKm = km => LANG === 'de' ? km + '\u00a0entfernt' : 'à\u00a0' + km;
+function pItem(p, i) {
+  const n = '<span class="num p-' + p.t + '" aria-hidden="true">' + (i + 1) + '</span>';
+  const go = '<a class="go" href="' + goUrl(p) + '" target="_blank" rel="noopener">' + tt('Y aller') + '</a>';
+  if (p.t !== 'dech') {
+    return '<li class="pi" data-k="' + i + '">' + n + '<div><p class="pn">' + tt(TNOM[p.t]) + ' · ' + esc(p.nom) + '</p><p class="pa" data-adr="' + i + '"></p><p class="pa">' + aKm(L.kmTxt(p.km)) + '</p></div>' + go + '</li>';
+  }
+  const d = p.d, st = L.dechStatus(new Date(), d), manque = L.sauf(d);
+  return '<li class="pi" data-k="' + i + '">' + n + '<div><p class="pn">' + esc(p.nom) + '</p>'
+    + '<p class="st ' + (st.warn ? 'warn' : st.open ? 'ok' : 'ko') + '">' + esc(st.txt) + '</p>'
+    + '<p class="pa">' + esc(d.adr) + ' · ' + aKm(L.kmTxt(p.km)) + '</p>'
+    + (manque.length ? '<p class="pa">' + tt('Ne prend pas : {l}.', {l: esc(lc(manque.join(', ')))}) + '</p>' : '')
+    + (d.n === 'Wissembourg' ? '<p class="pa">' + tt('Seule à prendre la laine de verre et le plastique rigide.') + '</p>' : '')
+    + (L.travauxAVenir(d, T) ? '<p class="pa">' + tt('Travaux prévus en {p} 2027.', {p: L.travNom(d.trav)}) + '</p>' : '')
+    + (d.pro ? '<p class="pa">' + tt('Accueille aussi les professionnels.') + '</p>' : '')
+    + '<p class="pa"><a href="tel:+33' + d.tel.replace(/\s/g, '').slice(1) + '">' + d.tel + '</a> · <a href="' + d.url + '" target="_blank" rel="noopener">' + tt('page du SMICTOM') + '</a></p></div>' + go + '</li>';
+}
+function renderDepot() {
+  if (!cur || tab !== 'depot') return;
+  document.querySelectorAll('#chips button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === depType ? 'true' : 'false'));
+  $('src').textContent = tt(SRC[depType]);
+  $('regles').hidden = depType !== 'dech';
+  const fp = depType === 'dech' ? L.fermeturesProches(T) : [];
+  $('ferm').hidden = !fp.length;
+  $('ferm').textContent = fp.length ? tt('Toutes les déchèteries seront fermées le {d} ({w}).', {d: L.long(fp[0].d), w: L.feNom(fp[0].why)}) : '';
+  const from = me || L.lieuPos(cur);
+  near = L.nearest(depType, from, depType === 'dech' ? 11 : 6);
+  $('ref').textContent = me ? tt('Les plus proches de vous (à vol d’oiseau) :') : tt('Les plus proches du centre de {n} (à vol d’oiseau) :', {n: cur.nom});
+  $('plist').innerHTML = near.map(pItem).join('');
+  const all = L.PTS[depType];
+  MAP.show(all, near, from, !!me, i => {
+    const p = all[i], k = near.findIndex(x => x.lat === p.lat && x.lon === p.lon);
+    const km = L.kmTxt(L.dist(from, [p.lat, p.lon]));
+    MAP.openBub(i, '<p><b>' + esc(p.t === 'dech' ? p.nom : tt(TNOM[p.t]) + ' · ' + p.nom) + '</b>' + aKm(km) + '</p><a href="' + goUrl(p) + '" target="_blank" rel="noopener">' + tt('Y aller →') + '</a>');
+    document.querySelectorAll('.pi').forEach(li => li.classList.toggle('sel', +li.dataset.k === k));
+  });
+  if (depType !== 'dech') near.forEach((p, i) => adresse(p).then(v => { const el = document.querySelector('[data-adr="' + i + '"]'); if (el && v && near[i] === p) el.textContent = v; }));
+}
+$('plist').addEventListener('click', e => {
+  const n = e.target.closest('.num');
+  if (!n) return;
+  const p = near[+n.closest('.pi').dataset.k], all = L.PTS[depType], i = all.findIndex(x => x.lat === p.lat && x.lon === p.lon);
+  MAP.centerOn(i); $('map').scrollIntoView({block: 'center', behavior: 'smooth'});
+});
+$('loc').addEventListener('click', () => {
+  const msg = t => { $('locMsg').textContent = t; };
+  if (!navigator.geolocation) { msg(tt('Ce téléphone ne permet pas de trouver votre position.')); return; }
+  msg(tt('Recherche de votre position…'));
+  navigator.geolocation.getCurrentPosition(p => {
+    const pos = [p.coords.latitude, p.coords.longitude];
+    if (L.nearest('bio', pos, 1)[0].km > 15) { me = null; msg(tt('Vous semblez loin du territoire du SMICTOM : les distances partent du centre de {n}.', {n: cur.nom})); }
+    else { me = pos; msg(tt('Distances calculées depuis votre position. Elle reste sur ce téléphone.')); }
+    renderDepot();
+  }, e => msg(e.code === 1 ? tt('Position refusée : les distances partent du centre de {n}.', {n: cur.nom}) : tt('Position introuvable pour le moment. Réessayez dans un instant.')),
+  {enableHighAccuracy: true, timeout: 12000, maximumAge: 60000});
+});
+
+/* ----- autocollants ----- */
+const STK = {
+  tri: {titre: 'Bac jaune', sous: 'Emballages et papiers', regle: 'En vrac, sans sac · Bien vidés, inutile de laver · Pas emboîtés', ic: 'bac',
+    oui: [['bouteille', 'Bouteilles et flacons en plastique'], ['pot', 'Pots, barquettes, tubes'], ['sachet', 'Sachets et films plastique'], ['conserve', 'Boîtes de conserve'],
+      ['aerosol', 'Canettes, aérosols vides'], ['brique', 'Briques alimentaires'], ['carton', 'Cartons aplatis'], ['journal', 'Journaux, papiers, enveloppes']],
+    non: [['mouchoir', 'Mouchoirs, essuie-tout'], ['vin', 'Verre'], ['brosse', 'Objets en plastique'], ['sac', 'Sacs fermés']]},
+  om: {titre: 'Bac brun', sous: 'Ordures ménagères', regle: 'Dans des sacs bien fermés · Seulement ce qui ne se trie pas', ic: 'bac',
+    oui: [['couche', 'Couches, lingettes'], ['mouchoir', 'Mouchoirs, essuie-tout'], ['chat', 'Litière'], ['brosse', 'Petits objets en plastique'],
+      ['gobelet', 'Vaisselle jetable'], ['balai', 'Poussière, sacs d’aspirateur'], ['megot', 'Mégots, cendres froides'], ['bougie', 'Bougies, CD, photos']],
+    non: [['bouteille', 'Emballages et papiers : bac jaune'], ['carotte', 'Restes de cuisine : borne'], ['vin', 'Verre : borne à verre'], ['pile', 'Piles, produits dangereux']]},
+  bio: {titre: 'Biodéchets', sous: 'Restes de cuisine', regle: 'À vider dans les bornes biodéchets · En vrac ou en sac kraft (papier)', ic: 'carotte',
+    oui: [['carotte', 'Épluchures, fruits et légumes'], ['repas', 'Restes de repas'], ['poisson', 'Viande, poisson, os'], ['pain', 'Pain, pâtes, riz'],
+      ['fromage', 'Fromage, produits laitiers'], ['oeuf', 'Coquilles d’œufs'], ['cafe', 'Marc de café, filtres'], ['the', 'Sachets de thé']],
+    non: [['sac', 'Sacs plastique, même biodégradables'], ['feuille', 'Tonte, feuilles, branches'], ['couche', 'Couches, litière'], ['huile', 'Huiles, cendres']]},
+  verre: {titre: 'Verre', sous: 'Bouteilles, pots et bocaux', regle: 'À déposer dans les bornes à verre · Sans bouchon ni couvercle · De 7 h à 20 h', ic: 'vin',
+    oui: [['vin', 'Bouteilles'], ['bocal', 'Pots et bocaux'], ['parfum', 'Flacons en verre']],
+    non: [['assiette', 'Vaisselle, porcelaine'], ['verreboire', 'Verres à boire, pyrex'], ['miroir', 'Miroirs, vitres'], ['ampoule', 'Ampoules']]}
+};
+const stkNom = t => t === 'tri' || t === 'om' ? binNom(t) : tt({bio: 'Biodéchets', verre: 'Verre'}[t]);
+function qrSVG(text, cls) {
+  const qr = QR(text), n = qr.getModuleCount(), m = 4;
+  let d = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) d += 'M' + (c + m) + ' ' + (r + m) + 'h1v1h-1z';
+  return '<svg class="' + (cls || 'qr') + '" viewBox="0 0 ' + (n + 2 * m) + ' ' + (n + 2 * m) + '" shape-rendering="crispEdges" role="img" aria-label="' + tt('Code QR vers l’appli') + '"><rect width="100%" height="100%" fill="#fff"/><path d="' + d + '" fill="#000"/></svg>';
+}
+function footTxt(t, l) {
+  if (!l) return t === 'tri' || t === 'om' ? '<p><b>' + tt('Ramassage une semaine sur deux.') + '</b><br>' + tt('Sortez le bac la veille au soir, couvercle fermé.') + '</p>'
+    : t === 'bio' ? '<p>' + tt('<b>Bornes biodéchets en libre accès</b> dans chaque commune, vidées deux fois par semaine.') + '</p>'
+    : '<p>' + tt('<b>Plus de 260 bornes à verre</b> sur le territoire du SMICTOM Nord Alsace.') + '</p>';
+  const c = L.calendar(l.cal);
+  if (t === 'tri' || t === 'om') return '<p><b>' + tt('{n} : ramassage le {j}, une semaine sur deux.', {n: esc(l.nom), j: L.jourHabituel(c, t)}) + '</b><br>' + tt('Sortez le bac la veille au soir. Jours fériés : voir l’appli.') + '</p>';
+  if (t === 'bio') {
+    const pos = L.lieuPos(l), list = L.nearest('bio', pos, 30), here = list.filter(p => p.nom === l.nom || p.nom.startsWith(l.nom + ' (')).length;
+    return '<p><b>' + (here ? tt(here > 1 ? '{n} : {k} bornes biodéchets' : '{n} : {k} borne biodéchets', {n: esc(l.nom), k: here})
+      : tt('Borne la plus proche : {p}, à {km}', {p: esc(list[0].nom), km: L.kmTxt(list[0].km)})) + '.</b><br>' + tt('Libre accès, vidées deux fois par semaine.') + '</p>';
+  }
+  return '<p><b>' + tt('Bornes à verre : plan dans l’appli.') + '</b><br>' + tt('De préférence entre 7 h et 20 h, pour les voisins.') + '</p>';
+}
+function stickerHTML(t, l) {
+  const s = STK[t], url = SITE + (l ? '#' + l.slug : '');
+  return '<article class="stk s-' + t + '"><div class="shd"><div><h3>' + (t === 'tri' || t === 'om' ? binNom(t) : tt(s.titre)) + '</h3><p class="ss">' + tt(s.sous) + '</p><p class="sr">' + tt(s.regle) + '</p></div>' + icon(s.ic) + '</div>'
+    + '<div class="zone oui"><span class="lab">' + tt('OUI') + '</span><ul class="tiles' + (s.oui.length === 3 ? ' n3' : '') + '">' + s.oui.map(([ic, txt]) => '<li>' + icon(ic) + '<span>' + tt(txt) + '</span></li>').join('') + '</ul></div>'
+    + '<div class="zone non"><span class="lab">' + tt('NON') + '</span><ul class="nl">' + s.non.map(([ic, txt]) => '<li>' + icon(ic) + '<span>' + nm(tt(txt)) + '</span></li>').join('') + '</ul></div>'
+    + '<div class="sf">' + footTxt(t, l) + '<p class="qt">' + tt('Dates, rappels et « Où jeter ? » :<br>scannez avec l’appareil photo<br>') + '<span class="brand">Poubelles Nord Alsace</span></p>' + qrSVG(url) + '</div></article>';
+}
+$('stkChoix').innerHTML = Object.keys(STK).map(t => '<label class="chk"><input type="checkbox" name="stk" value="' + t + '" checked> ' + stkNom(t) + '</label>').join('');
+const chosen = () => [...document.querySelectorAll('input[name=stk]:checked')].map(i => i.value);
+const fmt = () => (document.querySelector('input[name=fmt]:checked') || {}).value || 'a5';
+let stkCache = null;
+function renderStickers() {
+  if (!cur) return;
+  const ts = chosen(), f = fmt(), pages = f === 'a4' ? ts.length : Math.ceil(ts.length / 2);
+  $('printStkW').textContent = ts.length ? tt(ts.length > 1 ? '{n} étiquettes' : '{n} étiquette', {n: ts.length}) + ', ' + tt(pages > 1 ? '{p} pages A4' : '{p} page A4', {p: pages}) : tt('Cochez au moins une étiquette');
+  $('printStk').disabled = !ts.length;
+  if (stkCache !== cur.slug) {
+    $('stkprev').innerHTML = Object.keys(STK).map(t => '<div class="pv" data-t="' + t + '">' + stickerHTML(t, cur) + '</div>').join('');
+    stkCache = cur.slug;
+  }
+  document.querySelectorAll('.pv').forEach(p => { p.hidden = !ts.includes(p.dataset.t); });
+  fitPreview();
+}
+function fitPreview() {
+  const pv = document.querySelector('.pv:not([hidden])');
+  if (!pv) return;
+  const w = pv.getBoundingClientRect().width, mm = 96 / 25.4;
+  if (w) $('stkprev').style.setProperty('--z', (w / (210 * mm)).toFixed(4));
+}
+addEventListener('resize', () => { if (tab === 'stick') { fitPreview(); renderPoster(); } });
+document.querySelectorAll('#tab-stick input').forEach(i => i.addEventListener('change', renderStickers));
+function printNow(html, page) {
+  $('printzone').innerHTML = html;
+  $('pagecss').textContent = '@page{size:' + page + ';margin:0}';
+  document.body.classList.add('printing');
+  setTimeout(() => window.print(), 60);
+}
+function stickersDoc(ts, f, l) {
+  if (f === 'a4') return ts.map(t => '<section class="sheet a4l">' + stickerHTML(t, l) + '</section>').join('');
+  let h = '';
+  for (let i = 0; i < ts.length; i += 2) h += '<section class="sheet a4p">' + ts.slice(i, i + 2).map(t => stickerHTML(t, l)).join('') + '</section>';
+  return h;
+}
+$('printStk').addEventListener('click', () => {
+  const ts = chosen(), f = fmt();
+  if (ts.length) printNow(stickersDoc(ts, f, cur), f === 'a4' ? 'A4 landscape' : 'A4 portrait');
+});
+
+/* ----- affiche A4 (couleurs du SMICTOM, quel que soit le choix personnel) ----- */
+const BIN = '<svg class="bin" viewBox="0 0 200 233" aria-hidden="true"><circle cx="44" cy="212" r="18" fill="#1e2023"/><circle cx="158" cy="212" r="18" fill="#1e2023"/><rect x="38" y="22" width="124" height="14" rx="7" fill="#2b2e33"/><path d="M26 56H174L162 214Q161 222 152 222H48Q39 222 38 214Z" fill="#3c4046"/><rect x="71" y="100" width="48" height="30" rx="4" fill="#7a3b1c"/><path d="M16 34H184Q192 34 192 42V48Q192 56 184 56H16Q8 56 8 48V42Q8 34 16 34Z" fill="#7a3b1c" stroke="#3a1806" stroke-width="2"/></svg>';
+function posterHTML(l) {
+  const c = L.calendar(l.cal), j = t => L.jourHabituel(c, t, 'fr');
+  const feats = [['agenda', 'Les jours de ramassage, jours fériés compris'], ['bac', NOTIF_API ? 'Une notification la veille, à l’heure de votre choix' : 'Un rappel la veille au soir, dans l’agenda du téléphone'], ['loupe', '« Où jeter ? » : la bonne poubelle pour 110 objets'],
+    ['pin', 'Les bornes et les déchèteries les plus proches, ouvertes ou non'], ['etiquette', 'Des autocollants de tri à imprimer pour vos poubelles']];
+  const steps = ['Scannez le code avec l’appareil photo du téléphone.', 'Touchez « Installer l’appli » (iPhone : Partager, puis « Sur l’écran d’accueil »).', 'Choisissez votre rappel : c’est prêt.'];
+  return '<article class="aff"><div class="ah"><p class="ak">Appli gratuite</p><h3>Poubelles<span>' + esc(l.nom) + '</span></h3><p class="as">Ne ratez plus le ramassage</p>' + BIN + '</div>'
+    + '<div class="aq">' + qrSVG(SITE + '#' + l.slug) + '<p>Scannez-moi avec l’appareil photo de votre téléphone<small>Ou tapez : ' + SITE.replace(/^https:\/\//, '').replace(/\/$/, '') + '</small></p></div>'
+    + '<p class="aj"><i style="background:#f4c20d"></i><b>Bac jaune</b> le ' + j('tri') + ' · <i style="background:#7a3b1c"></i><b>Bac brun</b> le ' + j('om') + ' · une semaine sur deux, à sortir la veille au soir</p>'
+    + '<div class="ab"><div><h4>Dans l’appli</h4><ul>' + feats.map(([ic, t]) => '<li>' + icon(ic) + '<span>' + nb(t) + '</span></li>').join('') + '</ul></div>'
+    + '<div><h4>L’installer en 3 étapes</h4><ol>' + steps.map((t, i) => '<li><b>' + (i + 1) + '</b><span>' + nb(t) + '</span></li>').join('') + '</ol></div></div>'
+    + '<p class="aft"><b>Gratuite, sans publicité, sans compte et sans mesure d’audience.</b> En français et en allemand (auch auf Deutsch). Appli non officielle, faite à partir des informations publiques du SMICTOM Nord Alsace : en cas de doute, le calendrier officiel fait foi.</p></article>';
+}
+// espaces insécables de la typographie française (guillemets, deux-points, points d'interrogation)
+function nb(x) { return x.replace(/« /g, '«\u00a0').replace(/ »/g, '\u00a0»').replace(/ ([:?!;])/g, '\u00a0$1'); }
+const postersDoc = list => list.map(l => '<section class="sheet a4p">' + posterHTML(l) + '</section>').join('');
+let affCache = null;
+function renderPoster() {
+  if (!cur) return;
+  $('affNom').textContent = tt('Imprimer l’affiche de {n}', {n: cur.nom});
+  if (affCache !== cur.slug) { $('affprev').innerHTML = '<div class="pv2">' + posterHTML(cur) + '</div>'; affCache = cur.slug; }
+  const w = $('affprev').getBoundingClientRect().width;
+  if (w) $('affprev').style.setProperty('--z2', (w / (210 * 96 / 25.4)).toFixed(4));
+}
+$('printAff').addEventListener('click', () => printNow(postersDoc([cur]), 'A4 portrait'));
+
+/* ----- calendrier à imprimer ----- */
+function calendarDoc(l) {
+  return '<section class="sheet a4l calsheet"><div><h2>' + tt('{n} · ramassage des poubelles 2027', {n: esc(l.nom)}) + '</h2></div>'
+    + '<ul class="lg"><li><i style="background:var(--om)"></i>' + tt('Ordures ménagères ({b})', {b: lc(binNom('om'))}) + '</li><li><i style="background:var(--tri)"></i>' + tt('{b} (emballages et papiers)', {b: binNom('tri')})
+    + '</li><li><i style="background:var(--pn)"></i>' + tt('Pneus en déchèterie') + '</li><li><i style="background:var(--fe)"></i>' + tt('Jour férié') + '</li><li>' + tt('Sortez le bac la veille au soir.') + '</li></ul>'
+    + '<div class="mm">' + L.months(2027).map(m => '<div><h3>' + m.name + '</h3><div class="g">' + W.map(w => '<span class="w">' + w + '</span>').join('')
+      + m.cells.map(c => {
+        if (!c) return '<span></span>';
+        const i = L.dayInfo(cal, c), coll = i.om || i.tri;
+        const cls = [i.om && 'om', i.tri && 'tri', i.pneus && 'pn', i.ferie && !coll && 'fe', i.ferie && coll && 'fe2'].filter(Boolean).join(' ');
+        return '<span' + (cls ? ' class="' + cls + '"' : '') + '>' + +c.slice(8) + '</span>';
+      }).join('') + '</div></div>').join('') + '</div>'
+    + '<div class="ft"><p>' + tt('Calendrier officiel du SMICTOM Nord Alsace : 03 88 54 84 00, smictom-nord67.com. Appli non officielle Poubelles Nord Alsace : rappels la veille, « Où jeter ? », bornes et déchèteries. Scannez le code avec l’appareil photo du téléphone.') + '</p>' + qrSVG(SITE + '#' + l.slug) + '</div></section>';
+}
+$('printCal').addEventListener('click', () => printNow(calendarDoc(cur), 'A4 landscape'));
+
+/* ----- installation ----- */
+const inst = $('inst'), ib = $('instBtn'), help = $('instHelp');
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+let prompted = null;
+const showHelp = t => { help.textContent = t; help.hidden = false; };
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); prompted = e; });
+addEventListener('appinstalled', () => { inst.hidden = true; });
+if (!standalone) {
+  inst.hidden = false;
+  if (ios) { ib.hidden = true; showHelp(tt('Sur iPhone : touchez le bouton Partager (le carré avec une flèche vers le haut), puis « Sur l’écran d’accueil ».')); }
+  ib.addEventListener('click', async () => {
+    if (prompted) {
+      prompted.prompt();
+      const r = await prompted.userChoice;
+      prompted = null;
+      if (r.outcome === 'accepted') inst.hidden = true;
+    } else showHelp(tt('Dans Chrome, ouvrez le menu ⋮ en haut à droite, puis touchez « Installer l’application » ou « Ajouter à l’écran d’accueil ».'));
+  });
+}
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+
+/* ----- changement de couleurs ----- */
+renderCouleurs();
+function couleursChangees() {
+  DEST.tri.nom = destNom('tri'); DEST.om.nom = destNom('om');
+  $('gnoneBac').textContent = lc(binNom('om'));
+  renderDests(); gq.dispatchEvent(new Event('input'));
+  const coches = chosen();
+  $('stkChoix').innerHTML = Object.keys(STK).map(t => '<label class="chk"><input type="checkbox" name="stk" value="' + t + '"' + (coches.includes(t) ? ' checked' : '') + '> ' + stkNom(t) + '</label>').join('');
+  document.querySelectorAll('#stkChoix input').forEach(i => i.addEventListener('change', renderStickers));
+  stkCache = null;
+  if (tab === 'stick') renderStickers();
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('.pal button[data-c], [data-reset]');
+  if (!b || b.disabled) return;
+  const bi = [...document.querySelectorAll('.coulbox')].indexOf(b.closest('.coulbox')), sel = b.dataset.reset ? '[data-reset]' : '.pal button[data-t="' + b.dataset.t + '"][data-c="' + b.dataset.c + '"]';
+  if (b.dataset.reset) coul = {...CDEF}; else coul[b.dataset.t] = b.dataset.c;
+  store.set('p21-couleurs', JSON.stringify(coul));
+  applyColors(); renderCouleurs(); couleursChangees();
+  // le bouton touché a été redessiné : on lui rend le focus (clavier, lecteur d'écran)
+  const box = document.querySelectorAll('.coulbox')[bi], again = box && box.querySelector(sel);
+  if (again) again.focus({preventScroll: true});
+});
+couleursChangees();
+
+/* ----- démarrage ----- */
+window.APP = {L, stickersDoc, calendarDoc, postersDoc, printNow, MAP, DEST, LANG, MISS, tt};
+const h = location.hash.slice(1), saved = store.get('p21-lieu');
+if (!(h && choose(h)) && !(saved && choose(saved))) openPicker();
+}
+</script>
+</body>
+</html>

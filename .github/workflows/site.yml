@@ -1,0 +1,95 @@
+# Chaque nuit : veille des calendriers du SMICTOM, enregistrement des données mises à jour, puis publication de l'appli.
+# À chaque envoi de fichiers sur le dépôt : publication de l'appli.
+# Réglages du dépôt : Settings > Pages > Source « GitHub Actions » ;
+# Settings > Secrets and variables > Actions > Variables : NOTIF_API = adresse du serveur de notifications.
+name: Veille SMICTOM et publication
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '37 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: publication
+  cancel-in-progress: false
+
+jobs:
+  construire:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Outils de lecture des PDF
+        run: pip install "pdfplumber>=0.11,<0.12" "pypdfium2>=4" pillow
+
+      - name: Veille des calendriers du SMICTOM
+        if: github.event_name != 'push'
+        run: python3 outils/veille.py
+
+      - name: Enregistrer les données mises à jour
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "veille-smictom"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add donnees/
+          if ! git diff --cached --quiet; then
+            git commit -m "$(cat _veille/titre)"
+            git pull --rebase
+            git push
+          fi
+
+      - name: Prévenir par un ticket (le propriétaire du dépôt le reçoit par mail)
+        if: github.event_name != 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          statut=$(cat _veille/statut)
+          titre=$(cat _veille/titre)
+          if [ "$statut" = "alerte" ] || [ "$statut" = "maj" ]; then
+            gh label create veille --color FBCA04 --description "Veille des calendriers du SMICTOM" --force || true
+          fi
+          if [ "$statut" = "alerte" ]; then
+            if ! gh issue list --label veille --state open --json title --jq '.[].title' | grep -Fxq "$titre"; then
+              gh issue create --title "$titre" --label veille --body-file _veille/rapport.md
+            fi
+          elif [ "$statut" = "maj" ]; then
+            lien=$(gh issue create --title "$titre ($(date +%d/%m/%Y))" --label veille --body-file _veille/rapport.md)
+            gh issue close "$lien" --comment "Mise à jour appliquée et publiée automatiquement." || true
+          fi
+
+      - name: Construire l'appli
+        env:
+          NOTIF_API: ${{ vars.NOTIF_API }}
+        run: python3 outils/construire.py _site
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  publier:
+    needs: construire
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - id: deploiement
+        uses: actions/deploy-pages@v4

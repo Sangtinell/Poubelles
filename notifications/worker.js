@@ -2,8 +2,9 @@
 //
 // Ce qu'il fait :
 //  - enregistre les téléphones qui activent les notifications (adresse d'envoi anonyme + calendrier + heure + langue) ;
-//  - chaque minute : à l'heure pile (heure de Paris), repère dans planning.json les calendriers ramassés le lendemain
-//    et met en file les téléphones réglés sur cette heure ; puis envoie la file par lots de 40 ;
+//  - chaque minute : repère les téléphones réglés sur cette minute (heure de Paris) dont le calendrier est ramassé
+//    le lendemain (planning.json de l'appli) et les met en file ; puis envoie la file par lots de 40 ;
+//    les 2 minutes d'avant sont revues aussi, au cas où un passage aurait sauté (le journal évite les doublons) ;
 //  - envoie des notifications « vides » : le téléphone écrit lui-même le texte avec le planning à jour
 //    (aucun chiffrement à faire ici, très peu de calcul) ;
 //  - oublie les téléphones désabonnés (réponse 404 ou 410 du service d'envoi).
@@ -11,31 +12,41 @@
 // Réglages Cloudflare : base D1 liée sous le nom DB, déclencheur Cron « * * * * * ».
 // Variables facultatives : SITE (adresse de l'appli), ORIGINES (sites autorisés, séparés par des virgules).
 // Les clés d'envoi (VAPID) sont créées toutes seules au premier usage et gardées dans la base.
+// Une base créée par l'ancienne version (rappels de 17 h à 22 h) est complétée toute seule.
 
 const SITE_DEFAUT = 'https://sangtinell.github.io/Poubelles/';
 const LOT = 40;                    // envois par passage (offre gratuite : 50 sous-requêtes par exécution)
 const DUREE_VIE = 4 * 3600;        // un rappel non distribué après 4 h n'a plus de sens
 const ESSAIS_MAX = 3;
-const HEURES = [17, 18, 19, 20, 21, 22];
+const RATTRAPAGE = 3;              // minutes revues à chaque passage : celle en cours et les 2 d'avant
+const GARDE_JOURNAL = 90;          // jours de journal gardés
 const SERVICES = [/^fcm\.googleapis\.com$/, /^android\.googleapis\.com$/, /^updates\.push\.services\.mozilla\.com$/,
   /^push\.services\.mozilla\.com$/, /^web\.push\.apple\.com$/, /^[a-z0-9-]+\.notify\.windows\.com$/];
 
 const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS abonnes (endpoint TEXT PRIMARY KEY, cal TEXT NOT NULL, heure INTEGER NOT NULL,
-     lang TEXT NOT NULL, cree TEXT NOT NULL, vu TEXT NOT NULL, dernier_test INTEGER NOT NULL DEFAULT 0)`,
-  `CREATE INDEX IF NOT EXISTS abonnes_heure ON abonnes (heure, cal)`,
+     lang TEXT NOT NULL, cree TEXT NOT NULL, vu TEXT NOT NULL, dernier_test INTEGER NOT NULL DEFAULT 0,
+     minute INTEGER NOT NULL DEFAULT 0)`,
   `CREATE TABLE IF NOT EXISTS file (id INTEGER PRIMARY KEY AUTOINCREMENT, endpoint TEXT NOT NULL, prevu INTEGER NOT NULL,
      essais INTEGER NOT NULL DEFAULT 0)`,
   `CREATE TABLE IF NOT EXISTS journal (cle TEXT PRIMARY KEY, valeur TEXT NOT NULL)`,
-  `CREATE TABLE IF NOT EXISTS config (cle TEXT PRIMARY KEY, valeur TEXT NOT NULL)`
+  `CREATE TABLE IF NOT EXISTS config (cle TEXT PRIMARY KEY, valeur TEXT NOT NULL)`,
+  `DROP INDEX IF EXISTS abonnes_heure`,
+  `CREATE INDEX IF NOT EXISTS abonnes_minute ON abonnes (heure, minute, cal)`
 ];
 
-let pret = false, cles = null;
+let pret = false, cles = null, memo = null;
 const jetons = new Map();
 
 async function preparerBase(db) {
   if (pret) return;
-  await db.batch(SCHEMA.map(s => db.prepare(s)));
+  const ordres = () => SCHEMA.map(s => db.prepare(s));
+  try { await db.batch(ordres()); }
+  catch (e) {
+    // base de l'ancienne version : on ajoute la colonne des minutes (les abonnés gardent leur heure, à la minute 0)
+    try { await db.prepare('ALTER TABLE abonnes ADD COLUMN minute INTEGER NOT NULL DEFAULT 0').run(); } catch (x) {}
+    await db.batch(ordres());
+  }
   pret = true;
 }
 
@@ -45,17 +56,20 @@ const texte = s => new TextEncoder().encode(s);
 const json = (obj, statut, cors) => new Response(JSON.stringify(obj), {status: statut || 200,
   headers: {'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...cors}});
 
+const deux = n => String(n).padStart(2, '0');
+const PARIS = new Intl.DateTimeFormat('fr-FR', {timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit',
+  hour: '2-digit', minute: '2-digit', hourCycle: 'h23'});
 function heureParis(date) {
   const p = {};
-  for (const x of new Intl.DateTimeFormat('fr-FR', {timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit',
-    hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}).formatToParts(date)) p[x.type] = x.value;
+  for (const x of PARIS.formatToParts(date)) p[x.type] = x.value;
   return {jour: `${p.year}-${p.month}-${p.day}`, heure: +p.hour, minute: +p.minute};
 }
-function lendemain(jour) {
+function decalerJour(jour, n) {
   const d = new Date(jour + 'T12:00:00Z');
-  d.setUTCDate(d.getUTCDate() + 1);
+  d.setUTCDate(d.getUTCDate() + n);
   return d.toISOString().slice(0, 10);
 }
+const lendemain = jour => decalerJour(jour, 1);
 function serviceConnu(endpoint) {
   try {
     const u = new URL(endpoint);
@@ -97,25 +111,46 @@ async function pousser(db, endpoint, site, ttl) {
 }
 
 // ---------- tâche de chaque minute ----------
-async function preparer(env, maintenant) {
-  const db = env.DB, site = env.SITE || SITE_DEFAUT, p = heureParis(maintenant);
-  if (p.minute !== 0 || !HEURES.includes(p.heure)) return {prepare: 0};
-  const cle = `${p.jour} ${p.heure}h`;
-  if (p.heure === HEURES[0]) await db.prepare('DELETE FROM journal WHERE cle < ?').bind(lendemain(p.jour).slice(0, 4) - 1 + p.jour.slice(4)).run();  // garde un an de journal
-  const nouveau = await db.prepare('INSERT OR IGNORE INTO journal (cle, valeur) VALUES (?, ?)').bind(cle, 'en cours').run();
-  if (!nouveau.meta || !nouveau.meta.changes) return {prepare: 0, deja: true};
-  const r = await fetch(site + 'planning.json', {headers: {'Cache-Control': 'no-cache'}, cf: {cacheTtl: 0}});
+// planning de l'appli, gardé 5 minutes en mémoire
+async function lirePlanning(env) {
+  if (memo && Date.now() - memo.t < 5 * 60000) return memo.planning;
+  const r = await fetch((env.SITE || SITE_DEFAUT) + 'planning.json', {headers: {'Cache-Control': 'no-cache'}, cf: {cacheTtl: 0}});
   if (!r.ok) throw new Error('planning.json : ' + r.status);
-  const planning = await r.json(), demain = lendemain(p.jour);
-  const cals = Object.keys(planning.cals).filter(c => planning.cals[c].some(e => e[0] === demain));
-  let n = 0;
-  if (cals.length) {
-    const res = await db.prepare(`INSERT INTO file (endpoint, prevu) SELECT endpoint, ? FROM abonnes
-      WHERE heure = ? AND cal IN (${cals.map(() => '?').join(',')})`).bind(maintenant.getTime(), p.heure, ...cals).run();
-    n = (res.meta && res.meta.changes) || 0;
+  memo = {t: Date.now(), planning: await r.json()};
+  return memo.planning;
+}
+const cleMinute = m => `${m.jour} ${deux(m.heure)}:${deux(m.minute)}`;
+
+// met en file les téléphones réglés sur cette minute (et les 2 d'avant) dont le calendrier est ramassé le lendemain
+async function preparer(env, maintenant) {
+  const db = env.DB, base = Math.floor(maintenant.getTime() / 60000) * 60000, minutes = [];
+  for (let k = RATTRAPAGE - 1; k >= 0; k--) { const t = base - k * 60000; minutes.push({t, ...heureParis(new Date(t))}); }
+  // une seule demande à la base : qui est réglé sur ces minutes, et lesquelles sont déjà faites
+  const lecture = minutes.map(m => db.prepare('SELECT DISTINCT cal FROM abonnes WHERE heure = ? AND minute = ?').bind(m.heure, m.minute));
+  lecture.push(db.prepare(`SELECT cle FROM journal WHERE cle IN (${minutes.map(() => '?').join(',')})`).bind(...minutes.map(cleMinute)));
+  const fin = minutes[minutes.length - 1];
+  if (fin.heure === 4 && fin.minute === 0) lecture.push(db.prepare('DELETE FROM journal WHERE cle < ?').bind(decalerJour(fin.jour, -GARDE_JOURNAL)));
+  const res = await db.batch(lecture), faites = new Set(res[minutes.length].results.map(r => r.cle));
+  const aFaire = minutes.map((m, i) => ({...m, cals: res[i].results.map(r => r.cal)})).filter(m => m.cals.length && !faites.has(cleMinute(m)));
+  if (!aFaire.length) return {prepare: 0};
+  const planning = await lirePlanning(env), ordres = [], jours = [];
+  for (const m of aFaire) {
+    const demain = lendemain(m.jour), cals = m.cals.filter(c => (planning.cals[c] || []).some(e => e[0] === demain));
+    if (!cals.length) continue;
+    const cle = cleMinute(m);
+    // la file et le journal ensemble : si le même passage tourne deux fois, le second ne trouve plus rien à faire
+    ordres.push(db.prepare(`INSERT INTO file (endpoint, prevu) SELECT endpoint, ? FROM abonnes
+        WHERE heure = ? AND minute = ? AND cal IN (${cals.map(() => '?').join(',')}) AND NOT EXISTS (SELECT 1 FROM journal WHERE cle = ?)`)
+        .bind(m.t, m.heure, m.minute, ...cals, cle),
+      db.prepare(`INSERT OR IGNORE INTO journal (cle, valeur) SELECT ?, COUNT(*) || ' rappels pour ' || ? FROM file WHERE prevu = ?`)
+        .bind(cle, `${demain} (calendriers ${cals.join(', ')})`, m.t));
+    jours.push(demain);
   }
-  await db.prepare('UPDATE journal SET valeur = ? WHERE cle = ?').bind(`${n} rappels pour ${demain} (calendriers ${cals.join(', ') || 'aucun'})`, cle).run();
-  return {prepare: n, demain, cals};
+  if (!ordres.length) return {prepare: 0};
+  const r = await db.batch(ordres);
+  let n = 0;
+  for (let i = 0; i < r.length; i += 2) n += (r[i].meta && r[i].meta.changes) || 0;
+  return {prepare: n, demain: jours.join(', ')};
 }
 
 async function envoyer(env, maintenant) {
@@ -163,7 +198,8 @@ async function repondre(request, env) {
   await preparerBase(db);
   if (url.pathname === '/' || url.pathname === '/etat') {
     const total = await db.prepare('SELECT COUNT(*) AS n FROM abonnes').first();
-    const parHeure = (await db.prepare('SELECT heure, COUNT(*) AS n FROM abonnes GROUP BY heure ORDER BY heure').all()).results;
+    const parHeure = (await db.prepare('SELECT heure, minute, COUNT(*) AS n FROM abonnes GROUP BY heure, minute ORDER BY heure, minute').all())
+      .results.map(r => ({heure: deux(r.heure) + ':' + deux(r.minute), n: r.n}));
     const derniers = (await db.prepare('SELECT cle, valeur FROM journal ORDER BY cle DESC LIMIT 5').all()).results;
     const attente = await db.prepare('SELECT COUNT(*) AS n FROM file').first();
     return json({service: 'Notifications Poubelles Nord Alsace', abonnes: total.n, parHeure, enAttente: attente.n, derniersRappels: derniers}, 200, cors);
@@ -175,12 +211,14 @@ async function repondre(request, env) {
   if (!b || typeof b.endpoint !== 'string' || !serviceConnu(b.endpoint)) return json({erreur: 'adresse de notification refusée'}, 400, cors);
   const now = new Date().toISOString();
   if (url.pathname === '/abonner') {
-    const cal = String(b.cal || ''), heure = Number(b.heure), lang = b.lang === 'de' ? 'de' : 'fr';
+    // heure de 0 à 23 et minute de 0 à 59, la veille du ramassage (les anciennes versions de l'appli n'envoient pas la minute)
+    const cal = String(b.cal || ''), heure = b.heure, minute = b.minute === undefined ? 0 : b.minute, lang = b.lang === 'de' ? 'de' : 'fr';
     if (!/^\d{1,3}$/.test(cal)) return json({erreur: 'calendrier inconnu'}, 400, cors);
-    if (!HEURES.includes(heure)) return json({erreur: 'heure refusée'}, 400, cors);
-    await db.prepare(`INSERT INTO abonnes (endpoint, cal, heure, lang, cree, vu) VALUES (?, ?, ?, ?, ?, ?)
-      ON CONFLICT (endpoint) DO UPDATE SET cal = excluded.cal, heure = excluded.heure, lang = excluded.lang, vu = excluded.vu`)
-      .bind(b.endpoint, cal, heure, lang, now, now).run();
+    if (!Number.isInteger(heure) || heure < 0 || heure > 23 || !Number.isInteger(minute) || minute < 0 || minute > 59)
+      return json({erreur: 'heure refusée'}, 400, cors);
+    await db.prepare(`INSERT INTO abonnes (endpoint, cal, heure, minute, lang, cree, vu) VALUES (?, ?, ?, ?, ?, ?, ?)
+      ON CONFLICT (endpoint) DO UPDATE SET cal = excluded.cal, heure = excluded.heure, minute = excluded.minute, lang = excluded.lang, vu = excluded.vu`)
+      .bind(b.endpoint, cal, heure, minute, lang, now, now).run();
     return json({ok: true}, 200, cors);
   }
   if (url.pathname === '/desabonner') {
@@ -207,8 +245,10 @@ export default {
   async scheduled(event, env, ctx) {
     await preparerBase(env.DB);
     const maintenant = new Date(event.scheduledTime);
-    const a = await preparer(env, maintenant);
+    let a = {prepare: 0};
+    // si le planning est injoignable, on envoie quand même la file ; la minute sera reprise au passage suivant
+    try { a = await preparer(env, maintenant); } catch (e) { a = {prepare: 0, erreur: String(e && e.message || e)}; }
     const b = await envoyer(env, maintenant);
-    if (a.prepare || b.envoye || b.morts) console.log(JSON.stringify({...a, ...b}));
+    if (a.prepare || a.erreur || b.envoye || b.morts) console.log(JSON.stringify({...a, ...b}));
   }
 };

@@ -1,0 +1,749 @@
+{
+ "page": "https://smictom-nord67.com/collectes/calendrier-de-collecte/",
+ "verifie_le": "2026-12-03",
+ "echecs_reseau": 0,
+ "annees": {
+  "2027": {
+   "carte": [
+    [
+     "Altenstadt",
+     "37"
+    ],
+    [
+     "Aschbach",
+     "9"
+    ],
+    [
+     "Beinheim",
+     "18"
+    ],
+    [
+     "Betschdorf",
+     "4"
+    ],
+    [
+     "Biblisheim",
+     "46"
+    ],
+    [
+     "Birlenbach",
+     "34"
+    ],
+    [
+     "Bremmelbach",
+     "34"
+    ],
+    [
+     "Buhl",
+     "21"
+    ],
+    [
+     "Cleebourg",
+     "34"
+    ],
+    [
+     "Climbach",
+     "31"
+    ],
+    [
+     "Croettwiller",
+     "21"
+    ],
+    [
+     "Dambach",
+     "30"
+    ],
+    [
+     "Dieffenbach-les-Woerth",
+     "40"
+    ],
+    [
+     "Drachenbronn",
+     "34"
+    ],
+    [
+     "Durrenbach",
+     "49"
+    ],
+    [
+     "Eberbach",
+     "27"
+    ],
+    [
+     "Eberbach-près-Seltz",
+     "12"
+    ],
+    [
+     "Elsasshausen",
+     "45"
+    ],
+    [
+     "Eschbach",
+     "44"
+    ],
+    [
+     "Forstheim",
+     "44"
+    ],
+    [
+     "Froeschwiller",
+     "45"
+    ],
+    [
+     "Geisberg",
+     "34"
+    ],
+    [
+     "Geitershof",
+     "33"
+    ],
+    [
+     "Goersdorf",
+     "40"
+    ],
+    [
+     "Griesbach",
+     "27"
+    ],
+    [
+     "Gumbrechtshoffen",
+     "27"
+    ],
+    [
+     "Gundershoffen",
+     "27"
+    ],
+    [
+     "Hatten",
+     "7"
+    ],
+    [
+     "Hegeney",
+     "46"
+    ],
+    [
+     "Hermerswiller",
+     "3"
+    ],
+    [
+     "Hinterfeld",
+     "46"
+    ],
+    [
+     "Hoelschloch",
+     "39"
+    ],
+    [
+     "Hoffen",
+     "3"
+    ],
+    [
+     "Hohwiller",
+     "1"
+    ],
+    [
+     "Hunspach",
+     "36"
+    ],
+    [
+     "Ingelshof",
+     "27"
+    ],
+    [
+     "Ingolsheim",
+     "33"
+    ],
+    [
+     "Jaegerthal",
+     "30"
+    ],
+    [
+     "Kaidenbourg",
+     "21"
+    ],
+    [
+     "Keffenach",
+     "2"
+    ],
+    [
+     "Kesseldorf",
+     "13"
+    ],
+    [
+     "Kuhlendorf",
+     "4"
+    ],
+    [
+     "Kutzenhausen",
+     "39"
+    ],
+    [
+     "Lampertsloch",
+     "47"
+    ],
+    [
+     "Langensoultzbach",
+     "41"
+    ],
+    [
+     "Laubach",
+     "44"
+    ],
+    [
+     "Lauterbourg",
+     "17"
+    ],
+    [
+     "Leiterswiller",
+     "3"
+    ],
+    [
+     "Lembach",
+     "42"
+    ],
+    [
+     "Lobsann – Marienbronn",
+     "48"
+    ],
+    [
+     "Mattstall",
+     "42"
+    ],
+    [
+     "Memmelshoffen",
+     "2"
+    ],
+    [
+     "Merkwiller-Pechelbronn",
+     "39"
+    ],
+    [
+     "Mertzwiller",
+     "23"
+    ],
+    [
+     "Mietesheim",
+     "23"
+    ],
+    [
+     "Mitschdorf",
+     "40"
+    ],
+    [
+     "Morsbronn-les-Bains",
+     "49"
+    ],
+    [
+     "Mothern",
+     "22"
+    ],
+    [
+     "Munchhausen",
+     "10"
+    ],
+    [
+     "Neewiller-près-Lauterbourg",
+     "15"
+    ],
+    [
+     "Nehwiller",
+     "29"
+    ],
+    [
+     "Neunhoffen",
+     "30"
+    ],
+    [
+     "Niederbronn-les-Bains",
+     "26"
+    ],
+    [
+     "Niederlauterbach",
+     "19"
+    ],
+    [
+     "Niederroedern",
+     "11"
+    ],
+    [
+     "Niedersteinbach",
+     "43"
+    ],
+    [
+     "Oberbronn Nord",
+     "26"
+    ],
+    [
+     "Oberbronn – Oberbronn Sud",
+     "24"
+    ],
+    [
+     "Oberdorf-Spachbach",
+     "40"
+    ],
+    [
+     "Oberhof",
+     "36"
+    ],
+    [
+     "Oberhoffen-lès-Wissembourg",
+     "34"
+    ],
+    [
+     "Oberkutzenhausen",
+     "39"
+    ],
+    [
+     "Oberlauterbach",
+     "10"
+    ],
+    [
+     "Oberroedern",
+     "8"
+    ],
+    [
+     "Obersteinbach",
+     "43"
+    ],
+    [
+     "Offwiller",
+     "28"
+    ],
+    [
+     "Pfaffenbronn",
+     "42"
+    ],
+    [
+     "Pfaffenschlick",
+     "31"
+    ],
+    [
+     "Preuschdorf",
+     "48"
+    ],
+    [
+     "Reichshoffen",
+     "25"
+    ],
+    [
+     "Reimerswiller",
+     "4"
+    ],
+    [
+     "Retschwiller",
+     "2"
+    ],
+    [
+     "Riedseltz",
+     "33"
+    ],
+    [
+     "Rothbach",
+     "28"
+    ],
+    [
+     "Rott",
+     "31"
+    ],
+    [
+     "Salmbach",
+     "20"
+    ],
+    [
+     "Schafbusch",
+     "34"
+    ],
+    [
+     "Schaffhouse-près-Seltz",
+     "11"
+    ],
+    [
+     "Scheibenhard",
+     "16"
+    ],
+    [
+     "Schirlenhof",
+     "27"
+    ],
+    [
+     "Schleithal",
+     "32"
+    ],
+    [
+     "Schoenenbourg",
+     "2"
+    ],
+    [
+     "Schwabwiller",
+     "4"
+    ],
+    [
+     "Seebach – Niederseebach",
+     "35"
+    ],
+    [
+     "Seltz",
+     "14"
+    ],
+    [
+     "Siegen",
+     "21"
+    ],
+    [
+     "Soultz-sous-Forêts",
+     "1"
+    ],
+    [
+     "Steinseltz",
+     "34"
+    ],
+    [
+     "Stundwiller",
+     "9"
+    ],
+    [
+     "Surbourg",
+     "6"
+    ],
+    [
+     "Trimbach",
+     "21"
+    ],
+    [
+     "Uttenhoffen",
+     "24"
+    ],
+    [
+     "Walbourg",
+     "46"
+    ],
+    [
+     "Weiler",
+     "31"
+    ],
+    [
+     "Wengelsbach",
+     "43"
+    ],
+    [
+     "Windstein-Jaegerthal",
+     "30"
+    ],
+    [
+     "Wineckerthal",
+     "30"
+    ],
+    [
+     "Wingen – Petit Wingen",
+     "42"
+    ],
+    [
+     "Wintzenbach",
+     "12"
+    ],
+    [
+     "Wissembourg",
+     "38"
+    ],
+    [
+     "Woerth",
+     "45"
+    ],
+    [
+     "Zinswiller",
+     "24"
+    ]
+   ],
+   "pdf": {
+    "1": {
+     "url": "https://smictom-nord67.com/wp-content/uploads/2026/11/01-hohwiller-soultz-sous-forets.pdf",
+     "sha256": "88bf07000fa8eccbdddaa7eb74a24584dcbb7d3f6eec41eacbc84dc6b4441829",
+     "etag": "",
+     "modifie": ""
+    },
+    "2": {
+     "url": "https://smictom-nord67.com/wp-content/uploads/2026/11/02-schoenenbourg-keffenach-memmelshoffen-retschwiller.pdf",
+     "sha256": "61b03af495c0d3aad026ee18ecd4fc4a79cf8493e07ba730f3a0b280c6f22f23",
+     "etag": "",
+     "modifie": ""
+    },
+    "3": {
+     "url": "https://smictom-nord67.com/wp-content/uploads/2026/11/03-hoffen-leiterswiller-hermerswiller.pdf",
+     "sha256": "1043793560a628718678f8393c6e3203e21f5373f18c4b599f1d1a14f345dda8",
+     "etag": "",
+     "modifie": ""
+    },
+    "4": {
+     "url": "https://smictom-nord67.com/wp-content/uploads/2026/11/04-betschdorf-kuhlendorf-reimerswiller-schwabwiller.pdf",
+     "sha256": "d34d44058e2055f0d1551fe89b7ab4958f61a3845db803dd4747f9d26fbaef2e",
+     "etag": "",
+     "modifie": ""
+    },
+    "6": {
+     "url": "https://smictom-nord67.com/wp-content/uploads/2026/11/06-surbourg.pdf",
+     "sha256": "4bcf9d691f47ca5f5da6c571f94ccb9c5cc852e4ae61d9f879eeb913321ddf70",
+     "etag": "",
+     "modifie": ""
+    },
+    "7": {
+     "url": "https://smictom-nord67.com/wp-content/uploads/2026/11/07-hatten.pdf",
+     "sha256": "3f174351dada7083753521025216541ecbf720a1a6405cf026b093988dfe839d",
+     "etag": "",
+     "modifie": ""
+    },
+    "8": {
+     "url": "https://smictom-nord67.com/wp-content/uploads/2026/11/08-oberroedern.pdf",
+     "sha256": "33e7ade724d0597b8ab3b603d69152aee3619c6a1f8e1e4ba4a592d974f9a3de",
+     "etag": "",
+     "modifie": ""
+    },
+    "9": {
+     "url": "https://smictom-nord67.com/wp-content/uploads/2026/11/09-aschbach-stundwiller.pdf",
+     "sha256": "2e65896b757720354fd99c2b4fb3d8271e2a462ed5e36a3cc8bb5a997fbc09cd",
+     "etag": "",
+     "modifie": ""
+    },
+    "10": {
+     "url": "https://smictom-nord67.com/wp-content/uploads/2026/11/10-munchhausen-oberlauterbach.pdf",
+     "sha256": "a00438854ac4dadadd674b0cff86257392e2bf4ef25edbae24c93491a1200d40",
+     "etag": "",
+     "modifie": ""
+    },
+    "11": {
+     "url": "https://smictom-nord67.com/wp-content/uploads/2026/11/11-niederroedern-schaffhouse-pres-seltz.pdf",
+     "sha256": "fa47b66d07da3b671ba8dae084d7cc8b4d5e032240d83e5fed512f3e37b920fd",
+     "etag": "",
+     "modifie": ""
+    },
+    "12": {
+     "url": "https://smictom-nord67.com/wp-content/uploads/2026/11/12-wintzenbach-eberbach-pres-seltz.pdf",
+     "sha256": "03353558bb5b8bea892b2a4aee4c25f88cdd194e40d7a544673ffd95d26ff110",
+     "etag": "",
+     "modifie": ""
+    },
+    "13": {
+     "url": "https://smictom-nord67.com/wp-content/uploads/2026/11/13-kesseldorf.pdf",
+     "sha256": "035b0ff21d06d296c6bea21de9f5f3e6b5d57a9be73b6520ccff62da629199a9",
+     "etag": "",
+     "modifie": ""
+    },
+    "14": {
+     "url": "https://smictom-nord67.com/wp-content/uploads/2026/11/14-seltz.pdf",
+     "sha256": "5d682f35b13fa02925525780314fe094aac19098644433133651747c09ad6f60",
+     "etag": "",
+     "modifie": ""
+    },
+    "15": {
+     "url": "https://smictom-nord67.com/wp-content/uploads/2026/11/15-neewiller-pres-lauterbourg.pdf",
+     "sha256": "ec385c7d8a806373ceb7f2829a39a5912d56096ebc2fbdf56d6f2ae920af1cde",
+     "etag": "",
+     "modifie": ""
+    },
+    "16": {
+     "url": "https://smictom-nord67.com/wp-content/uploads/2026/11/16-scheibenhard.pdf",
+     "sha256": "979009d022c60a10eab2414dd2838d2cd83eaba709225ca0e3f855dd2d1821e4",
+     "etag": "",
+     "modifie": ""
+    },
+    "17": {
+     "url": "https://smictom-nord67.com/wp-content/uploads/2026/11/17-lauterbourg.pdf",
+     "sha256": "e13c37c7643f68b1f8ea9ec29b0782e908df1d2674ab16661f25901fa56d772a",
+     "etag": "",
+     "modifie": ""
+    },
+    "18": {
+     "url": "https://smictom-nord67.com/wp-content/uploads/2026/11/18-beinheim.pdf",
+     "sha256": "3b9a614869a4ed20671ada07cd1691d8e3902199b5d34a1bd24fee3f77cd9a82",
+     "etag": "",
+     "modifie": ""
+    },
+    "19": {
+     "url": "https://smictom-nord67.com/wp-content/uploads/2026/11/19-niederlauterbach.pdf",
+     "sha256": "74bd8e631a6fd3d2469e046697b510b3551a6875ff3ab4b69e2ba0767db5e8ff",
+     "etag": "",
+     "modifie": ""
+    },
+    "20": {
+     "url": "https://smictom-nord67.com/wp-content/uploads/2026/11/20-salmbach.pdf",
+     "sha256": "fbd49421695360e4fe10d85d646058f1f1d416eca00620d0514723d5680a3b72",
+     "etag": "",
+     "modifie": ""
+    },
+    "21": {
+     "url": "https://smictom-nord67.com/wp-content/uploads/2026/11/21-buhl-croettwiller-siegen-kaidenbourg-trimbach.pdf",
+     "sha256": "c36e234ddd6657d46e509ac5964abdbc6955efbeda590d3af9b0e504d5362daf",
+     "etag": "",
+     "modifie": ""
+    },
+    "22": {
+     "url": "https://smictom-nord67.com/wp-content/uploads/2026/11/22-mothern.pdf",
+     "sha256": "c304126aad616ee393a6f8b475d8d307bf8ecc3cfa5d5c066e7ac335e161aa0c",
+     "etag": "",
+     "modifie": ""
+    },
+    "23": {
+     "url": "https://smictom-nord67.com/wp-content/uploads/2026/11/23-mertzwiller-mietesheim.pdf",
+     "sha256": "c0517474d1d9695cc931443b5cdebcf2888c73936b3af163726b6f869222b45d",
+     "etag": "",
+     "modifie": ""
+    },
+    "24": {
+     "url": "https://smictom-nord67.com/wp-content/uploads/2026/11/24-oberbronn-zinswiller-uttenhoffen.pdf",
+     "sha256": "6a678e663945d1ab0dbaa0e49e5ddf559dff92f39408aeed3aa06d949efa7dcc",
+     "etag": "",
+     "modifie": ""
+    },
+    "25": {
+     "url": "https://smictom-nord67.com/wp-content/uploads/2026/11/25-reichshoffen.pdf",
+     "sha256": "c3e2781d3eb6c646ce952db089474c2147b45c8c5e3988c0768dca5a8993f6df",
+     "etag": "",
+     "modifie": ""
+    },
+    "26": {
+     "url": "https://smictom-nord67.com/wp-content/uploads/2026/11/26-niederbronn-les-bains.pdf",
+     "sha256": "586294587e9142e37fe48da73eac2a5093a68ab19669f15b1b516f4015a9e9b0",
+     "etag": "",
+     "modifie": ""
+    },
+    "27": {
+     "url": "https://smictom-nord67.com/wp-content/uploads/2026/11/27-gumbrechtshoffen-eberbach-griesbach-gundershoffen-ingelshof-schirlenhof.pdf",
+     "sha256": "4a46cb0d89fe450753250b123826438a77226226502cf913f7cbabd92720ae92",
+     "etag": "",
+     "modifie": ""
+    },
+    "28": {
+     "url": "https://smictom-nord67.com/wp-content/uploads/2026/11/28-offwiller-rothbach.pdf",
+     "sha256": "829d78ade64bff596f851226bd6a17c8d0070cabf424858e410d01ae7a942957",
+     "etag": "",
+     "modifie": ""
+    },
+    "29": {
+     "url": "https://smictom-nord67.com/wp-content/uploads/2026/11/29-nehwiller.pdf",
+     "sha256": "d3ddaa1f4515cfed7cc32b24da9740bc56187489b12d58a26322066d28da4deb",
+     "etag": "",
+     "modifie": ""
+    },
+    "30": {
+     "url": "https://smictom-nord67.com/wp-content/uploads/2026/11/30-dambach-neunhoffen-wineckerthal-windstein-jaegerthal.pdf",
+     "sha256": "2f8d7e225d172a5787d366dda50ee9388fa544633908f5f8e8925887f3bda214",
+     "etag": "",
+     "modifie": ""
+    },
+    "31": {
+     "url": "https://smictom-nord67.com/wp-content/uploads/2026/11/31-climbach-pfaffenschlick-rott-weiler.pdf",
+     "sha256": "0c0af9587c37aae9eb19df02a536df0e764b723b1b09a588df7c1e8666c78c09",
+     "etag": "",
+     "modifie": ""
+    },
+    "32": {
+     "url": "https://smictom-nord67.com/wp-content/uploads/2026/11/32-schleithal.pdf",
+     "sha256": "8718503fef4ecb6d6d956d02e72e867c68698c3604470ddb5f1683a1d58ddbf2",
+     "etag": "",
+     "modifie": ""
+    },
+    "33": {
+     "url": "https://smictom-nord67.com/wp-content/uploads/2026/11/33-riedseltz-geitershof-ingolsheim.pdf",
+     "sha256": "f76dff9df2972ce49d834cdda7fda04f4bded2f7b6986ed003c89d9322bc40f2",
+     "etag": "",
+     "modifie": ""
+    },
+    "34": {
+     "url": "https://smictom-nord67.com/wp-content/uploads/2026/11/34-drachenbronn-birlenbach-oberhoffen-les-wissembourg-geisberg-cleebourg-bremmelbach-steinseltz-schafbusch.pdf",
+     "sha256": "bcbda38e1f494047d4056803b69850181ebd6d763f9a2bf37a512f939fc6cf3a",
+     "etag": "",
+     "modifie": ""
+    },
+    "35": {
+     "url": "https://smictom-nord67.com/wp-content/uploads/2026/11/35-seebach-niederseebach.pdf",
+     "sha256": "baa8f724bac470341fb51e1bc804d87468e938f3b3fd545b7da94f8c41642932",
+     "etag": "",
+     "modifie": ""
+    },
+    "36": {
+     "url": "https://smictom-nord67.com/wp-content/uploads/2026/11/36-hunspach-oberhof.pdf",
+     "sha256": "a0392c91ec5fc169bfd5204b6f833eef449ff2bdb8dab5c8c1dcdcd4da9d5d4b",
+     "etag": "",
+     "modifie": ""
+    },
+    "37": {
+     "url": "https://smictom-nord67.com/wp-content/uploads/2026/11/37-altenstadt.pdf",
+     "sha256": "d9f21745e650d9b3f9ac027028660be81d31340259fbef2b68a88f4168fb7f25",
+     "etag": "",
+     "modifie": ""
+    },
+    "38": {
+     "url": "https://smictom-nord67.com/wp-content/uploads/2026/11/38-wissembourg.pdf",
+     "sha256": "a5bfcfbee7e794762ca7a2842247183c720ae85d0a93a72943cfb2b634156828",
+     "etag": "",
+     "modifie": ""
+    },
+    "39": {
+     "url": "https://smictom-nord67.com/wp-content/uploads/2026/11/39-kutzenhausen-oberkutzenhausen-merkwiller-pechelbronn-hoelschloch.pdf",
+     "sha256": "f057d93c61e108a0e2f9a3bee1ec9b5cca557757cc26b8ed0071abe2e4945c42",
+     "etag": "",
+     "modifie": ""
+    },
+    "40": {
+     "url": "https://smictom-nord67.com/wp-content/uploads/2026/11/40-goersdorf-mitschdorf-dieffenbach-les-woerth-oberdorf-spachbach.pdf",
+     "sha256": "8afc3cbd80741452621d022d9c40e67d5cdeea478ca1111480df3c986b0f12d5",
+     "etag": "",
+     "modifie": ""
+    },
+    "41": {
+     "url": "https://smictom-nord67.com/wp-content/uploads/2026/11/41-langensoultzbach.pdf",
+     "sha256": "da87cc9c8ba303f66d1bb4e37f1c9c5d912d62cf6c5c5739598485f2e5acc8a7",
+     "etag": "",
+     "modifie": ""
+    },
+    "42": {
+     "url": "https://smictom-nord67.com/wp-content/uploads/2026/11/42-lembach-mattstall-pfaffenbronn-wingen-petit-wingen.pdf",
+     "sha256": "e06b3e9299650a8c25d70fcb4d37c1d47509f7afe2168f1c9e7fe5f5f3030c65",
+     "etag": "",
+     "modifie": ""
+    },
+    "43": {
+     "url": "https://smictom-nord67.com/wp-content/uploads/2026/11/43-niedersteinbach-wengelsbach-obersteinbach.pdf",
+     "sha256": "be71298dd7f530f79bcb8e0eac3ce7c579d08dc2e6c052b16390972645eb1fc7",
+     "etag": "",
+     "modifie": ""
+    },
+    "44": {
+     "url": "https://smictom-nord67.com/wp-content/uploads/2026/11/44-eschbach-forstheim-laubach.pdf",
+     "sha256": "ed15485cd93fc4e1943c84ed7add64864e4d87a5a8629538d0b84b0baf6b6a6f",
+     "etag": "",
+     "modifie": ""
+    },
+    "45": {
+     "url": "https://smictom-nord67.com/wp-content/uploads/2026/11/45-froeschwiller-elsasshausen-woerth.pdf",
+     "sha256": "7f2137e515392eee76744891c3288db437c42adc86319264f550d0dcbcb3cbc1",
+     "etag": "",
+     "modifie": ""
+    },
+    "46": {
+     "url": "https://smictom-nord67.com/wp-content/uploads/2026/11/46-biblisheim-walbourg-hinterfeld-gunstett-hegeney.pdf",
+     "sha256": "7188ecf9e0e789b3351bd776bb719007e39999911d29ed270403d263be3aa6c6",
+     "etag": "",
+     "modifie": ""
+    },
+    "47": {
+     "url": "https://smictom-nord67.com/wp-content/uploads/2026/11/47-lampertsloch.pdf",
+     "sha256": "27eb92ab90e378ed42a20bc2468f71a9cb267ac61ecf7310f0209eec866d8d54",
+     "etag": "",
+     "modifie": ""
+    },
+    "48": {
+     "url": "https://smictom-nord67.com/wp-content/uploads/2026/11/48-lobsann-marienbronn-preuschdorf.pdf",
+     "sha256": "a72ab30747b8fb96d1e7f606e076b54df8cf2d1df0630446ff29037880ff05ae",
+     "etag": "",
+     "modifie": ""
+    },
+    "49": {
+     "url": "https://smictom-nord67.com/wp-content/uploads/2026/11/49-morsbronn-les-bains-durrenbach.pdf",
+     "sha256": "c149fd6c5e7471a0169d0c0c41e7fc10fb874dbe4a9116ba179a5755a21699ec",
+     "etag": "",
+     "modifie": ""
+    }
+   }
+  }
+ }
+}

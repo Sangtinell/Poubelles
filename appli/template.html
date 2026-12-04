@@ -108,7 +108,6 @@ h2{font-size:clamp(1.75rem,3.2vw,2.12rem);font-weight:700;margin-bottom:14px}
 .panel h3{font-size:1.5rem;font-weight:700;margin:20px 0 8px;padding-top:18px;border-top:1px solid var(--line)}
 .panel h3.first{margin-top:6px}
 label,legend{display:block;font-weight:600;margin-bottom:6px}
-select{font:1rem var(--sans);min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid light-dark(#cfcac0,#45423d);background:var(--bg);color:var(--ink);width:min(100%,190px)}
 #agenda>summary{font-size:1.1rem}#notifIos ol{padding-left:20px}
 input[type=time]{font:1rem var(--sans);min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid light-dark(#cfcac0,#45423d);background:var(--bg);color:var(--ink);width:min(100%,190px)}
 .btns{display:grid;gap:10px;margin:16px 0 14px}
@@ -432,10 +431,10 @@ fieldset{border:0;margin:0;padding:0}
     <aside class="panel">
       <h2>Recevoir un rappel</h2>
       <div id="notif" hidden>
-        <p>Une notification la veille au soir, même quand l’appli est fermée. Les dates suivent le calendrier officiel du SMICTOM, mises à jour comprises.</p>
+        <p>Une notification la veille de chaque ramassage, à l’heure de votre choix, même quand l’appli est fermée. Les dates suivent le calendrier officiel du SMICTOM, mises à jour comprises.</p>
         <p class="note" id="notifEtat" hidden></p>
         <label for="notifHeure">Heure de la notification</label>
-        <select id="notifHeure"><option value="17">17 h</option><option value="18">18 h</option><option value="19" selected>19 h</option><option value="20">20 h</option><option value="21">21 h</option><option value="22">22 h</option></select>
+        <input type="time" id="notifHeure" value="19:00" step="60" required>
         <div class="btns">
           <button type="button" class="btn brand" id="notifOn">Activer les notifications<small id="notifOnSub"></small></button>
           <button type="button" class="btn brand" id="notifChange" hidden></button>
@@ -445,7 +444,7 @@ fieldset{border:0;margin:0;padding:0}
         <p class="small" id="notifMsg" role="status" hidden></p>
       </div>
       <div id="notifIos" hidden>
-        <p><b>Pour recevoir une notification la veille au soir</b>, installez d’abord l’appli sur l’écran d’accueil :</p>
+        <p><b>Pour recevoir une notification la veille de chaque ramassage</b>, installez d’abord l’appli sur l’écran d’accueil :</p>
         <ol>
           <li>Dans Safari, touchez le bouton Partager (le carré avec une flèche).</li>
           <li>Choisissez « Sur l’écran d’accueil », puis « Ajouter ».</li>
@@ -1037,15 +1036,20 @@ $('aboCopy').addEventListener('click', async () => {
   msg.hidden = false;
 });
 
-/* ----- notifications la veille au soir (serveur gratuit : notifications/worker.js) ----- */
+/* ----- notifications la veille du ramassage, à l'heure choisie (serveur gratuit : notifications/worker.js) ----- */
 // Le serveur envoie un message vide la veille d'un ramassage ; le service worker écrit le texte avec planning.json.
 const NOTIF_API = '/*NOTIF_API*/';
 const installee = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 const pushOK = !!NOTIF_API && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+const iosAttente = ios && !installee && !!NOTIF_API && !pushOK;   // iPhone : notifications seulement depuis l'écran d'accueil
 const NK = 'p21-notif';
 const nGet = () => { try { const v = JSON.parse(store.get(NK) || 'null'); return v && v.cal ? v : null; } catch (x) { return null; } };
 const nMsg = t => { $('notifMsg').textContent = t || ''; $('notifMsg').hidden = !t; };
-const nHeure = h => hh(String(h).padStart(2, '0') + ':00');
+const n2 = n => String(n).padStart(2, '0');
+const nHeure = (h, m) => hh(n2(h) + ':' + n2(m || 0));
+// heure choisie dans le champ (« 06:45 » → 6 h 45), ou null si le champ est vide
+const nLire = () => { const m = /^(\d{2}):(\d{2})/.exec($('notifHeure').value || ''); return m && +m[1] < 24 && +m[2] < 60 ? {heure: +m[1], minute: +m[2]} : null; };
+const nMettre = st => { $('notifHeure').value = n2(st.heure) + ':' + n2(st.minute || 0); };
 // réglages partagés avec le service worker (IndexedDB)
 function nIdb(val) {
   return new Promise(res => {
@@ -1077,7 +1081,7 @@ async function nAbonnement(creer) {
 }
 async function nEnregistrer(st) {
   const sub = await nAbonnement(true);
-  const r = await nPost('/abonner', {endpoint: sub.endpoint, cal: st.cal, heure: st.heure, lang: st.lang});
+  const r = await nPost('/abonner', {endpoint: sub.endpoint, cal: st.cal, heure: st.heure, minute: st.minute || 0, lang: st.lang});
   if (!r.ok) throw new Error(r.j.erreur || r.statut);
   if (!nCle) { try { nCle = (await (await fetch(NOTIF_API + '/cle')).json()).cle; } catch (x) {} }
   st.maj = Date.now();
@@ -1091,7 +1095,8 @@ async function nActiver() {
       nMsg(tt('Les notifications sont bloquées : autorisez-les pour cette appli dans les réglages du téléphone, puis réessayez.'));
       return;
     }
-    await nEnregistrer({cal: cal.num, slug: cur.slug, nom: cur.nom, heure: +$('notifHeure').value, lang: LANG});
+    const h = nLire() || {heure: 19, minute: 0};
+    await nEnregistrer({cal: cal.num, slug: cur.slug, nom: cur.nom, heure: h.heure, minute: h.minute, lang: LANG});
     renderNotif();
     nMsg(tt('C’est fait. Envoyez une notification d’essai pour vérifier qu’elle arrive bien.'));
   } catch (x) { nMsg(tt('Impossible d’activer les notifications pour le moment. Vérifiez la connexion à Internet, puis réessayez.')); }
@@ -1118,10 +1123,11 @@ async function nEssai() {
   } catch (x) { nMsg(tt('L’essai n’a pas marché. Vérifiez la connexion à Internet.')); }
 }
 function renderNotif() {
-  const iosAttente = ios && !installee && !!NOTIF_API && !pushOK;
   $('notifIos').hidden = !iosAttente;
   $('notif').hidden = !pushOK;
   $('sansNotif').hidden = pushOK || iosAttente;
+  // l'agenda ne sert plus quand le téléphone reçoit les notifications ; il reste en secours si elles sont bloquées
+  $('agenda').hidden = pushOK && Notification.permission !== 'denied';
   if (!pushOK) return;
   const st = nGet(), autre = !!(st && cur && cur.slug !== st.slug);
   $('notifOn').hidden = !!st;
@@ -1129,8 +1135,8 @@ function renderNotif() {
   $('notifChange').hidden = !autre;
   $('notifEtat').hidden = !st;
   if (!st) { if (cur) $('notifOnSub').textContent = tt('Pour {c}', {c: cur.nom}); return; }
-  $('notifHeure').value = String(st.heure);
-  $('notifEtat').textContent = tt('Notifications activées pour {c}, la veille à {h}.', {c: st.nom, h: nHeure(st.heure)})
+  nMettre(st);
+  $('notifEtat').textContent = tt('Notifications activées pour {c}, la veille à {h}.', {c: st.nom, h: nHeure(st.heure, st.minute)})
     + (Notification.permission === 'denied' ? ' ' + tt('Attention : elles sont bloquées dans les réglages du téléphone.') : '');
   if (autre) $('notifChange').textContent = tt('Recevoir plutôt celles {dc}', {c: cur.nom, dc: (/^[aeiouyàâéèêîôû]/i.test(cur.nom) ? 'd’' : 'de ') + cur.nom});
 }
@@ -1139,14 +1145,18 @@ if (pushOK) {
   $('notifChange').addEventListener('click', nActiver);
   $('notifOff').addEventListener('click', nArreter);
   $('notifTest').addEventListener('click', nEssai);
-  $('notifHeure').addEventListener('change', async () => {
-    const st = nGet();
-    if (!st) return;
-    nMsg(tt('Un instant…'));
-    try { await nEnregistrer({...st, heure: +$('notifHeure').value}); renderNotif(); nMsg(tt('Heure enregistrée : {h}.', {h: nHeure(+$('notifHeure').value)})); }
-    catch (x) { $('notifHeure').value = String(st.heure); nMsg(tt('Impossible d’enregistrer l’heure pour le moment. Vérifiez la connexion à Internet.')); }
+  // nouvelle heure enregistrée quand on a fini de la régler
+  let nMinuteur = 0;
+  $('notifHeure').addEventListener('change', () => {
+    clearTimeout(nMinuteur);
+    nMinuteur = setTimeout(async () => {
+      const st = nGet(), h = nLire();
+      if (!st || !h || (h.heure === st.heure && h.minute === (st.minute || 0))) return;
+      nMsg(tt('Un instant…'));
+      try { await nEnregistrer({...st, heure: h.heure, minute: h.minute}); renderNotif(); nMsg(tt('Heure enregistrée : {h}.', {h: nHeure(h.heure, h.minute)})); }
+      catch (x) { nMettre(st); nMsg(tt('Impossible d’enregistrer l’heure pour le moment. Vérifiez la connexion à Internet.')); }
+    }, 700);
   });
-  $('agenda').open = false;
   // au lancement : le téléphone est-il toujours inscrit ? On le redit au serveur une fois par semaine (ou si la langue a changé)
   (async () => {
     const st = nGet();
@@ -1158,6 +1168,8 @@ if (pushOK) {
     } catch (x) {}
   })();
 }
+// agenda : ouvert seulement quand c'est la seule solution
+$('agenda').open = !pushOK && !iosAttente;
 
 /* ----- partage ----- */
 $('partager').addEventListener('click', async () => {
@@ -1519,7 +1531,7 @@ $('printStk').addEventListener('click', () => {
 const BIN = '<svg class="bin" viewBox="0 0 200 233" aria-hidden="true"><circle cx="44" cy="212" r="18" fill="#1e2023"/><circle cx="158" cy="212" r="18" fill="#1e2023"/><rect x="38" y="22" width="124" height="14" rx="7" fill="#2b2e33"/><path d="M26 56H174L162 214Q161 222 152 222H48Q39 222 38 214Z" fill="#3c4046"/><rect x="71" y="100" width="48" height="30" rx="4" fill="#7a3b1c"/><path d="M16 34H184Q192 34 192 42V48Q192 56 184 56H16Q8 56 8 48V42Q8 34 16 34Z" fill="#7a3b1c" stroke="#3a1806" stroke-width="2"/></svg>';
 function posterHTML(l) {
   const c = L.calendar(l.cal), j = t => L.jourHabituel(c, t, 'fr');
-  const feats = [['agenda', 'Les jours de ramassage, jours fériés compris'], ['bac', NOTIF_API ? 'Une notification la veille au soir sur le téléphone' : 'Un rappel la veille au soir, dans l’agenda du téléphone'], ['loupe', '« Où jeter ? » : la bonne poubelle pour 110 objets'],
+  const feats = [['agenda', 'Les jours de ramassage, jours fériés compris'], ['bac', NOTIF_API ? 'Une notification la veille, à l’heure de votre choix' : 'Un rappel la veille au soir, dans l’agenda du téléphone'], ['loupe', '« Où jeter ? » : la bonne poubelle pour 110 objets'],
     ['pin', 'Les bornes et les déchèteries les plus proches, ouvertes ou non'], ['etiquette', 'Des autocollants de tri à imprimer pour vos poubelles']];
   const steps = ['Scannez le code avec l’appareil photo du téléphone.', 'Touchez « Installer l’appli » (iPhone : Partager, puis « Sur l’écran d’accueil »).', 'Choisissez votre rappel : c’est prêt.'];
   return '<article class="aff"><div class="ah"><p class="ak">Appli gratuite</p><h3>Poubelles<span>' + esc(l.nom) + '</span></h3><p class="as">Ne ratez plus le ramassage</p>' + BIN + '</div>'

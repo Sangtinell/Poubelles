@@ -31,9 +31,10 @@ class D1 {
 }
 
 const envois = [], statuts = {};
+let planningEnPanne = false;
 globalThis.fetch = async (url, opts = {}) => {
   sousRequetes++;
-  if (String(url).endsWith('planning.json')) return new Response(planningTexte, {status: 200});
+  if (String(url).endsWith('planning.json')) return planningEnPanne ? new Response('', {status: 500}) : new Response(planningTexte, {status: 200});
   envois.push({url: String(url), opts});
   return new Response(null, {status: statuts[url] || 201});
 };
@@ -60,8 +61,10 @@ assert.equal((await W.fetch(new Request('https://x/abonner', {method: 'OPTIONS',
 // inscriptions
 const FCM = 'https://fcm.googleapis.com/fcm/send/abc123', MORT = 'https://fcm.googleapis.com/fcm/send/mort',
   APPLE = 'https://web.push.apple.com/QXyz', MOZ = 'https://updates.push.services.mozilla.com/wpush/v2/gAAA', PANNE = 'https://fcm.googleapis.com/fcm/send/panne';
-for (const [b, attendu] of [[{endpoint: 'https://evil.example/x', cal: '21', heure: 19}, 400], [{endpoint: FCM, cal: '21', heure: 3}, 400],
-  [{endpoint: FCM, cal: 'abc', heure: 19}, 400], ['pas du json', 400]]) assert.equal((await appel('/abonner', b)).status, attendu);
+for (const [b, attendu] of [[{endpoint: 'https://evil.example/x', cal: '21', heure: 19}, 400], [{endpoint: FCM, cal: '21', heure: 24}, 400],
+  [{endpoint: FCM, cal: '21', heure: -1}, 400], [{endpoint: FCM, cal: '21', heure: 19, minute: 60}, 400], [{endpoint: FCM, cal: '21', heure: 19.5}, 400],
+  [{endpoint: FCM, cal: '21', heure: '19'}, 400], [{endpoint: FCM, cal: '21'}, 400], [{endpoint: FCM, cal: '21', heure: 19, minute: '30'}, 400],
+  [{endpoint: FCM, cal: 'abc', heure: 19}, 400], ['pas du json', 400]]) assert.equal((await appel('/abonner', b)).status, attendu, JSON.stringify(b));
 for (const [e, cal, heure, lang] of [[FCM, '21', 19, 'fr'], [MORT, '21', 19, 'fr'], [APPLE, '2', 19, 'de'], [MOZ, '21', 20, 'fr'], [PANNE, '21', 19, 'fr']])
   assert.equal((await appel('/abonner', {endpoint: e, cal, heure, lang})).status, 200);
 assert.equal((await appel('/abonner', {endpoint: FCM, cal: '21', heure: 19, lang: 'fr'})).status, 200, 'réinscription');
@@ -106,6 +109,33 @@ envois.length = 0; await minute('2026-12-01T19:00:00Z');
 assert.deepEqual(envois.map(e => e.url), [MOZ]);
 console.log('20 h : bon téléphone seulement : ok');
 
+// heure libre, à la minute : 7 h 30, 23 h 45 et 23 h 59 la veille du ramassage du 14 décembre (calendrier 21)
+const MATIN = 'https://fcm.googleapis.com/fcm/send/matin', NUIT = 'https://fcm.googleapis.com/fcm/send/nuit', MINUIT = 'https://fcm.googleapis.com/fcm/send/minuit';
+for (const [e, heure, minute] of [[MATIN, 7, 30], [NUIT, 23, 45], [MINUIT, 23, 59]])
+  assert.equal((await appel('/abonner', {endpoint: e, cal: '21', heure, minute, lang: 'fr'})).status, 200);
+envois.length = 0; await minute('2026-12-13T06:29:00Z');                       // 7 h 29 à Paris
+assert.deepEqual(envois.map(e => e.url), []);
+n = await minute('2026-12-13T06:30:00Z');                                       // 7 h 30
+assert.deepEqual(envois.map(e => e.url), [MATIN]);
+assert.ok(n <= 50);
+envois.length = 0; await minute('2026-12-13T06:31:00Z'); await minute('2026-12-13T06:32:00Z');
+assert.deepEqual(envois.map(e => e.url), [], 'pas de doublon pendant le rattrapage');
+// passage de 23 h 45 sauté : repris à 23 h 46, sans doublon à 23 h 47
+envois.length = 0; await minute('2026-12-13T22:46:00Z');
+assert.deepEqual(envois.map(e => e.url), [NUIT]);
+envois.length = 0; await minute('2026-12-13T22:47:00Z');
+assert.deepEqual(envois.map(e => e.url), []);
+// passage de 23 h 59 sauté : repris à minuit, avec le bon jour (veille du 14)
+envois.length = 0; await minute('2026-12-13T23:00:00Z');
+assert.deepEqual(envois.map(e => e.url), [MINUIT]);
+// le 14 au soir (pas de ramassage le 15) : rien
+envois.length = 0; await minute('2026-12-14T06:30:00Z');
+assert.deepEqual(envois.map(e => e.url), []);
+etat = await (await appel('/etat')).json();
+assert.deepEqual(etat.parHeure, [{heure: '07:30', n: 1}, {heure: '19:00', n: 3}, {heure: '20:00', n: 1}, {heure: '23:45', n: 1}, {heure: '23:59', n: 1}]);
+assert.match(etat.derniersRappels[0].cle, /^2026-12-13 23:59$/);
+console.log('heure libre à la minute, minute sautée rattrapée, passage de minuit : ok');
+
 // 130 abonnés à 18 h : envoi par lots de 40, jamais plus de 50 sous-requêtes par minute
 for (let i = 0; i < 130; i++) await appel('/abonner', {endpoint: 'https://fcm.googleapis.com/fcm/send/lot' + i, cal: '21', heure: 18, lang: 'fr'});
 envois.length = 0;
@@ -142,6 +172,51 @@ console.log('notification d’essai : ok');
 // désabonnement
 await appel('/desabonner', {endpoint: FCM});
 etat = await (await appel('/etat')).json();
-assert.equal(etat.abonnes, 4 + 130 - 1);
+assert.equal(etat.abonnes, 4 + 3 + 130 - 1);
 console.log('désabonnement : ok ;', JSON.stringify(etat.parHeure), JSON.stringify(etat.derniersRappels[0]));
+// planning injoignable : la file part quand même, et la minute est reprise au passage suivant
+{
+  const env2 = {DB: new D1(), SITE: env.SITE};
+  const W4 = (await import('../notifications/worker.js?d')).default;
+  const A = 'https://fcm.googleapis.com/fcm/send/a', B = 'https://fcm.googleapis.com/fcm/send/b';
+  await W4.fetch(new Request('https://x/abonner', {method: 'POST', body: JSON.stringify({endpoint: A, cal: '21', heure: 19, minute: 0, lang: 'fr'})}), env2);
+  await W4.fetch(new Request('https://x/abonner', {method: 'POST', body: JSON.stringify({endpoint: B, cal: '21', heure: 12, minute: 0, lang: 'fr'})}), env2);
+  await env2.DB.prepare('INSERT INTO file (endpoint, prevu) VALUES (?, ?)').bind(B, Date.parse('2026-12-01T17:58:00Z')).run();
+  planningEnPanne = true; envois.length = 0;
+  await W4.scheduled({scheduledTime: Date.parse('2026-12-01T18:00:00Z')}, env2, {});
+  assert.deepEqual(envois.map(e => e.url), [B], 'la file doit partir même sans planning');
+  planningEnPanne = false; envois.length = 0;
+  await W4.scheduled({scheduledTime: Date.parse('2026-12-01T18:01:00Z')}, env2, {});
+  assert.deepEqual(envois.map(e => e.url), [A], 'minute de 19 h reprise à 19 h 01');
+  envois.length = 0;
+  await W4.scheduled({scheduledTime: Date.parse('2026-12-01T18:02:00Z')}, env2, {});
+  assert.deepEqual(envois.map(e => e.url), []);
+  console.log('planning injoignable puis rattrapage : ok');
+}
+
+// base de l'ancienne version (heures de 17 h à 22 h, sans colonne des minutes) : complétée toute seule, rien n'est perdu
+{
+  const env3 = {DB: new D1(), SITE: env.SITE}, ANCIEN = 'https://fcm.googleapis.com/fcm/send/ancien';
+  env3.DB.db.exec(`CREATE TABLE abonnes (endpoint TEXT PRIMARY KEY, cal TEXT NOT NULL, heure INTEGER NOT NULL,
+       lang TEXT NOT NULL, cree TEXT NOT NULL, vu TEXT NOT NULL, dernier_test INTEGER NOT NULL DEFAULT 0);
+    CREATE INDEX abonnes_heure ON abonnes (heure, cal);
+    CREATE TABLE file (id INTEGER PRIMARY KEY AUTOINCREMENT, endpoint TEXT NOT NULL, prevu INTEGER NOT NULL, essais INTEGER NOT NULL DEFAULT 0);
+    CREATE TABLE journal (cle TEXT PRIMARY KEY, valeur TEXT NOT NULL);
+    CREATE TABLE config (cle TEXT PRIMARY KEY, valeur TEXT NOT NULL);
+    INSERT INTO abonnes (endpoint, cal, heure, lang, cree, vu) VALUES ('${ANCIEN}', '21', 19, 'fr', '2026-12-01', '2026-12-01');
+    INSERT INTO journal VALUES ('2026-11-30 19h', '1 rappels pour 2026-12-01 (calendriers 21)');`);
+  const W3 = (await import('../notifications/worker.js?c')).default;
+  envois.length = 0; sousRequetes = 0;
+  await W3.scheduled({scheduledTime: Date.parse('2026-12-01T18:00:00Z')}, env3, {});
+  assert.deepEqual(envois.map(e => e.url), [ANCIEN], 'ancien abonné de 19 h');
+  assert.ok(sousRequetes <= 50);
+  const cols = env3.DB.db.prepare('PRAGMA table_info(abonnes)').all().map(c => c.name);
+  const idx = env3.DB.db.prepare('PRAGMA index_list(abonnes)').all().map(i => i.name);
+  assert.ok(cols.includes('minute'), cols); assert.ok(idx.includes('abonnes_minute') && !idx.includes('abonnes_heure'), idx);
+  const e3 = await (await W3.fetch(new Request('https://x/etat'), env3)).json();
+  assert.deepEqual(e3.parHeure, [{heure: '19:00', n: 1}]);
+  assert.equal((await W3.fetch(new Request('https://x/abonner', {method: 'POST', body: JSON.stringify({endpoint: ANCIEN, cal: '21', heure: 6, minute: 5, lang: 'fr'})}), env3)).status, 200);
+  assert.deepEqual((await (await W3.fetch(new Request('https://x/etat'), env3)).json()).parHeure, [{heure: '06:05', n: 1}]);
+  console.log('mise à jour d’une base de l’ancienne version : ok');
+}
 console.log('SERVEUR : TOUS LES ESSAIS PASSENT');
